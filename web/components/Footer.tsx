@@ -6,7 +6,7 @@ import Credits from './Credits';
 
 export default function Footer() {
   const col = (items: { href: string; label: string }[]) => (
-    <ul>{items.map((i) => <li key={i.href}><Link href={i.href}>{i.label}</Link></li>)}</ul>
+    <ul>{items.map((i) => <li key={i.href}>{i.href.startsWith('/security/') ? <a href={i.href}>{i.label}</a> : <Link href={i.href}>{i.label}</Link>}</li>)}</ul>
   );
   return (
     <>

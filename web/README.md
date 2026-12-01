@@ -24,6 +24,27 @@ Upload the contents of `out/` to any static host, or connect the repository and 
 
 Point the host's 404 page at `404.html`.
 
+### Planorah Security at /security/
+
+`npm run build` also builds the Planorah Security site from `../security` (its own Next.js app) and copies its
+export into `out/security/`. One upload serves both: `planorahtechnologies.com/` and
+`planorahtechnologies.com/security/`. On Vercel, keep "Include files outside the root directory" switched on so
+the build can see `../security`. `npm run build:main` builds the main site alone.
+
+`scripts/flatten-prefetch.mjs` runs last. It works around a Next 16.4 static-export quirk in which link
+prefetches 404, and only adds files.
+
+**security.planorahtechnologies.com** should be a 301 redirect to `https://www.planorahtechnologies.com/security/`,
+so search engines see one address. Add a DNS record for `security` pointing at the same host, then add the
+redirect in the host:
+
+| Host | Redirect |
+|---|---|
+| Vercel | Add the `security` domain to the project and set it to redirect to `www.planorahtechnologies.com/security` |
+| Netlify | Add the domain, then in `_redirects`: `https://security.planorahtechnologies.com/* https://www.planorahtechnologies.com/security/:splat 301!` |
+| Cloudflare | A Redirect Rule: hostname equals `security.planorahtechnologies.com` → `https://www.planorahtechnologies.com/security/` + path, 301 |
+| cPanel | Domains → Redirects: `security.planorahtechnologies.com` → `https://www.planorahtechnologies.com/security/`, permanent |
+
 ## Where things live
 
 | To change | Edit |

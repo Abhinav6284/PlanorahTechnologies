@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Planorah Security — design tokens
+   One ground, one ink, one restrained accent. Surfaces step in tone.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #060709;
+  --color-bg-2: #0a0b0f;
+  --color-surface: #0e1015;
+  --color-surface-2: #13161c;
+  --color-surface-3: #1a1d25;
+  --color-ink: #f3f4f6;
+  --color-ink-2: #b6bac2;
+  --color-ink-3: #868b95;
+  --color-ink-4: #767b86;
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-2: rgb(255 255 255 / 0.11);
+  --color-accent: #7b93ff;
+  --color-accent-ink: #a9b8ff;
+  --color-violet: #8d7bff;
+  --color-ok: #5fbf8f;
+  --color-warn: #d8a75b;
+  --color-risk: #e2716b;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: rgb(123 147 255 / 0.35);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page frame: one pair of equal outer margins everywhere. */
+  .frame {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .frame {
+      padding-inline: 2rem;
+    }
+  }
+
+  .display {
+    font-weight: 560;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .heading {
+    font-weight: 540;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  /* A barely-there film grain, rendered once. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hairline that brightens at its centre — used on the top edge of lit surfaces. */
+  .edge-light {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.16) 30%,
+      rgb(169 184 255 / 0.35) 50%,
+      rgb(255 255 255 / 0.16) 70%,
+      transparent
+    );
+  }
+
+  .prose-legal h2 {
+    font-size: 1.25rem;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin-top: 3rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    color: var(--color-ink-2);
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+  .prose-legal p + p {
+    margin-top: 1rem;
+  }
+  .prose-legal ul {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+  .prose-legal li + li {
+    margin-top: 0.4rem;
+  }
+  .prose-legal a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(255 255 255 / 0.3);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@layer utilities {
+  /* First-screen entrance: pure CSS so it paints before hydration. */
+  .rise {
+    animation: rise 0.8s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  }
+  .mask-fade-r {
+    mask-image: linear-gradient(to right, #000 78%, transparent);
+  }
+}

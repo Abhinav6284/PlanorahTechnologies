@@ -39,6 +39,8 @@ export const FOOTER_SERVICES = [
   { href: '/services/tv/', label: 'TV apps' },
   { href: '/services/google/', label: 'Google' },
   { href: '/services/integrations/', label: 'Integrations' },
+  // A separate app (../security) served under /security/, so the footer links it with a plain <a>.
+  { href: '/security/', label: 'Security & DPDP' },
 ];
 
 export const FOOTER_STUDIO = [

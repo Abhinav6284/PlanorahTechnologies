@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "preview": "npx serve@14 out"
+    "build": "next build && node scripts/add-security.mjs && node scripts/flatten-prefetch.mjs",
+    "preview": "npx serve@14 out",
+    "build:main": "next build"
   },
   "dependencies": {
     "lenis": "^1.1.13",
