@@ -116,19 +116,19 @@ main { display: grid; gap: var(--g); padding: var(--g) var(--g) 0; }
 .hd-in > * { pointer-events: auto; }
 .wm { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; transition: color .35s; }
 .wm img { width: 36px; height: 36px; object-fit: contain; border-radius: 0; }
-.hd.stuck .wm { color: var(--dk); }
-.hd-nav { display: flex; align-items: center; gap: 4px; margin: 0 auto; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background-color .35s, border-color .35s; }
+.hd-nav { display: flex; align-items: center; gap: 4px; margin: 0 auto; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background-color .35s, border-color .35s, color .35s; }
 .hd-nav a { padding: 9px 16px; border-radius: 999px; font-size: .9375rem; font-weight: 500; text-decoration: none; transition: background-color .25s, color .25s; }
 .hd-nav a:hover { background: rgba(255, 255, 255, .16); }
 .hd-nav a[aria-current] { background: #fff; color: var(--dk); }
-.btn-talk { min-height: 48px; background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.btn-talk { min-height: 48px; background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background-color .35s, border-color .35s, color .35s; }
 .btn-talk .arr { width: 36px; height: 36px; }
 .btn-talk:hover { background: rgba(255, 255, 255, .24); }
-/* once the page moves, the three parts sit on white */
-.hd.stuck .hd-nav, .hd.stuck .btn-talk { background: rgba(255, 255, 255, .92); color: var(--dk); border-color: rgba(45, 49, 66, .08); box-shadow: 0 10px 30px -18px rgba(23, 25, 34, .45); /* floats over the page: taste-skill-ignore */ }
-.hd.stuck .hd-nav a:hover { background: var(--alt); }
-.hd.stuck .hd-nav a[aria-current] { background: var(--dk); color: #fff; }
-.hd.stuck .btn-talk .arr { background: var(--or); }
+/* over a light part of the page the header turns dark; over photos and dark panels it stays white */
+.hd.on-light { color: var(--dk); }
+.hd.on-light .hd-nav, .hd.on-light .btn-talk { background: rgba(255, 255, 255, .5); color: var(--dk); border-color: rgba(45, 49, 66, .12); }
+.hd.on-light .hd-nav a:hover { background: rgba(45, 49, 66, .07); }
+.hd.on-light .hd-nav a[aria-current] { background: var(--dk); color: #fff; }
+.hd.on-light .btn-talk:hover { background: rgba(255, 255, 255, .8); }
 .burger { display: none; margin-left: auto; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #fff; color: var(--dk); font-weight: 600; cursor: pointer; }
 .mob { position: fixed; inset: 0; z-index: 49; display: none; flex-direction: column; gap: 4px; padding: 110px 24px 32px; background: var(--dk); }
 .mob.open { display: flex; }

@@ -16,10 +16,38 @@ var PLANORAH = {
   var reduce = PLANORAH.respectReducedMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) doc.classList.add('motion');
 
-  /* ── Header turns solid once the page scrolls ── */
+  /* ── Header takes the colour of whatever it is passing over ── */
   var hd = document.getElementById('hd');
-  function stick(){ if (hd) hd.classList.toggle('stuck', window.scrollY > 24); }
-  stick(); window.addEventListener('scroll', stick, {passive:true});
+  function lightUnder(){
+    var r = hd.getBoundingClientRect(), y = r.top + r.height / 2;
+    var els = document.elementsFromPoint(window.innerWidth / 2, y);
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      if (hd.contains(el) || el.closest('.mob')) continue;
+      for (; el && el.nodeType === 1; el = el.parentElement){
+        if (/^(IMG|VIDEO|PICTURE|CANVAS)$/.test(el.tagName)) return false;   // photos read as dark
+        var cs = getComputedStyle(el);
+        if (cs.backgroundImage !== 'none' && cs.backgroundImage.indexOf('url(') > -1) return false;
+        var m = cs.backgroundColor.match(/[\d.]+/g);
+        if (m && (m[3] === undefined || +m[3] > .5))
+          return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 > .55;
+      }
+      return true;
+    }
+    return true;
+  }
+  var queued = false;
+  function tint(){
+    queued = false;
+    if (!hd) return;
+    hd.classList.toggle('stuck', window.scrollY > 24);
+    hd.classList.toggle('on-light', lightUnder());
+  }
+  function queue(){ if (!queued){ queued = true; requestAnimationFrame(tint); } }
+  tint();
+  window.addEventListener('scroll', queue, {passive:true});
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
 
   /* ── Mobile menu ── */
   (function(){
