@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
@@ -89,6 +90,14 @@ export default function AboutPage() {
                 <a href={site.parentUrl} className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white/60">
                   Planorah Technologies
                 </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-ink-3">Team</dt>
+              <dd className="mt-1.5 text-[17px] text-ink">
+                <Link href="/team" className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white/60">
+                  Meet the people
+                </Link>
               </dd>
             </div>
             <div>

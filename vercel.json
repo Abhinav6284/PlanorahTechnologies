@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd web && npm ci && cd ../security && npm ci",
+  "buildCommand": "cd web && npm run build",
+  "outputDirectory": "web/out",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:dir/index.html", "destination": "/:dir/", "permanent": true },
+    { "source": "/:page.html", "destination": "/:page/", "permanent": true },
+    { "source": "/:dir/:page.html", "destination": "/:dir/:page/", "permanent": true }
+  ]
+}

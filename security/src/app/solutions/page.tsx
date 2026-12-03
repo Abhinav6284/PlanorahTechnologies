@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Fragment } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -44,7 +45,9 @@ export default function SolutionsPage() {
               <Reveal as="div" className="grid scroll-mt-28 gap-8 border-t border-line py-14 md:py-20 lg:grid-cols-12" stagger={0.07}>
                 <div id={s.slug} className="lg:col-span-4">
                   <RevealItem as="h2" className="heading text-[clamp(1.75rem,2.8vw,2.4rem)] text-ink">
-                    {s.title}
+                    <Link href={`/solutions/${s.slug}`} className="transition-colors hover:text-accent-ink">
+                      {s.title}
+                    </Link>
                   </RevealItem>
                   <RevealItem as="p" className="mt-4 text-[16px] leading-relaxed text-ink-3">
                     {s.short}
@@ -69,6 +72,15 @@ export default function SolutionsPage() {
                   </RevealItem>
                   <RevealItem as="p" className="mt-8 rounded-xl bg-surface px-5 py-4 text-[15px] text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]">
                     <span className="text-ink">Outcome.</span> {s.outcome}
+                  </RevealItem>
+                  <RevealItem>
+                    <Link
+                      href={`/solutions/${s.slug}`}
+                      className="group mt-6 inline-flex items-center gap-1.5 text-[15px] text-ink-2 transition-colors hover:text-ink"
+                    >
+                      Scope, process and FAQs
+                      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                    </Link>
                   </RevealItem>
                 </div>
               </Reveal>

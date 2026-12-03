@@ -3,47 +3,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { JumpList } from "@/components/JumpList";
-
-const slug = (n: string) => n.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
+import Link from "next/link";
+import { industries } from "@/lib/content/industries";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
     "Privacy and security readiness for B2B SaaS, AI startups, fintech, healthtech, edtech and consumer apps and marketplaces.",
 };
-
-const industries = [
-  {
-    name: "B2B SaaS",
-    stake: "Your customers are fiduciaries and you are their processor, while you are also a fiduciary for your own users and leads. Enterprise deals now arrive with security questionnaires and data processing agreements attached.",
-    focus: ["Processor obligations and DPAs", "Tenant isolation and access control", "Security questionnaire readiness"],
-  },
-  {
-    name: "AI startups",
-    stake: "Training data, prompts, logs and model outputs can all contain personal data. Purpose limits, retention and erasure are hard to honour once data reaches a dataset or a third-party model.",
-    focus: ["Training and inference data mapping", "Prompt and log retention", "Third-party model provider review"],
-  },
-  {
-    name: "Fintech",
-    stake: "Financial and identity data carry high breach impact, and DPDP sits alongside sector rules on data storage, outsourcing and cybersecurity. The safeguards bar is higher here.",
-    focus: ["Safeguards and breach readiness", "Overlap with sector regulation", "Vendor and outsourcing risk"],
-  },
-  {
-    name: "Healthtech",
-    stake: "Health information is among the most sensitive data you can hold. Patients expect discretion, and consent has to be precise about who sees what, and why.",
-    focus: ["Granular consent and access", "Encryption and audit trails", "Clinician and partner data flows"],
-  },
-  {
-    name: "Edtech",
-    stake: "Many learners are under 18. The Act requires verifiable parental consent and prohibits tracking, behavioural monitoring and targeted advertising directed at children.",
-    focus: ["Verifiable parental consent", "Removing tracking for minors", "Age-aware product design"],
-  },
-  {
-    name: "Consumer apps and marketplaces",
-    stake: "Large user bases, heavy analytics and many SDKs mean personal data spreads fast. Consent before tracking, and deletion that actually reaches every SDK, are where most teams fall short.",
-    focus: ["Consent before analytics and ads", "Account deletion across SDKs", "Grievance handling at scale"],
-  },
-];
 
 export default function IndustriesPage() {
   return (
@@ -57,7 +24,7 @@ export default function IndustriesPage() {
             Different risks.
           </>
         }
-        aside={<JumpList label="Sectors" items={industries.map((i) => ({ href: `#${slug(i.name)}`, label: i.name }))} />}
+        aside={<JumpList label="Sectors" items={industries.map((i) => ({ href: `/industries/${i.slug}`, label: i.name }))} />}
         intro="We work only with software companies. Within that, the data you hold and the way it moves decides where readiness work should start."
       />
 
@@ -66,7 +33,9 @@ export default function IndustriesPage() {
           {industries.map((ind) => (
             <Reveal key={ind.name} className="grid gap-6 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-8" stagger={0.07}>
               <RevealItem as="h2" className="heading scroll-mt-28 text-[clamp(1.75rem,2.8vw,2.4rem)] text-ink lg:col-span-4">
-                <span id={slug(ind.name)}>{ind.name}</span>
+                <Link id={ind.slug} href={`/industries/${ind.slug}`} className="transition-colors hover:text-accent-ink">
+                  {ind.name}
+                </Link>
               </RevealItem>
               <RevealItem as="p" className="text-[17px] leading-[1.65] text-ink-2 lg:col-span-5">
                 {ind.stake}
@@ -81,6 +50,13 @@ export default function IndustriesPage() {
                     </li>
                   ))}
                 </ul>
+                <Link
+                  href={`/industries/${ind.slug}`}
+                  className="group mt-5 inline-flex items-center gap-1.5 text-[14.5px] text-ink-2 transition-colors hover:text-ink"
+                >
+                  Risks and a recommended path
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                </Link>
               </RevealItem>
             </Reveal>
           ))}

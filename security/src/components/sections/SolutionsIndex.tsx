@@ -125,7 +125,7 @@ function Detail({ svc, compact }: { svc: (typeof services)[number]; compact?: bo
         <span className="text-ink-3">
           Typical length <span className="text-ink-2">{svc.duration}</span>
         </span>
-        <Link href={`/solutions#${svc.slug}`} className="text-ink-2 transition-colors hover:text-ink">
+        <Link href={`/solutions/${svc.slug}`} className="text-ink-2 transition-colors hover:text-ink">
           Details →
         </Link>
       </div>

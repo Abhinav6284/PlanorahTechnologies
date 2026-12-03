@@ -25,16 +25,6 @@ const ROUTES: [string, number][] = [
   ["/punjab/", 0.9],
   ["/terms/", 0.3],
   ["/work/", 0.8],
-  // Planorah Security (built from ../security, served under /security/)
-  ["/security/", 0.9],
-  ["/security/solutions/", 0.8],
-  ["/security/dpdp/", 0.8],
-  ["/security/industries/", 0.7],
-  ["/security/about/", 0.6],
-  ["/security/contact/", 0.7],
-  ["/security/readiness-check/", 0.7],
-  ["/security/privacy/", 0.3],
-  ["/security/terms/", 0.3],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

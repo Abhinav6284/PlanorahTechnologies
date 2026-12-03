@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
 import { nav, services, site } from "@/lib/site";
+import { resources } from "@/lib/content/dpdp";
 
 export function Footer() {
   return (
     <footer className="relative mt-auto border-t border-line bg-bg">
-      <div className="frame grid gap-12 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-4">
+      <div className="frame grid gap-12 py-16 sm:grid-cols-2 md:py-20 lg:grid-cols-12">
+        <div className="lg:col-span-3">
           <div className="flex items-center gap-2.5 text-ink">
             <LogoMark />
             <span className="text-[15px] font-[560] tracking-[-0.02em]">
@@ -25,10 +26,14 @@ export function Footer() {
         <FooterCol title="Company" links={[...nav, { href: "/readiness-check", label: "Readiness check" }]} />
         <FooterCol
           title="Solutions"
-          links={services.map((s) => ({ href: `/solutions#${s.slug}`, label: s.title }))}
-          className="md:col-span-3"
+          links={services.map((s) => ({ href: `/solutions/${s.slug}`, label: s.title }))}
+          className="lg:col-span-3"
         />
-        <div className="md:col-span-3">
+        <FooterCol
+          title="DPDP"
+          links={[{ href: "/dpdp", label: "Founder’s guide" }, ...resources.map((x) => ({ href: x.href, label: x.title }))]}
+        />
+        <div className="lg:col-span-2">
           <h2 className="text-[13px] font-[520] text-ink">Contact</h2>
           <ul className="mt-4 space-y-2.5 text-[14px] text-ink-3 [overflow-wrap:anywhere]">
             <li>
@@ -64,7 +69,7 @@ export function Footer() {
 function FooterCol({
   title,
   links,
-  className = "md:col-span-2",
+  className = "lg:col-span-2",
 }: {
   title: string;
   links: { href: string; label: string }[];

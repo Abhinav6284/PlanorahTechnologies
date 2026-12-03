@@ -1,5 +1,10 @@
 # Planorah Technologies — website
 
+> **The live site is now the Next.js version in [`web/`](web/README.md)** (with Planorah Security from
+> [`security/`](security/) at `/security/`). Vercel builds it using the root `vercel.json`, which also redirects
+> the old `.html` addresses to the new clean ones. The plain-HTML site described below stays in the repository
+> for reference but is no longer deployed.
+
 Static multi-page site. The published pages are plain HTML sharing one stylesheet and one
 script; nothing needs compiling to deploy. The design is taken from the Planorah visiting card:
 black, orange light through fluted glass, the geometric wordmark, the P, and condensed capitals.
