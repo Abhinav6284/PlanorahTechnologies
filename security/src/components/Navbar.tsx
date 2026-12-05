@@ -49,10 +49,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 ${
         scrolled || open
-          ? "border-b border-line bg-bg/75 backdrop-blur-xl backdrop-saturate-150"
-          : "border-b border-transparent bg-transparent"
+          ? "bg-bg"
+          : "bg-transparent"
       }`}
     >
       <nav className="frame flex h-16 items-center justify-between" aria-label="Primary">

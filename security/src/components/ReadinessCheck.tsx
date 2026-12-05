@@ -182,7 +182,7 @@ export function ReadinessCheck() {
                       aria-pressed={on}
                       className={`h-12 rounded-xl text-[15px] transition-[background-color,box-shadow,color,transform] duration-200 active:scale-[0.98] ${
                         on
-                          ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgb(123_147_255/0.7)]"
+                          ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.7)]"
                           : "bg-surface-2 text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] hover:bg-surface-3 hover:text-ink"
                       }`}
                     >

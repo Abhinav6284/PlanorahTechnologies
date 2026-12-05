@@ -5,7 +5,7 @@ import { resources } from "@/lib/content/dpdp";
 
 export function Footer() {
   return (
-    <footer className="relative mt-auto border-t border-line bg-bg">
+    <footer className="relative mt-auto bg-bg-2">
       <div className="frame grid gap-12 py-16 sm:grid-cols-2 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <div className="flex items-center gap-2.5 text-ink">
@@ -51,8 +51,16 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="frame flex flex-col gap-3 border-t border-line py-6 text-[13px] text-ink-4 sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 Planorah Technologies. All rights reserved.</p>
+      <div className="frame" aria-hidden="true">
+        <svg viewBox="0 0 1000 118" className="block w-full text-ink" role="presentation">
+          <text x="0" y="96" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor" style={{ fontFamily: "var(--font-sans)", fontWeight: 560, fontSize: 124, letterSpacing: "-0.04em" }}>
+            Planorah Security
+          </text>
+        </svg>
+      </div>
+
+      <div className="frame flex flex-col gap-3 py-6 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Planorah Technologies. All rights reserved.</p>
         <div className="flex gap-5">
           <Link href="/privacy" className="transition-colors hover:text-ink-2">
             Privacy

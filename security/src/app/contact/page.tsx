@@ -21,7 +21,7 @@ export default function ContactPage() {
     <section className="grain relative overflow-hidden pb-28 pt-36 md:pb-32 md:pt-48">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[25%] top-[-300px] h-[560px] w-[900px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(123_147_255/0.09),transparent)]"
+        className="pointer-events-none absolute left-[25%] top-[-300px] h-[560px] w-[900px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.09),transparent)]"
       />
       <div className="frame relative grid gap-16 lg:grid-cols-12">
         <div className="max-w-xl lg:col-span-5">
@@ -46,7 +46,7 @@ export default function ContactPage() {
                 <li key={n.t} className="flex gap-4">
                   <span
                     aria-hidden="true"
-                    className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${i === 0 ? "bg-accent shadow-[0_0_10px_rgb(123_147_255/0.9)]" : "bg-ink-4"}`}
+                    className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${i === 0 ? "bg-accent shadow-[0_0_10px_rgb(239_131_84/0.9)]" : "bg-ink-4"}`}
                   />
                   <span>
                     <span className="block text-[15.5px] text-ink">{n.t}</span>

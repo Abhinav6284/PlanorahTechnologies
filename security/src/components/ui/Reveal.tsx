@@ -46,12 +46,12 @@ export function RevealItem({
   children: ReactNode;
   className?: string;
   y?: number;
-  as?: "div" | "li" | "p" | "h1" | "h2" | "h3" | "span";
+  as?: "div" | "li" | "p" | "h1" | "h2" | "h3" | "span" | "figure";
 }) {
   const Comp = motion[as];
   const variants: Variants = {
-    hidden: { opacity: 0, y, filter: "blur(4px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease } },
+    hidden: { opacity: 0, y },
+    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
   };
   return (
     <Comp className={className} variants={variants}>

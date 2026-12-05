@@ -52,7 +52,7 @@ function path(a: Node, b: Node) {
 
 export function DataMapFragment() {
   return (
-    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#0b0d11] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
       <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5 text-[12.5px]">
         <span className="text-ink">Personal data map</span>
@@ -79,18 +79,18 @@ export function DataMapFragment() {
             return (
               <g key={a + b}>
                 <path d={d} fill="none" stroke="rgb(255 255 255 / 0.10)" strokeWidth="1.2" />
-                <path d={d} fill="none" className="flow" stroke={risk ? "#e2716b" : "rgb(169 184 255 / 0.65)"} strokeWidth="1.2" />
+                <path d={d} fill="none" className="flow" stroke={risk ? "#E0504A" : "rgb(242 154 116 / 0.65)"} strokeWidth="1.2" />
               </g>
             );
           })}
           {nodes.map((n) => (
             <g key={n.id} transform={`translate(${n.x},${n.y})`}>
-              <rect width={NW} height={NH} rx="10" fill="#12151b" stroke={n.risk ? "rgb(226 113 107 / 0.45)" : "rgb(255 255 255 / 0.08)"} />
-              <circle cx="16" cy={NH / 2} r="3" fill={n.risk ? "#e2716b" : n.id === "api" || n.id === "pg" ? "#7b93ff" : "#5b606b"} />
-              <text x="30" y="23" fill="#f3f4f6" fontSize="13" fontFamily="inherit">
+              <rect width={NW} height={NH} rx="10" fill="#2F3346" stroke={n.risk ? "rgb(224 80 74 / 0.45)" : "rgb(255 255 255 / 0.08)"} />
+              <circle cx="16" cy={NH / 2} r="3" fill={n.risk ? "#E0504A" : n.id === "api" || n.id === "pg" ? "#EF8354" : "#6E7488"} />
+              <text x="30" y="23" fill="#FFFFFF" fontSize="13" fontFamily="inherit">
                 {n.label}
               </text>
-              <text x="30" y="40" fill="#868b95" fontSize="11.5" fontFamily="inherit">
+              <text x="30" y="40" fill="#A9ADB8" fontSize="11.5" fontFamily="inherit">
                 {n.sub}
               </text>
             </g>
@@ -128,7 +128,7 @@ const tone = {
 
 export function RightsFlowFragment() {
   return (
-    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#0b0d11] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
       <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5 text-[12.5px]">
         <span className="text-ink">Erasure request · REQ-0418</span>
@@ -141,7 +141,7 @@ export function RightsFlowFragment() {
               {i < steps.length - 1 && <span className="absolute left-[6px] top-4 h-full w-px bg-white/[0.08]" />}
               <span
                 className={`relative mt-1 h-[13px] w-[13px] shrink-0 rounded-full ${
-                  s.s === "done" ? "bg-ok/90" : "bg-[#0b0d11] shadow-[inset_0_0_0_1.5px_rgb(123_147_255)]"
+                  s.s === "done" ? "bg-ok/90" : "bg-[#24273A] shadow-[inset_0_0_0_1.5px_rgb(239_131_84)]"
                 }`}
               />
               <span>

@@ -5,7 +5,7 @@ import type { Fragment } from "@/lib/content/solutions";
 
 function Frame({ title, badge, children, caption }: { title: string; badge?: ReactNode; children: ReactNode; caption: string }) {
   return (
-    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#0b0d11] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
       <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5 text-[12.5px]">
         <span className="text-ink">{title}</span>

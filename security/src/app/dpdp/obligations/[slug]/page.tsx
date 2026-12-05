@@ -42,7 +42,7 @@ export default async function ObligationPage({ params }: { params: Promise<{ slu
         title={o.title}
         intro={o.short}
         meta={
-          <span className="inline-flex rounded-full bg-accent/15 px-3 py-1 text-[13px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(123_147_255/0.3)]">
+          <span className="inline-flex rounded-full bg-accent/15 px-3 py-1 text-[13px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.3)]">
             {o.ref}
           </span>
         }

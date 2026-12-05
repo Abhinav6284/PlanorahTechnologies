@@ -13,12 +13,12 @@ export function FinalCta({
     <section className="grain relative overflow-hidden py-28 md:py-40" aria-labelledby="cta-title">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(123_147_255/0.13),rgb(141_123_255/0.05)_60%,transparent)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.13),rgb(242_154_116/0.05)_60%,transparent)]"
       />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-40" />
       <Reveal className="frame relative flex flex-col items-center text-center">
         <RevealItem>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-2 text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_0_40px_-6px_rgb(123_147_255/0.45)]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-2 text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_0_40px_-6px_rgb(239_131_84/0.45)]">
             <LogoMark className="h-6 w-6" />
           </span>
         </RevealItem>

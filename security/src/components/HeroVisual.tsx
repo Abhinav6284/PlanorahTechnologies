@@ -40,7 +40,7 @@ export function HeroVisual() {
         style={{ opacity: glow }}
         className="pointer-events-none absolute -inset-x-[10%] -top-[22%] h-[70%]"
       >
-        <div className="absolute left-1/2 top-[30%] h-[60%] w-[70%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(123_147_255/0.22),rgb(141_123_255/0.08)_55%,transparent)] blur-2xl" />
+        <div className="absolute left-1/2 top-[30%] h-[60%] w-[70%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.22),rgb(242_154_116/0.08)_55%,transparent)] blur-2xl" />
         <div className="absolute left-1/2 top-[52%] h-px w-[56%] -translate-x-1/2 edge-light opacity-70" />
       </motion.div>
 
@@ -80,12 +80,12 @@ export function HeroVisual() {
 
 function Window({ view, setView }: { view: View; setView: (v: View) => void }) {
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[18px] bg-[#0b0d11] text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_40px_120px_-40px_rgb(0_0_0/0.9)]">
+    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[18px] bg-[#24273A] text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_40px_120px_-40px_rgb(0_0_0/0.9)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light" />
       <TopBar />
       <div className="flex min-h-0 flex-1">
         <Sidebar view={view} setView={setView} />
-        <main className="relative min-w-0 flex-1 bg-[#0d0f14]">
+        <main className="relative min-w-0 flex-1 bg-[#272A3C]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={view}
@@ -133,8 +133,8 @@ function TopBar() {
           {["AK", "RS", "PS"].map((i, n) => (
             <span
               key={i}
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-[9.5px] font-medium text-ink ring-2 ring-[#0b0d11] ${
-                n === 2 ? "bg-[#2a3150]" : "bg-surface-3"
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-[9.5px] font-medium text-ink ring-2 ring-[#24273A] ${
+                n === 2 ? "bg-[#4F5D75]" : "bg-surface-3"
               }`}
             >
               {i}
@@ -173,7 +173,7 @@ function Sidebar({ view, setView }: { view: View; setView: (v: View) => void }) 
     { id: "remediation", label: "Remediation", icon: "remediation", view: "remediation" },
   ];
   return (
-    <aside className="flex w-[216px] shrink-0 flex-col border-r border-white/[0.06] bg-[#0b0d11] px-2.5 py-3">
+    <aside className="flex w-[216px] shrink-0 flex-col border-r border-white/[0.06] bg-[#24273A] px-2.5 py-3">
       <p className="px-2 pb-1.5 text-[11.5px] text-ink-4">Workspace</p>
       <ul className="space-y-px">
         {items.map((it) => {

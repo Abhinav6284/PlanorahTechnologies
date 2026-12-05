@@ -119,7 +119,7 @@ export default function SolutionsPage() {
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/[0.08]" />
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${i === 0 ? "bg-accent shadow-[0_0_12px_rgb(123_147_255/0.9)]" : "bg-ink-3"}`}
+                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${i === 0 ? "bg-accent shadow-[0_0_12px_rgb(239_131_84/0.9)]" : "bg-ink-3"}`}
                 />
                 <p className="text-[13px] text-ink-3">{p.when}</p>
                 <h3 className="mt-2 text-[20px] font-[540] tracking-[-0.025em] text-ink">{p.t}</h3>

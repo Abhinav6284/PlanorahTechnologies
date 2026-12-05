@@ -23,7 +23,7 @@ export function PageHeader({
     <section className="grain relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-48">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[20%] top-[-300px] h-[560px] w-[900px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(123_147_255/0.09),transparent)]"
+        className="pointer-events-none absolute left-[20%] top-[-300px] h-[560px] w-[900px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.09),transparent)]"
       />
       <div className="frame relative grid gap-10 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">

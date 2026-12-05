@@ -9,13 +9,13 @@ export function Hero() {
       {/* Low key light from above */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-340px] h-[620px] w-[1100px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(123_147_255/0.10),transparent)]"
+        className="pointer-events-none absolute left-1/2 top-[-340px] h-[620px] w-[1100px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.10),transparent)]"
       />
 
       <div className="frame relative">
         <div className="rise">
           <p className="flex items-center gap-2 text-[14px] text-ink-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgb(123_147_255/0.9)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgb(239_131_84/0.9)]" />
             Security and privacy for software companies
           </p>
         </div>

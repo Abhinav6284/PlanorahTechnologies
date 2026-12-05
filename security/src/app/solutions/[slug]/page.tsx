@@ -97,7 +97,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/[0.08]" />
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${n === 0 ? "bg-accent shadow-[0_0_12px_rgb(123_147_255/0.9)]" : "bg-ink-3"}`}
+                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${n === 0 ? "bg-accent shadow-[0_0_12px_rgb(239_131_84/0.9)]" : "bg-ink-3"}`}
                 />
                 <h3 className="text-[19px] font-[540] tracking-[-0.02em] text-ink">{st.t}</h3>
                 <p className="mt-3 text-[15.5px] leading-[1.6] text-ink-2">{st.d}</p>

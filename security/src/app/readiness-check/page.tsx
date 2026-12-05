@@ -13,7 +13,7 @@ export default function ReadinessPage() {
     <section className="grain relative overflow-hidden pb-28 pt-36 md:pb-32 md:pt-48">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-280px] h-[600px] w-[1000px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(123_147_255/0.10),transparent)]"
+        className="pointer-events-none absolute left-1/2 top-[-280px] h-[600px] w-[1000px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.10),transparent)]"
       />
       <div className="frame relative grid gap-14 lg:grid-cols-12">
         <div className="max-w-xl lg:col-span-4">

@@ -18,7 +18,7 @@ export function DpdpTimeline() {
       <div className="relative hidden h-[230px] md:block">
         <div className="absolute inset-x-0 top-[44px] h-px bg-white/[0.08]" />
         <motion.div
-          className="absolute left-0 top-[44px] h-px origin-left bg-[linear-gradient(90deg,rgb(123_147_255/0.15),rgb(123_147_255/0.9))]"
+          className="absolute left-0 top-[44px] h-px origin-left bg-[linear-gradient(90deg,rgb(239_131_84/0.15),rgb(239_131_84/0.9))]"
           style={{ width: `${TODAY}%` }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -37,12 +37,12 @@ export function DpdpTimeline() {
         ))}
 
         <div className="absolute top-[3px] -translate-x-1/2 text-center" style={{ left: `${TODAY}%` }}>
-          <span className="block rounded-full bg-accent/15 px-2 py-0.5 text-[11.5px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(123_147_255/0.35)]">
+          <span className="block rounded-full bg-accent/15 px-2 py-0.5 text-[11.5px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.35)]">
             Today
           </span>
         </div>
         <span
-          className="absolute top-[41px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(123_147_255/0.18),0_0_18px_rgb(123_147_255/0.9)]"
+          className="absolute top-[41px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(239_131_84/0.18),0_0_18px_rgb(239_131_84/0.9)]"
           style={{ left: `${TODAY}%` }}
         />
 

@@ -90,7 +90,7 @@ export function PrevNext({ prev, next }: { prev?: { href: string; label: string 
 
 export function CodeBlock({ caption, lang, source }: { caption: string; lang: string; source: string }) {
   return (
-    <figure className="overflow-hidden rounded-2xl bg-[#0b0d11] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <figure className="overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
       <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3 text-[12.5px] text-ink-3">
         <span>Example</span>
         <span className="font-mono">{lang}</span>

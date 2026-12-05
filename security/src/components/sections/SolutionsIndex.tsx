@@ -52,7 +52,7 @@ export function SolutionsIndex() {
                     <span
                       aria-hidden="true"
                       className={`h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                        on ? "bg-accent shadow-[0_0_14px_rgb(123_147_255/0.9)]" : "bg-white/10"
+                        on ? "bg-accent shadow-[0_0_14px_rgb(239_131_84/0.9)]" : "bg-white/10"
                       }`}
                     />
                   </button>

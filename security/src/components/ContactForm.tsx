@@ -7,7 +7,7 @@ import { buttonClass, Arrow } from "./ui/Button";
 const sizes = ["1–10", "11–50", "51–200", "201–1,000", "1,000+"];
 
 const field =
-  "w-full rounded-xl bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-ink-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] outline-none transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] focus:shadow-[inset_0_0_0_1px_rgb(123_147_255/0.7),0_0_0_4px_rgb(123_147_255/0.12)]";
+  "w-full rounded-xl bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-ink-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] outline-none transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] focus:shadow-[inset_0_0_0_1px_rgb(239_131_84/0.7),0_0_0_4px_rgb(239_131_84/0.12)]";
 
 export function ContactForm() {
   const [interests, setInterests] = useState<string[]>([]);
@@ -77,7 +77,7 @@ export function ContactForm() {
                 onClick={() => toggle(s.title)}
                 className={`rounded-full px-3.5 py-2 text-[13.5px] transition-[background-color,color,box-shadow] duration-200 ${
                   on
-                    ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgb(123_147_255/0.6)]"
+                    ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.6)]"
                     : "bg-surface text-ink-3 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] hover:text-ink"
                 }`}
               >
