@@ -1,38 +1,37 @@
+import Link from "next/link";
 import { Reveal, RevealItem } from "../ui/Reveal";
-import { Photo } from "./Photo";
+import { Arrow } from "../ui/Button";
 
-/** A photograph with two figure tiles, butted together without gutters. */
+const facts = [
+  { n: "₹250 crore", t: "Maximum penalty for failing to keep reasonable security safeguards." },
+  { n: "72 hours", t: "To send the Data Protection Board a detailed report after a breach." },
+  { n: "May 2027", t: "When notice, consent, safeguards and rights duties all apply." },
+];
+
+/** One flat coral band: what the law puts at stake, as three figures set in type. */
 export function Stakes() {
   return (
-    <section aria-labelledby="stakes-title" className="bg-paper pt-28 text-gunmetal md:pt-40">
-      <Reveal className="frame grid gap-6 pb-10 md:grid-cols-12 md:items-end md:pb-12">
-        <RevealItem as="h2" className="t-heading md:col-span-6">
-          <span id="stakes-title">What one breach can cost</span>
-        </RevealItem>
-        <RevealItem as="p" className="t-body max-w-[46ch] text-slate md:col-span-5 md:col-start-8">
-          An exchange like this one put each number on one line. Today one customer’s phone number sits in eleven
-          places: your database, warehouse, analytics, support inbox, logs and backups.
-        </RevealItem>
-      </Reveal>
+    <section aria-labelledby="stakes-title" className="bg-accent py-24 text-gunmetal md:py-32">
+      <div className="frame">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="stakes-title" className="t-heading">
+            What the DPDP Act puts at stake
+          </h2>
 
-      <div className="grid lg:h-[min(62vw,860px)] lg:grid-cols-[2fr_1fr]">
-        <div className="aspect-[4/3] overflow-hidden lg:aspect-auto">
-          <Photo name="exchange" className="drift" />
         </div>
-        <Reveal className="grid grid-cols-2 lg:grid-cols-1 lg:grid-rows-2" stagger={0.12}>
-          <RevealItem className="min-h-[50vw] bg-accent p-5 text-gunmetal sm:p-7 lg:min-h-0 lg:p-8">
-            <p className="t-display">₹250 crore</p>
-            <p className="t-body mt-4 max-w-[26ch]">
-              The maximum penalty for failing to keep reasonable security safeguards.
-            </p>
-          </RevealItem>
-          <RevealItem className="min-h-[50vw] bg-slate p-5 text-ink sm:p-7 lg:min-h-0 lg:p-8">
-            <p className="t-display">72 hours</p>
-            <p className="t-body mt-4 max-w-[26ch]">
-              To send the Data Protection Board a detailed report after you learn of a breach.
-            </p>
-          </RevealItem>
+        <Reveal className="mt-14 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-8" stagger={0.1}>
+          {facts.map((f) => (
+            <RevealItem key={f.n}>
+              <p className="t-display whitespace-nowrap" style={{ fontSize: "clamp(2.75rem, 4.4vw, 4.25rem)" }}>{f.n}</p>
+              <p className="t-body mt-4 max-w-[28ch]">{f.t}</p>
+            </RevealItem>
+          ))}
         </Reveal>
+        <div className="mt-14 md:mt-20">
+          <Link href="/dpdp" className="group/btn t-body inline-flex items-center gap-2 font-[560] underline decoration-gunmetal/40 underline-offset-4 hover:decoration-gunmetal">
+            Read the founder’s guide <Arrow />
+          </Link>
+        </div>
       </div>
     </section>
   );

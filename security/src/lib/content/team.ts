@@ -1,8 +1,7 @@
 /* ══════════════════════════════════════════════
    EDIT THIS — the Planorah Security team.
-   Replace each placeholder with a real person. Set `placeholder: false` once
-   the entry is real. Photos go in public/team/ (square, at least 800×800),
-   referenced as "/team/name.jpg" (the /security prefix is added for you).
+   Only entries with `placeholder: false` are shown on the Team page.
+   To add someone, fill in an entry and set `placeholder: false`.
    ══════════════════════════════════════════════ */
 
 export type Member = {
@@ -10,40 +9,26 @@ export type Member = {
   role: string;
   bio: string;
   focus: string[];
-  photo?: string;
   linkedin?: string;
   placeholder: boolean;
 };
 
 export const team: Member[] = [
   {
-    name: "Team member name",
-    role: "Founder and engagement lead",
-    bio: "Add two sentences on this person’s background: where they have worked, what they have built, and why they lead Planorah Security engagements.",
-    focus: ["DPDP readiness", "Engagement leadership"],
-    placeholder: true,
+    name: "Abhinav Goyal",
+    role: "Software developer and compliance practitioner",
+    bio: "Builds software at Planorah Technologies and leads the DPDP readiness work, from mapping personal data in the codebase to shipping the controls that fix the gaps.",
+    focus: ["DPDP readiness", "Privacy engineering", "Data mapping"],
+    placeholder: false,
   },
   {
-    name: "Team member name",
-    role: "Security engineer",
-    bio: "Add two sentences on this person’s background in application and cloud security, and the kinds of systems they have secured.",
-    focus: ["Cloud and application security", "Incident response"],
-    placeholder: true,
+    name: "Ruchika Bhatt",
+    role: "Advocate | Litigation Associate",
+    bio: "Reads the DPDP Act and Rules the way a dispute would test them, and works on notices, consent language, processor contracts and breach response.",
+    focus: ["DPDP Act and Rules", "Notices and contracts", "Breach response"],
+    placeholder: false,
   },
-  {
-    name: "Team member name",
-    role: "Privacy engineer",
-    bio: "Add two sentences on this person’s experience building consent, retention and rights workflows into software products.",
-    focus: ["Consent and retention", "Rights workflows"],
-    placeholder: true,
-  },
-  {
-    name: "Team member name",
-    role: "Compliance analyst",
-    bio: "Add two sentences on this person’s experience mapping data, writing notices and keeping compliance records current.",
-    focus: ["Data mapping", "Notices and records"],
-    placeholder: true,
-  },
+  // More people to come: copy an entry above, fill it in and set placeholder to false.
 ];
 
 export const disciplines = [

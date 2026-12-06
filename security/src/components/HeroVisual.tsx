@@ -30,20 +30,9 @@ export function HeroVisual() {
   const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start end", "start 0.25"] });
   const rotateX = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [18, 0]);
   const scaleIn = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.94, 1]);
-  const glow = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
 
   return (
-    <div className="relative" style={{ perspective: 1800 }}>
-      {/* Light source behind the product */}
-      <motion.div
-        aria-hidden="true"
-        style={{ opacity: glow }}
-        className="pointer-events-none absolute -inset-x-[10%] -top-[22%] h-[70%]"
-      >
-        <div className="absolute left-1/2 top-[30%] h-[60%] w-[70%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.22),rgb(242_154_116/0.08)_55%,transparent)] blur-2xl" />
-        <div className="absolute left-1/2 top-[52%] h-px w-[56%] -translate-x-1/2 edge-light opacity-70" />
-      </motion.div>
-
+    <div data-ui className="relative" style={{ perspective: 1800 }}>
       <motion.div
         ref={wrapRef}
         style={{ rotateX, scale: scaleIn, transformOrigin: "50% 0%" }}
@@ -63,11 +52,6 @@ export function HeroVisual() {
             <Window view={view} setView={setView} />
           </div>
         </div>
-        {/* Fade the bottom of the product into the page */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(to_bottom,transparent,var(--color-bg)_92%)]"
-        />
         <ViewSwitch view={view} setView={setView} />
       </motion.div>
     </div>
