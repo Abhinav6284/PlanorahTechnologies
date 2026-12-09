@@ -59,6 +59,16 @@ export function Footer() {
         </svg>
       </div>
 
+      <div className="frame space-y-2 pt-6 text-[13px] leading-relaxed text-ink-3">
+        <p>
+          Planorah Technologies · {site.entityType} · GSTIN {site.gstin}
+        </p>
+        <p className="max-w-[90ch]">
+          Planorah Technologies provides technical compliance and engineering services. Legal advice is provided
+          independently by an enrolled advocate. Nothing on this site is legal advice or solicitation of legal work.
+        </p>
+      </div>
+
       <div className="frame flex flex-col gap-3 py-6 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Planorah Technologies. All rights reserved.</p>
         <div className="flex gap-5">

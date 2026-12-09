@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   env: {
     FORM_ENDPOINT: process.env.FORM_ENDPOINT ?? "",
     PRIVACY_EMAIL: process.env.PRIVACY_EMAIL ?? "",
+    CONTACT_EMAIL: process.env.CONTACT_EMAIL ?? "",
   },
   turbopack: {
     rules: {

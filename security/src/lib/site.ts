@@ -3,12 +3,16 @@ export const site = {
   parent: "Planorah Technologies",
   parentUrl: "/",
   url: "https://www.planorahtechnologies.com/security",
-  email: "planorahtechnologies@gmail.com",
+  // Public contact address on every page. Set CONTACT_EMAIL at build time.
+  email: process.env.CONTACT_EMAIL || "hello@planorahtechnologies.com",
   // Grievance contact named in the privacy policy. Set PRIVACY_EMAIL at build time.
   grievanceOfficer: "Abhinav Goyal",
   privacyEmail: process.env.PRIVACY_EMAIL || "<PRIVACY_EMAIL>",
   phone: "+91 77102 23342",
   phoneHref: "tel:+917710223342",
+  // Legal identity shown in the footer. Fill these in once confirmed.
+  entityType: "<ENTITY TYPE>",
+  gstin: "<GSTIN>",
   address: "Chaudhary Complex, Rahon Rd., Ludhiana, Punjab 141007",
   description:
     "Planorah Security helps software and SaaS companies understand, implement and maintain data privacy and security readiness, including India's DPDP Act, without building an internal compliance team.",
