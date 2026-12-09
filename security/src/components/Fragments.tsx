@@ -50,6 +50,11 @@ function path(a: Node, b: Node) {
   return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
 }
 
+/** The visible label every mock-up carries: none of these screens show a real client. */
+export function SampleTag({ className = "mt-1 block text-ink-4" }: { className?: string }) {
+  return <span className={className}>Illustration · sample data</span>;
+}
+
 export function DataMapFragment() {
   return (
     <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
@@ -98,7 +103,8 @@ export function DataMapFragment() {
         </svg>
       </div>
       <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
-        A sample map from a discovery engagement: every system that touches personal data, and where erasure would fail today.
+        An illustrative data map, using sample data.
+        <SampleTag />
       </figcaption>
     </figure>
   );
@@ -166,6 +172,10 @@ export function RightsFlowFragment() {
           </ul>
         </div>
       </div>
+      <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
+        An illustrative erasure request, using sample data.
+        <SampleTag />
+      </figcaption>
     </figure>
   );
 }

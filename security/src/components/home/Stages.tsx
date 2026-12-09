@@ -39,7 +39,7 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
     <section aria-labelledby="stages-title" className="bg-bg text-ink">
       <div className="grid lg:min-h-[88svh] lg:grid-cols-2">
         {/* The plate: the product, cropped square */}
-        <div className="flex items-center p-5 md:p-10">
+        <div className="flex flex-col justify-center p-5 md:p-10">
           <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-slate">
             {stages.map((st, k) => (
               <div
@@ -53,6 +53,7 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
               </div>
             ))}
           </div>
+          <p className="t-small mt-4 text-ink-3">Illustration · sample data</p>
         </div>
 
         {/* The text column */}

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// Eighteen months after the DPDP Rules were notified in November 2025.
+// Eighteen months after the DPDP Rules were notified in November 2025. The offset fixes the
+// instant at midnight IST, so the count is the same whatever the visitor's timezone.
 const DEADLINE = Date.parse("2027-05-13T00:00:00+05:30");
 
 /** Days until most DPDP obligations apply, counting down live. Without script it shows the count at build time. */
@@ -25,7 +26,7 @@ export function Countdown() {
       <span className="tabular text-ink-3" suppressHydrationWarning aria-hidden="true">
         {clock}
       </span>{" "}
-      until May 2027, when most DPDP obligations apply.
+      until 13 May 2027, when most DPDP obligations apply.
     </p>
   );
 }

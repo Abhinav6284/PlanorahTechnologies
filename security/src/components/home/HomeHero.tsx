@@ -37,6 +37,7 @@ export function HomeHero() {
 
       <div style={d(300)} className="rise frame mt-14 md:mt-20">
         <HeroVisual />
+        <p className="t-small mt-4 text-ink-3">Illustration · sample data</p>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 /* More interface fragments of the Planorah Security workspace, used on solution pages. */
 import type { ReactNode } from "react";
-import { DataMapFragment, RightsFlowFragment } from "./Fragments";
+import { DataMapFragment, RightsFlowFragment, SampleTag } from "./Fragments";
 import type { Fragment } from "@/lib/content/solutions";
 
 function Frame({ title, badge, children, caption }: { title: string; badge?: ReactNode; children: ReactNode; caption: string }) {
@@ -12,7 +12,10 @@ function Frame({ title, badge, children, caption }: { title: string; badge?: Rea
         {badge}
       </div>
       {children}
-      <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">{caption}</figcaption>
+      <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
+        {caption}
+        <SampleTag />
+      </figcaption>
     </figure>
   );
 }
