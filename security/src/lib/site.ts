@@ -15,7 +15,7 @@ export const nav = [
   { href: "/solutions", label: "Solutions" },
   { href: "/dpdp", label: "DPDP" },
   { href: "/industries", label: "Industries" },
-  { href: "/team", label: "Team" },
+  { href: "/team", label: "Founder" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

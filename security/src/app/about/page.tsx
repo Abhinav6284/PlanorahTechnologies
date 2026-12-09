@@ -93,10 +93,10 @@ export default function AboutPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-3">Team</dt>
+              <dt className="text-[13px] text-ink-3">Founder</dt>
               <dd className="mt-1.5 text-[17px] text-ink">
                 <Link href="/team" className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white/60">
-                  Meet the people
+                  About the founder
                 </Link>
               </dd>
             </div>
