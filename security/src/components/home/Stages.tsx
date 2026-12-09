@@ -13,7 +13,7 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
     {
       tab: "Assess",
       title: "Find out where you stand",
-      body: "We read your code paths, data flows and vendor contracts against the Act and the Rules, then map every place personal data lives.",
+      body: "We read your code paths, data flows and vendor list against the Act and the Rules, then map every place personal data lives.",
       slugs: ["readiness-assessment", "data-discovery"],
       plate: plates[0],
     },

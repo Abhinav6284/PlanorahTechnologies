@@ -28,9 +28,9 @@ export const industries: Industry[] = [
     path: ["readiness-assessment", "safeguards-review", "ongoing-support"],
     faqs: [
       { q: "Who is the fiduciary for data inside our product?", a: "Usually your customer, with you as processor, as long as you only process it on their instructions. For your own marketing, billing and account data, you are the fiduciary." },
-      { q: "Can you help with customer security questionnaires?", a: "Yes. Ongoing support includes answering questionnaires and maintaining the documentation behind the answers." },
+      { q: "Can you help with customer security questionnaires?", a: "With the parts about safeguards and data handling, yes, using the baseline and data map we build with you." },
     ],
-    focus: ["Processor obligations and DPAs", "Tenant isolation and access control", "Security questionnaire readiness"],
+    focus: ["Processor and vendor mapping", "Tenant isolation and access control", "Safeguards evidence for customer reviews"],
   },
   {
     slug: "ai-startups",
@@ -50,7 +50,7 @@ export const industries: Industry[] = [
       { q: "Can we train on user data?", a: "Only for a purpose you have clearly given notice of and, where needed, obtained consent for. Many teams separate product use from training and make training opt-in." },
       { q: "Are model API providers processors?", a: "In most set-ups, yes. Their contracts, retention settings and regions need the same review as any other processor." },
     ],
-    focus: ["Training and inference data mapping", "Prompt and log retention", "Third-party model provider review"],
+    focus: ["Training and inference data mapping", "Prompt and log retention", "Mapping data sent to model providers"],
   },
   {
     slug: "fintech",
@@ -70,7 +70,7 @@ export const industries: Industry[] = [
       { q: "Does DPDP override sector localisation rules?", a: "No. The Act says stricter requirements under other laws continue to apply, so sector rules still govern where certain data must be stored." },
       { q: "Can we keep KYC data after an account closes?", a: "Where another law requires it, yes. The retention schedule should record which law and for how long." },
     ],
-    focus: ["Safeguards and breach readiness", "Overlap with sector regulation", "Vendor and outsourcing risk"],
+    focus: ["Safeguards and breach readiness", "Retention alongside sector record-keeping", "Vendor and processor mapping"],
   },
   {
     slug: "healthtech",
@@ -87,7 +87,7 @@ export const industries: Industry[] = [
     obligations: ["consent", "security-safeguards", "data-principal-rights"],
     path: ["readiness-assessment", "safeguards-review", "privacy-implementation"],
     faqs: [
-      { q: "Do the children’s data exemptions apply to us?", a: "The Rules exempt some healthcare uses from parts of the children’s data duties, within limits. We check whether your specific use qualifies." },
+      { q: "Do the children’s data exemptions apply to us?", a: "The Rules exempt some healthcare uses from parts of the children’s data duties, within limits. Whether your use qualifies is a legal question, and one we put to legal review." },
       { q: "How granular should consent be?", a: "Granular enough that a patient understands each purpose and recipient. That usually means separating care delivery from research, marketing and sharing with partners." },
     ],
     focus: ["Granular consent and access", "Encryption and audit trails", "Clinician and partner data flows"],
@@ -117,7 +117,7 @@ export const industries: Industry[] = [
     name: "Consumer apps and marketplaces",
     short: "Large user bases, many SDKs, data that spreads fast.",
     stake:
-      "Large user bases, heavy analytics and many SDKs mean personal data spreads fast. Consent before tracking, and deletion that actually reaches every SDK, are where most teams fall short.",
+      "Large user bases, heavy analytics and many SDKs mean personal data spreads fast. Consent before tracking, and deletion that actually reaches every SDK, are where teams commonly fall short.",
     data: ["Profiles, contacts and addresses", "Location and device identifiers", "Orders, payments and reviews", "Messages between buyers and sellers"],
     risks: [
       { t: "SDK sprawl", d: "Each analytics, attribution and ads SDK is a processor receiving personal data." },
@@ -127,10 +127,10 @@ export const industries: Industry[] = [
     obligations: ["consent", "retention-and-erasure", "data-principal-rights"],
     path: ["data-discovery", "privacy-implementation", "rights-workflows"],
     faqs: [
-      { q: "Does the three-year inactivity rule apply to us?", a: "The Rules apply it to e-commerce, online gaming and social media platforms above set user thresholds. We check whether your platform falls in a covered class." },
+      { q: "Does the three-year inactivity rule apply to us?", a: "The Rules apply it to e-commerce, online gaming and social media platforms above set user thresholds. Whether your platform falls in a covered class is a legal question, and one we put to legal review." },
       { q: "How do we handle requests at scale?", a: "With self-service in the app for the common requests, automated fan-out to systems and vendors, and a queue for the exceptions." },
     ],
-    focus: ["Consent before analytics and ads", "Account deletion across SDKs", "Grievance handling at scale"],
+    focus: ["Consent before analytics and ads", "Account deletion across SDKs", "Deletion and retention at scale"],
   },
 ];
 

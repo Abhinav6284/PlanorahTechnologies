@@ -34,7 +34,7 @@ export const disciplines = [
   },
   {
     t: "Compliance programme",
-    d: "Notices, records, processor contracts and the evidence that shows your controls work.",
+    d: "Notices, records, the processor list and the evidence that shows your controls work.",
   },
   {
     t: "Working with your counsel",

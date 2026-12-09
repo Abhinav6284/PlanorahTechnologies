@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 const phases = [
-  { when: "Week 1", t: "Discover", d: "Kick-off with founders and engineering. We read your architecture, vendors, notices and contracts, and map where personal data lives." },
-  { when: "Weeks 2–3", t: "Assess", d: "Obligation-by-obligation review against the Act and Rules, plus a safeguards review of your cloud and application." },
+  { when: "Week 1", t: "Discover", d: "Kick-off with founders and engineering. We read your architecture, vendors and notices, and map where personal data lives." },
+  { when: "Weeks 2–3", t: "Assess", d: "Obligation-by-obligation review against the Act and Rules, plus a review against a safeguards baseline: access, encryption, logging and backups." },
   { when: "Week 4", t: "Plan", d: "A risk-ranked remediation plan with owners and estimates, delivered as tasks your team can pick up immediately." },
   { when: "Ongoing", t: "Implement and maintain", d: "We pair with your engineers on fixes, review new features and vendors, and keep your records current." },
 ];

@@ -15,6 +15,8 @@ export type Solution = {
   obligations: string[]; // obligation slugs this engagement addresses
   related: string[]; // solution slugs
   fragment: Fragment;
+  /** An optional smaller, fixed-price way in, shown above the main engagement. */
+  entry?: { title: string; length: string; price: string; body: string };
 };
 
 export const solutions: Solution[] = [
@@ -23,7 +25,7 @@ export const solutions: Solution[] = [
     title: "DPDP Readiness Assessment",
     short: "Know exactly where you stand against the Act and the Rules.",
     summary:
-      "A structured review of your product, data flows and internal practices against the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025. We read your code paths and vendor contracts, not just your policies.",
+      "A structured review of your product, data flows and internal practices against the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025. We read your code paths and vendor list, not just your policies.",
     outcome: "A prioritised gap report your engineering team can act on the same week.",
     deliverables: [
       "Obligation-by-obligation gap analysis",
@@ -58,12 +60,12 @@ export const solutions: Solution[] = [
         items: [
           "Access control, encryption and logging on production systems",
           "Incident detection and the breach notification path",
-          "Processor contracts and cross-border transfers",
+          "Which processors receive personal data, and in which regions",
         ],
       },
     ],
     steps: [
-      { t: "Kick-off and document review", d: "A 60-minute session with founders and engineering, then a read of your architecture, notices, contracts and vendor list." },
+      { t: "Kick-off and document review", d: "A 60-minute session with founders and engineering, then a read of your architecture, notices and vendor list." },
       { t: "System walkthroughs", d: "Short working sessions with the engineers who own each system that touches personal data." },
       { t: "Obligation-by-obligation assessment", d: "Each obligation rated ready, partial or gap, with the evidence behind the rating." },
       { t: "Remediation plan and readout", d: "Gaps ranked by risk and effort, assigned to owners, and walked through with your leadership team." },
@@ -76,6 +78,12 @@ export const solutions: Solution[] = [
     obligations: ["notice", "consent", "security-safeguards", "breach-notification", "data-principal-rights", "retention-and-erasure", "childrens-data", "processors"],
     related: ["data-discovery", "privacy-implementation", "safeguards-review"],
     fragment: "overview",
+    entry: {
+      title: "Readiness Sprint",
+      length: "5 days",
+      price: "Fixed price from ₹<PRICE>",
+      body: "External scan + code/database personal-data discovery + gap report with legal review.",
+    },
   },
   {
     slug: "data-discovery",
@@ -87,7 +95,7 @@ export const solutions: Solution[] = [
     deliverables: [
       "System-level personal data inventory",
       "Data flow diagrams across vendors and regions",
-      "Purpose and lawful-basis register",
+      "Purpose and retention register",
     ],
     duration: "1–3 weeks",
     forWhom: [
@@ -98,7 +106,7 @@ export const solutions: Solution[] = [
     scope: [
       { area: "Systems", items: ["Primary databases and replicas", "Warehouses, exports and BI tools", "Object storage and backups"] },
       { area: "Third parties", items: ["Analytics, attribution and advertising SDKs", "Support, CRM and marketing tools", "Payment, email and messaging providers"] },
-      { area: "Context for each flow", items: ["Categories of personal data", "Purpose and legal basis", "Retention period and region"] },
+      { area: "Context for each flow", items: ["Categories of personal data", "Purpose", "Retention period and region"] },
     ],
     steps: [
       { t: "Collection points", d: "Every screen, form, API and integration where personal data enters the product." },
@@ -193,12 +201,12 @@ export const solutions: Solution[] = [
     title: "Security Safeguards Review",
     short: "Reasonable safeguards, demonstrated, not assumed.",
     summary:
-      "The Act requires reasonable security safeguards to prevent personal data breaches. We review access control, encryption, logging, secrets, cloud configuration and incident response, and we prepare you for breach notification.",
+      "The Act requires reasonable security safeguards to prevent personal data breaches. We review access control, encryption, logging, backups and secrets against a practical baseline, and write the breach-response runbook you would follow.",
     outcome: "A safeguards baseline you can evidence to customers and regulators.",
     deliverables: [
-      "Cloud and application security review",
+      "Safeguards baseline review",
       "Access and logging baseline",
-      "Breach response and notification playbook",
+      "Breach-response runbook with notification templates",
     ],
     duration: "2–4 weeks",
     forWhom: [
@@ -213,12 +221,12 @@ export const solutions: Solution[] = [
     ],
     steps: [
       { t: "Baseline", d: "Review configuration, policies and evidence against a practical safeguards checklist." },
-      { t: "Targeted testing", d: "Hands-on review of the highest-risk paths: admin tools, data exports and production access." },
-      { t: "Playbook", d: "A breach response playbook with roles, decision points and notification templates." },
-      { t: "Tabletop", d: "A rehearsal of a realistic incident with your team, followed by fixes." },
+      { t: "Focused review", d: "A closer look at the highest-risk paths: admin tools, data exports and production access." },
+      { t: "Runbook", d: "A breach-response runbook with roles, decision points and notification templates." },
+      { t: "Rehearsal", d: "A walk-through of the runbook against a realistic incident with your team, followed by fixes." },
     ],
     faqs: [
-      { q: "Is this a penetration test?", a: "It is broader and less exploit-focused. We can include targeted testing of high-risk paths, and we can work alongside your existing penetration testing provider." },
+      { q: "Is this a penetration test?", a: "No. It is a review of your safeguards against a baseline, not exploit testing. If you need a penetration test, use a specialist provider; the baseline gives them a clear starting point." },
       { q: "What counts as ‘reasonable’ safeguards?", a: "The Rules set minimum measures such as encryption or masking, access control, logging and monitoring, and backups. Beyond that, reasonable depends on the volume and sensitivity of the data you hold." },
     ],
     obligations: ["security-safeguards", "breach-notification", "processors"],
@@ -228,13 +236,13 @@ export const solutions: Solution[] = [
   {
     slug: "ongoing-support",
     title: "Ongoing Compliance Support",
-    short: "A privacy and security function, without the headcount.",
+    short: "Privacy engineering support that keeps pace with your releases.",
     summary:
-      "Every new feature, vendor and market changes your obligations. We stay on as your fractional privacy and security team: reviewing launches, answering customer security questionnaires and keeping your records current.",
+      "Every new feature, vendor and market changes your obligations. We stay on month to month: reviewing launches and new vendors, keeping your data map and retention rules current, and helping answer the safeguards questions customers ask.",
     outcome: "Readiness that keeps pace with your release cycle.",
     deliverables: [
       "Feature and vendor privacy reviews",
-      "Security questionnaire and DPA support",
+      "Help answering customer safeguards questions",
       "Quarterly readiness check-ins",
     ],
     duration: "Monthly",
@@ -245,13 +253,13 @@ export const solutions: Solution[] = [
     ],
     scope: [
       { area: "Product", items: ["Privacy review of new features before launch", "New vendor and SDK reviews", "Updates to notices and records"] },
-      { area: "Customers", items: ["Security questionnaires", "Data processing agreements", "Trust and security documentation"] },
-      { area: "Programme", items: ["Quarterly readiness check-ins", "Rights request and incident support", "Changes in law and guidance"] },
+      { area: "Customers", items: ["Safeguards sections of security questionnaires", "Evidence from your safeguards baseline", "Data map extracts for customer reviews"] },
+      { area: "Programme", items: ["Quarterly readiness check-ins", "Deletion requests and breach-runbook support", "Updates when the Rules or guidance change"] },
     ],
     steps: [
       { t: "Onboarding", d: "We learn your product, team and backlog, building on any earlier assessment." },
       { t: "Embedded reviews", d: "Launch and vendor reviews in your existing workflow, not a separate process." },
-      { t: "Customer support", d: "Questionnaires and contracts answered with your team, from one source of truth." },
+      { t: "Customer questions", d: "Safeguards questions answered with your team, from one source of truth." },
       { t: "Quarterly check-in", d: "A short review of readiness, new risks and the next quarter’s priorities." },
     ],
     faqs: [

@@ -36,13 +36,25 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         title={s.title}
         intro={s.summary}
         meta={
+          <div className="flex flex-col gap-6">
+            {s.entry && (
+              <div className="max-w-xl rounded-lg bg-surface p-6">
+                <p className="text-[13px] text-ink-3">Start smaller</p>
+                <p className="mt-2 text-[19px] font-[560] tracking-[-0.02em] text-ink">{s.entry.title}</p>
+                <p className="mt-1 text-[14px] text-accent-ink">
+                  {s.entry.length} · {s.entry.price}
+                </p>
+                <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">{s.entry.body}</p>
+              </div>
+            )}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button href="/contact" arrow>
               Discuss this engagement
             </Button>
             <p className="text-[14px] text-ink-3">
-              Typical length <span className="text-ink-2">{s.duration}</span>
+              {s.entry ? "Full assessment, typical length" : "Typical length"} <span className="text-ink-2">{s.duration}</span>
             </p>
+          </div>
           </div>
         }
         aside={
