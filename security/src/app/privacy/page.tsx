@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="30 November 2026">
+    <LegalPage title="Privacy policy" updated="9 December 2026">
       <h2>Who we are</h2>
       <p>
         Planorah Security is an initiative of Planorah Technologies, {site.address} (“we”, “us”). This policy explains
@@ -20,8 +20,13 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Information you send us.</strong> When you email us, including through the contact form or the
-          readiness check, we receive your name, email address, company, and anything else you choose to include.
+          <strong>Information you send us.</strong> When you email us, or email us your readiness check results, we
+          receive your name, email address, company, and anything else you choose to include.
+        </li>
+        <li>
+          <strong>Contact form submissions.</strong> The contact form sends your name, work email, company, team size,
+          the services you select, your message and your consent to a third-party form and email service, which
+          stores the submission and forwards it to us. We use it only to respond to your enquiry.
         </li>
         <li>
           <strong>Readiness check answers.</strong> These are processed only in your browser. We receive them only if
@@ -29,7 +34,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Technical data.</strong> Our hosting provider may process IP addresses and request logs to deliver
-          and secure the website. We do not use advertising or analytics cookies.
+          and secure the website. These Planorah Security pages do not use advertising or analytics cookies and do not
+          load third-party scripts or fonts.
         </li>
         <li>
           <strong>Client engagement data.</strong> During an engagement we may access personal data held by our
@@ -52,11 +58,15 @@ export default function PrivacyPage() {
 
       <h2>Who we share it with</h2>
       <p>
-        We share personal data only with service providers that help us operate, such as email and hosting providers,
+        We share personal data only with service providers that help us operate, such as our hosting provider, our
+        email provider and the form service that receives contact form submissions,
         under contracts that require them to protect it. We may disclose data where the law requires us to.
       </p>
 
       <h2>How we protect it</h2>
+      {/* TODO(owner): confirm each claim below is true today before publishing: (1) MFA is enabled on every
+          account that holds personal data, (2) encryption in transit and at rest with each provider, and (3) a
+          written, documented breach-response process exists. Remove or reword any that are not. */}
       <p>
         We apply the same safeguards we recommend: access limited to people who need it, multi-factor
         authentication, encryption in transit and at rest where our providers support it, and a documented breach
@@ -69,6 +79,12 @@ export default function PrivacyPage() {
         it, withdraw consent, nominate another person to exercise your rights, and raise a grievance. Email{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a> and we will respond within the time the law requires. If you
         are not satisfied with our response, you may complain to the Data Protection Board of India.
+      </p>
+
+      <h2>Grievance contact</h2>
+      <p>
+        Grievance contact: {site.grievanceOfficer},{" "}
+        <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>.
       </p>
 
       <h2>Contact</h2>

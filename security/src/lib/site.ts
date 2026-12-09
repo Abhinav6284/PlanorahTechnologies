@@ -4,6 +4,9 @@ export const site = {
   parentUrl: "/",
   url: "https://www.planorahtechnologies.com/security",
   email: "planorahtechnologies@gmail.com",
+  // Grievance contact named in the privacy policy. Set PRIVACY_EMAIL at build time.
+  grievanceOfficer: "Abhinav Goyal",
+  privacyEmail: process.env.PRIVACY_EMAIL || "<PRIVACY_EMAIL>",
   phone: "+91 77102 23342",
   phoneHref: "tel:+917710223342",
   address: "Chaudhary Complex, Rahon Rd., Ludhiana, Punjab 141007",

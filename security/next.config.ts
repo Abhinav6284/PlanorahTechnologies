@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   // Inlined at build time (the site is a static export). Set them in Vercel's environment settings.
   env: {
     FORM_ENDPOINT: process.env.FORM_ENDPOINT ?? "",
+    PRIVACY_EMAIL: process.env.PRIVACY_EMAIL ?? "",
   },
   turbopack: {
     rules: {
