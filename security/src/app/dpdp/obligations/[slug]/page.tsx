@@ -134,7 +134,7 @@ export default async function ObligationPage({ params }: { params: Promise<{ slu
               <span id="gaps">Where teams fall short.</span>
             </RevealItem>
             <RevealItem as="p" className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-2">
-              The gaps we see most often in software companies, and the first things a regulator or customer would find.
+              Common gaps in software companies, and the first things a regulator or customer would find.
             </RevealItem>
           </Reveal>
           <Reveal as="ul" className="md:col-span-6 md:col-start-7" stagger={0.07}>

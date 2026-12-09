@@ -58,7 +58,7 @@ export default function PrivacyPage() {
 
       <h2>How we protect it</h2>
       <p>
-        We apply the same safeguards we recommend to our clients: access limited to people who need it, multi-factor
+        We apply the same safeguards we recommend: access limited to people who need it, multi-factor
         authentication, encryption in transit and at rest where our providers support it, and a documented breach
         response process.
       </p>

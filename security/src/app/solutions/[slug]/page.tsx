@@ -69,7 +69,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
       <section className="bg-bg-2 py-24 md:py-32" aria-labelledby="scope-title">
         <div className="frame">
-          <SectionHead id="scope-title" title="What we review." intro="The scope we agree at kick-off. We adjust it to your product, but rarely leave any of these out." />
+          <SectionHead id="scope-title" title="What we review." intro="The scope we agree at kick-off. We adjust it to your product; most products need all of these." />
           <Reveal className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3" stagger={0.08}>
             {s.scope.map((a) => (
               <RevealItem key={a.area} className="border-t border-line pt-6">

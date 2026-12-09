@@ -64,7 +64,7 @@ export default function DpdpPage() {
           <SectionHead
             id="obligations"
             title="The eight obligations."
-            intro="Each has its own guide: what the law says, what it means in your product, an engineering checklist and the gaps we see most."
+            intro="Each has its own guide: what the law says, what it means in your product, an engineering checklist and the most common gaps."
           />
           <Reveal className="mt-14 grid gap-x-12 md:mt-20 md:grid-cols-2" stagger={0.05}>
             {obligations.map((o) => (
@@ -107,7 +107,7 @@ export default function DpdpPage() {
                 <span id="terms-title">Key terms.</span>
               </RevealItem>
               <RevealItem as="p" className="mt-6 text-[17px] leading-relaxed text-ink-2">
-                The Act has its own vocabulary. Most of the confusion founders bring to us disappears once these are clear.
+                The Act has its own vocabulary. Most of the confusion about the Act disappears once these are clear.
               </RevealItem>
               <RevealItem>
                 <Link href="/dpdp/glossary" className="mt-6 inline-block text-[15px] text-ink-2 transition-colors hover:text-ink">

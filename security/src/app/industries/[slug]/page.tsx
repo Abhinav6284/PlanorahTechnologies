@@ -66,7 +66,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       <section className="bg-bg-2 py-24 md:py-32" aria-labelledby="obl-title">
         <div className="frame">
-          <SectionHead id="obl-title" title="The obligations that bite hardest." intro="Every obligation applies. These are where companies like yours most often fall short." />
+          <SectionHead id="obl-title" title="The obligations that bite hardest." intro="Every obligation applies. These are where companies like yours are most likely to fall short." />
           <div className="mt-12 md:mt-16">
             <LinkRows
               items={ind.obligations
@@ -80,7 +80,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       <section className="py-24 md:py-32" aria-labelledby="path-title">
         <div className="frame">
-          <SectionHead id="path-title" title="A recommended path." intro="The order we usually suggest. Start wherever your most urgent gap is." />
+          <SectionHead id="path-title" title="A recommended path." intro="The order we suggest. Start wherever your most urgent gap is." />
           <Reveal as="ol" className="mt-14 grid gap-6 md:mt-20 md:grid-cols-3" stagger={0.08}>
             {path.map((s, n) => (
               <RevealItem as="li" key={s.slug}>

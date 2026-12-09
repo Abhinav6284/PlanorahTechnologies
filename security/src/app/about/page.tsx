@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const principles = [
   { t: "Developer-first", d: "We read architecture diagrams, schemas and pull requests. Recommendations come as specifications an engineer can build, not clauses a lawyer has to translate." },
-  { t: "Software only", d: "We do not work across every sector. Focusing on SaaS, AI and product companies means we already know your stack, your vendors and your failure modes." },
+  { t: "Software only", d: "We do not work across every sector. Focusing on SaaS, AI and product companies means the work is shaped around your stack, your vendors and the way you ship." },
   { t: "Practical over perfect", d: "We rank every gap by risk and effort. You fix what matters most first, and the roadmap keeps moving." },
   { t: "Security and privacy together", d: "A privacy programme without security is paperwork, and the reverse leaves people’s rights unanswered. We review both, in one engagement." },
   { t: "Plain language", d: "Founders, engineers and boards each get an explanation they can act on. If we cannot explain why a control matters, we do not recommend it." },
@@ -32,7 +32,7 @@ export default function AboutPage() {
             that ship.
           </>
         }
-        intro="Planorah Security is an initiative by Planorah Technologies. We started it because the software companies we build with kept asking the same question: what does India’s new privacy law mean for our product, and who can help us actually do it?"
+        intro="Planorah Security is an initiative by Planorah Technologies. We started it because software teams keep asking the same question: what does India’s new privacy law mean for our product, and who can help us actually do it?"
       />
 
       <section className="pb-28 md:pb-32" aria-labelledby="story-title">
@@ -105,8 +105,8 @@ export default function AboutPage() {
               <dd className="mt-1.5 text-[17px] text-ink">Ludhiana, Punjab, India</dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-3">Works with</dt>
-              <dd className="mt-1.5 text-[17px] text-ink">Software companies across India and abroad</dd>
+              <dt className="text-[13px] text-ink-3">Built for</dt>
+              <dd className="mt-1.5 text-[17px] text-ink">Software and SaaS companies in India</dd>
             </div>
             <div>
               <dt className="text-[13px] text-ink-3">Email</dt>
