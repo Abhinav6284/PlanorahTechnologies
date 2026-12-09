@@ -372,5 +372,25 @@
       "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
     ],
     "saved": "2026-11-03T18:04:33.186Z"
+  },
+  {
+    "file": "assets/img/fibre-optic-cable.jpg",
+    "media": "image",
+    "ref": "commons:79709434",
+    "title": "Fibre-optic cable",
+    "creator": "chaitawat",
+    "creatorUrl": null,
+    "date": null,
+    "license": "CC0 1.0",
+    "licenseCode": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/w/index.php?curid=79709434",
+    "via": "Wikimedia Commons",
+    "width": 1400,
+    "height": 933,
+    "credit": "\"Fibre-optic cable\" by chaitawat, CC0 1.0, via Wikimedia Commons",
+    "notes": [],
+    "saved": "2026-12-09T00:00:00.000Z"
   }
 ]

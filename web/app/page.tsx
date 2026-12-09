@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { preload } from 'react-dom';
 import JsonLd from '@/components/JsonLd';
 import AskForm from '@/components/AskForm';
+import HeroSlides from '@/components/HeroSlides';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
 import { WA_DISCUSS } from '@/lib/site';
 
@@ -19,15 +20,10 @@ export default function Page() {
   return (
     <>
       <JsonLd graph={pageGraph(info)} />
-      <section className="hx" data-in-group="">
-        <img className="hx-pic" src="/assets/img/programmers.jpg" width="1600" height="1067" alt="Two developers working through code together on a laptop" fetchPriority="high" srcSet="/assets/img/programmers-480.webp 480w, /assets/img/programmers-800.webp 800w, /assets/img/programmers-1200.webp 1200w, /assets/img/programmers.jpg 1600w" sizes="100vw" />
-        <div className="hx-in">
-          <h1 data-in="">Software made simple, built for every screen.</h1>
-          <AskForm />
-          <p className="hx-say" data-in="">Website, app and software development for businesses across Punjab, from one studio in Ludhiana. A fixed quote in 48 hours, everything handed over at launch.</p>
-          <Link className="hx-proof" href="/work/" data-in=""><span className="stack"><img data-thumb="" loading="lazy" src="/assets/img/cashier-handing-receipt.jpg" width="1600" height="1126" alt="" srcSet="/assets/img/cashier-handing-receipt-480.webp 480w, /assets/img/cashier-handing-receipt-800.webp 800w, /assets/img/cashier-handing-receipt-1200.webp 1200w, /assets/img/cashier-handing-receipt.jpg 1600w" sizes="40px" /><img data-thumb="" loading="lazy" src="/assets/img/lg-smart-tv-web-browser.jpg" width="1600" height="1005" alt="" srcSet="/assets/img/lg-smart-tv-web-browser-480.webp 480w, /assets/img/lg-smart-tv-web-browser-800.webp 800w, /assets/img/lg-smart-tv-web-browser-1200.webp 1200w, /assets/img/lg-smart-tv-web-browser.jpg 1600w" sizes="40px" /><img data-thumb="" loading="lazy" src="/assets/img/doctor-reviews-patient-information-on-tablet-in.jpg" width="1600" height="1067" alt="" srcSet="/assets/img/doctor-reviews-patient-information-on-tablet-in-480.webp 480w, /assets/img/doctor-reviews-patient-information-on-tablet-in-800.webp 800w, /assets/img/doctor-reviews-patient-information-on-tablet-in-1200.webp 1200w, /assets/img/doctor-reviews-patient-information-on-tablet-in.jpg 1600w" sizes="40px" /></span><b>12 projects shipped</b><span className="hx-proof-t">Retail, healthcare, streaming, logistics, education and hospitality — each with a fixed quote and a full handover.</span></Link>
-        </div>
-      </section>
+      <HeroSlides
+        aside={<AskForm />}
+        foot={<Link className="hx-proof" href="/work/" data-in=""><span className="stack"><img data-thumb="" loading="lazy" src="/assets/img/cashier-handing-receipt.jpg" width="1600" height="1126" alt="" srcSet="/assets/img/cashier-handing-receipt-480.webp 480w, /assets/img/cashier-handing-receipt-800.webp 800w, /assets/img/cashier-handing-receipt-1200.webp 1200w, /assets/img/cashier-handing-receipt.jpg 1600w" sizes="40px" /><img data-thumb="" loading="lazy" src="/assets/img/lg-smart-tv-web-browser.jpg" width="1600" height="1005" alt="" srcSet="/assets/img/lg-smart-tv-web-browser-480.webp 480w, /assets/img/lg-smart-tv-web-browser-800.webp 800w, /assets/img/lg-smart-tv-web-browser-1200.webp 1200w, /assets/img/lg-smart-tv-web-browser.jpg 1600w" sizes="40px" /><img data-thumb="" loading="lazy" src="/assets/img/doctor-reviews-patient-information-on-tablet-in.jpg" width="1600" height="1067" alt="" srcSet="/assets/img/doctor-reviews-patient-information-on-tablet-in-480.webp 480w, /assets/img/doctor-reviews-patient-information-on-tablet-in-800.webp 800w, /assets/img/doctor-reviews-patient-information-on-tablet-in-1200.webp 1200w, /assets/img/doctor-reviews-patient-information-on-tablet-in.jpg 1600w" sizes="40px" /></span><b>12 projects shipped</b><span className="hx-proof-t">Retail, healthcare, streaming, logistics, education and hospitality — each with a fixed quote and a full handover.</span></Link>}
+      />
       <section className="pn intro" data-in-group="">
         <div className="intro-t">
           <p className="kick" data-in="">Planorah Technologies</p>
@@ -187,7 +183,7 @@ export default function Page() {
             <Link className="btn" href="/contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 12.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"></path></svg> Send your requirement</Link>
             <a className="btn btn-glass" href="mailto:planorahtechnologies@gmail.com">planorahtechnologies@gmail.com</a>
           </div>
-          <p className="cta-foot" data-in=""><svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg> Chaudhary Complex, Rahon Rd., Ludhiana, 141007 · <a href="https://www.google.com/maps/dir/?api=1&destination=Chaudhary+Complex,+Rahon+Road,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener">Get directions</a></p>
+          <p className="cta-foot" data-in=""><svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg> 14726/L, Karamsar Colony, New Subhash Nagar, Ludhiana, Punjab, 141007 · <a href="https://www.google.com/maps/dir/?api=1&destination=14726/L,+Karamsar+Colony,+New+Subhash+Nagar,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener">Get directions</a></p>
         </div>
       </section>
     </>
