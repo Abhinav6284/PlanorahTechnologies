@@ -59,7 +59,7 @@ export function business() {
     paymentAccepted: 'Bank transfer, UPI',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Chaudhary Complex, Rahon Road',
+      streetAddress: '14726/L, Karamsar Colony, New Subhash Nagar',
       addressLocality: 'Ludhiana',
       addressRegion: 'Punjab',
       postalCode: '141007',

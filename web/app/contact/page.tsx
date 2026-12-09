@@ -10,7 +10,7 @@ import { WA_DISCUSS } from '@/lib/site';
 const info: PageInfo = {
   "path": "/contact/",
   "title": "Contact Planorah — Software & App Developers in Ludhiana",
-  "description": "Send your requirement on WhatsApp or email. Studio at Chaudhary Complex, Rahon Road, Ludhiana. Reply within one working day, fixed quote in 48 hours."
+  "description": "Send your requirement on WhatsApp or email. Studio at Karamsar Colony, New Subhash Nagar, Ludhiana. Reply within one working day, fixed quote in 48 hours."
 };
 
 export const metadata: Metadata = pageMeta(info);
@@ -31,8 +31,8 @@ export default function Page() {
           </div>
         </div>
         <figure className="ph-fig ph-map" data-in="">
-          <iframe className="map" src="https://maps.google.com/maps?q=Chaudhary+Complex,+Rahon+Road,+Ludhiana,+Punjab+141007&z=16&output=embed" title="Map: Planorah Technologies, Chaudhary Complex, Rahon Rd., Ludhiana, 141007" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
-          <figcaption>Chaudhary Complex, Rahon Rd., Ludhiana, 141007 · <a href="https://www.google.com/maps/dir/?api=1&destination=Chaudhary+Complex,+Rahon+Road,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener">Get directions</a></figcaption>
+          <iframe className="map" src="https://maps.google.com/maps?q=14726/L,+Karamsar+Colony,+New+Subhash+Nagar,+Ludhiana,+Punjab+141007&z=16&output=embed" title="Map: Planorah Technologies, 14726/L, Karamsar Colony, New Subhash Nagar, Ludhiana, Punjab, 141007" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+          <figcaption>14726/L, Karamsar Colony, New Subhash Nagar, Ludhiana, Punjab, 141007 · <a href="https://www.google.com/maps/dir/?api=1&destination=14726/L,+Karamsar+Colony,+New+Subhash+Nagar,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener">Get directions</a></figcaption>
         </figure>
       </section>
       <section className="ch" data-field="bk" id="enquiry" data-in-group="">
@@ -50,7 +50,7 @@ export default function Page() {
               <a href="mailto:planorahtechnologies@gmail.com"><i>Email</i> planorahtechnologies@gmail.com</a>
               <a href="#google"><i>Google</i> Find Planorah on Google</a>
               <a href="https://www.instagram.com/planorahtechnologies/" target="_blank" rel="noopener"><i>Instagram</i> @planorahtechnologies</a>
-              <a href="https://www.google.com/maps/search/?api=1&query=Chaudhary+Complex,+Rahon+Road,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener"><i>Studio</i> Chaudhary Complex, Rahon Rd., Ludhiana, 141007</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=14726/L,+Karamsar+Colony,+New+Subhash+Nagar,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener"><i>Studio</i> 14726/L, Karamsar Colony, New Subhash Nagar, Ludhiana, Punjab, 141007</a>
             </div>
             <figure data-in="">
               <img className="ph-mono" src="/assets/img/smartphone-with-navigation-map-app.jpg" width="1600" height="1200" alt="A hand holding a smartphone with a map app open" loading="lazy" srcSet="/assets/img/smartphone-with-navigation-map-app-480.webp 480w, /assets/img/smartphone-with-navigation-map-app-800.webp 800w, /assets/img/smartphone-with-navigation-map-app-1200.webp 1200w, /assets/img/smartphone-with-navigation-map-app.jpg 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1240px) 50vw, 640px" />
@@ -69,7 +69,7 @@ export default function Page() {
             <p className="small" style={{"fontSize": "var(--s-body)", "letterSpacing": "0", "lineHeight": "1.5", "maxWidth": "60ch"}}>Our Business Profile carries our hours, location, photos and reviews. Open it to get directions, call us in one tap, or leave a review after we deliver.</p>
           </div>
           <a href="https://www.google.com/search?q=Planorah+Technologies" target="_blank" rel="noopener" data-in=""><span>View our Google profile</span><span className="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=Chaudhary+Complex,+Rahon+Road,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener" data-in=""><span>Get directions</span><span className="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=14726/L,+Karamsar+Colony,+New+Subhash+Nagar,+Ludhiana,+Punjab+141007" target="_blank" rel="noopener" data-in=""><span>Get directions</span><span className="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
           <a href="https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID" target="_blank" rel="noopener" data-in=""><span>Write a review</span><span className="go"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
         </div>
       </section>

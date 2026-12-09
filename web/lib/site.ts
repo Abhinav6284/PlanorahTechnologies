@@ -8,10 +8,10 @@ export const WHATSAPP = '917710223342'; // country code + number, digits only
 export const PHONE = '+91-77102-23342';
 export const PHONE_PRETTY = '+' + WHATSAPP.replace(/^(\d{2})(\d{5})(\d{5})$/, '$1 $2 $3');
 export const INSTAGRAM = 'https://www.instagram.com/planorahtechnologies/';
-export const ADDRESS = 'Chaudhary Complex, Rahon Rd., Ludhiana, 141007';
+export const ADDRESS = '14726/L, Karamsar Colony, New Subhash Nagar, Ludhiana, Punjab, 141007';
 export const GA_ID = 'G-6SPV5MMPMT';
 
-const MAPQ = 'Chaudhary+Complex,+Rahon+Road,+Ludhiana,+Punjab+141007';
+const MAPQ = '14726/L,+Karamsar+Colony,+New+Subhash+Nagar,+Ludhiana,+Punjab+141007';
 export const MAP_EMBED = `https://maps.google.com/maps?q=${MAPQ}&z=16&output=embed`;
 export const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${MAPQ}`;
 export const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAPQ}`;

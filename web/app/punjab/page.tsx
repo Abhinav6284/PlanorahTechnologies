@@ -42,7 +42,7 @@ export default function Page() {
           <div className="prose" data-in="">
             <p>Punjab runs on businesses that grew by word of mouth — a wholesaler in Ludhiana, a clinic in Jalandhar, a coaching institute in Patiala. Most of them now need the same things: to be found on Google, to take orders on a phone, and to stop running the day out of three spreadsheets and a diary.</p>
             <p>That is the work we do. A website or online store that opens in a second on a mid-range phone and shows up when someone searches for your trade in your city. An Android and iOS app your customers can pay through with UPI. A CRM or billing system built around how your counter and your godown already work, with your Excel and Tally data moved across. And a Google Business Profile with the pin on your actual door.</p>
-            <p>The studio is at Chaudhary Complex on Rahon Road in Ludhiana. For clients in and around Ludhiana, Jalandhar and Amritsar we come in person for the parts that need it — the first meeting, staff training, kiosk installation, the week after launch. Everywhere else in Punjab, projects run over WhatsApp and video calls, with a working build on a link you can open every week.</p>
+            <p>The studio is in Karamsar Colony, New Subhash Nagar, Ludhiana. For clients in and around Ludhiana, Jalandhar and Amritsar we come in person for the parts that need it — the first meeting, staff training, kiosk installation, the week after launch. Everywhere else in Punjab, projects run over WhatsApp and video calls, with a working build on a link you can open every week.</p>
           </div>
           <aside className="side" data-in="">
             <figure>

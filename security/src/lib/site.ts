@@ -13,7 +13,7 @@ export const site = {
   // Legal identity shown in the footer. Fill these in once confirmed.
   entityType: "<ENTITY TYPE>",
   gstin: "<GSTIN>",
-  address: "Chaudhary Complex, Rahon Rd., Ludhiana, Punjab 141007",
+  address: "14726/L, Karamsar Colony, New Subhash Nagar, Ludhiana, Punjab, 141007",
   description:
     "Planorah Security helps software and SaaS companies understand, implement and maintain data privacy and security readiness, including India's DPDP Act, without building an internal compliance team.",
 };
