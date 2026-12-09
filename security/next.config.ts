@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   basePath: "/security",
   trailingSlash: true,
   images: { unoptimized: true },
+  // Inlined at build time (the site is a static export). Set them in Vercel's environment settings.
+  env: {
+    FORM_ENDPOINT: process.env.FORM_ENDPOINT ?? "",
+  },
   turbopack: {
     rules: {
       "*.css": {
