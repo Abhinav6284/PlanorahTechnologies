@@ -10,6 +10,7 @@ import {
   InputError,
   reactivateEmployee,
   resetEmployeePassword,
+  resetEmployeePhone,
 } from "@/lib/services/employees";
 import { getActor } from "@/lib/session";
 
@@ -18,7 +19,7 @@ export type ActionResult = { ok: boolean; message: string };
 async function run(fn: () => Promise<string>): Promise<ActionResult> {
   try {
     const message = await fn();
-    revalidatePath("/admin");
+    revalidatePath("/admin", "layout");
     return { ok: true, message };
   } catch (e) {
     if (e instanceof InputError || e instanceof AuthError) return { ok: false, message: e.message };
@@ -49,6 +50,13 @@ export async function deactivateAction(userId: string): Promise<ActionResult> {
   return run(async () => {
     await deactivateEmployee(db, await getActor(), userId);
     return "Account deactivated. Their attendance history is kept.";
+  });
+}
+
+export async function resetPhoneAction(userId: string): Promise<ActionResult> {
+  return run(async () => {
+    await resetEmployeePhone(db, await getActor(), userId);
+    return "Phone reset. The next phone they check in from will be linked to their account.";
   });
 }
 

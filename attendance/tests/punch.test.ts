@@ -1,15 +1,21 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { AuthError } from "@/lib/authz";
-import { createQrToken } from "@/lib/qr-token";
+import { AuthError, type Actor } from "@/lib/authz";
+import { createOfficeQrToken } from "@/lib/qr-token";
 import { correctAttendance } from "@/lib/services/corrections";
-import { punch, type PunchInput } from "@/lib/services/punch";
+import { deactivateEmployee, listPhoneAlerts, resetEmployeePhone } from "@/lib/services/employees";
+import { punch as punchService, type PunchDeps, type PunchInput } from "@/lib/services/punch";
 import { dayTable, myToday } from "@/lib/services/reports";
 import { dateKeyToDb } from "@/lib/time";
-import { db, FAR_AWAY, INSIDE, ist, makeUser, office, QR_SECRET, resetDb } from "./support/fixtures";
+import { db, FAR_AWAY, INSIDE, ist, makeUser, office, phone, QR_SECRET, QR_VERSION, resetDb } from "./support/fixtures";
 
-const deps = (now: Date) => ({ db, office, qrSecret: QR_SECRET, now });
-const tokenAt = (now: Date) => createQrToken(QR_SECRET, now, 30).token;
-const input = (action: string, token: string, loc = INSIDE): PunchInput => ({ action, token, ...loc });
+const deps = (now: Date): PunchDeps => ({ db, office, qrSecret: QR_SECRET, qrVersion: QR_VERSION, now });
+/** The printed code is fixed; `now` is kept so each call reads as "the code scanned at this time". */
+const tokenAt = (_now?: Date) => createOfficeQrToken(QR_SECRET, QR_VERSION);
+type In = Omit<PunchInput, "device"> & { device?: unknown };
+const input = (action: string, token: string, loc = INSIDE, device?: string): In => ({ action, token, ...loc, device });
+/** Punches from the employee's own phone unless the input names another one. */
+const punch = (actor: Actor | null, inp: In, d: PunchDeps) =>
+  punchService(actor, { ...inp, device: inp.device ?? phone(actor?.username ?? "nobody") }, d);
 
 beforeEach(resetDb);
 
@@ -45,20 +51,19 @@ describe("punching in and out", () => {
   });
 });
 
-describe("expired QR codes", () => {
-  it("rejects a code more than 30 seconds old and records nothing", async () => {
+describe("office QR codes", () => {
+  it("rejects an old printout after the code has been replaced, and records nothing", async () => {
     const asha = await makeUser("asha");
-    const shown = ist("2026-12-10", "09:30");
-    const later = new Date(shown.getTime() + 31_000);
-    const r = await punch(asha, input("check-in", tokenAt(shown)), deps(later));
-    expect(r).toMatchObject({ ok: false, code: "QR_EXPIRED" });
+    const t = ist("2026-12-10", "09:30");
+    const old = createOfficeQrToken(QR_SECRET, "0");
+    expect(await punch(asha, input("check-in", old), deps(t))).toMatchObject({ ok: false, code: "QR_REPLACED" });
     expect(await db.attendance.count()).toBe(0);
   });
 
   it("rejects a forged code", async () => {
     const asha = await makeUser("asha");
     const t = ist("2026-12-10", "09:30");
-    const forged = createQrToken("not-the-server-secret-0123456789abcdef", t, 30).token;
+    const forged = createOfficeQrToken("not-the-server-secret-0123456789abcdef", QR_VERSION);
     expect(await punch(asha, input("check-in", forged), deps(t))).toMatchObject({ ok: false, code: "QR_INVALID" });
   });
 });
@@ -172,6 +177,132 @@ describe("shared office QR", () => {
     ]);
     expect(x.ok && y.ok).toBe(true);
     expect(await db.attendance.count()).toBe(3);
+  });
+});
+
+describe("one phone per employee", () => {
+  it("links the first phone, then refuses the account on any other phone and alerts the admin", async () => {
+    const admin = await makeUser("boss", "ADMIN");
+    const asha = await makeUser("asha");
+    const ravi = await makeUser("ravi");
+    const t1 = ist("2026-12-10", "09:30");
+    expect(await punch(asha, input("check-in", tokenAt(t1)), deps(t1))).toMatchObject({ ok: true });
+    expect((await db.user.findUniqueOrThrow({ where: { id: asha.id } })).deviceLinkedAt).toEqual(t1);
+
+    // Ravi knows Asha's password and checks her out from his phone: refused.
+    const t2 = ist("2026-12-10", "17:00");
+    const r = await punch(asha, input("check-out", tokenAt(t2), INSIDE, phone("ravi")), deps(t2));
+    expect(r).toMatchObject({ ok: false, code: "PHONE_MISMATCH", status: 403 });
+    expect((await db.attendance.findFirstOrThrow()).checkOutAt).toBeNull();
+
+    // Her own phone still works.
+    expect(await punch(asha, input("check-out", tokenAt(t2)), deps(t2))).toMatchObject({ ok: true });
+
+    const alerts = await listPhoneAlerts(db, admin, ist("2026-12-01", "00:00"));
+    expect(alerts).toMatchObject([{ account: "Asha", kind: "OTHER_PHONE" }]);
+    void ravi;
+  });
+
+  it("a phone linked to one employee cannot be used to check in another", async () => {
+    const admin = await makeUser("boss", "ADMIN");
+    const asha = await makeUser("asha");
+    const priya = await makeUser("priya");
+    const t = ist("2026-12-10", "09:30");
+    await punch(priya, input("check-in", tokenAt(t)), deps(t)); // links Priya's phone
+
+    // Priya signs in as Asha (who has no phone linked yet) on her own phone.
+    const r = await punch(asha, input("check-in", tokenAt(t), INSIDE, phone("priya")), deps(t));
+    expect(r).toMatchObject({ ok: false, code: "PHONE_TAKEN", status: 403 });
+    expect(await db.attendance.count()).toBe(1);
+    expect((await db.user.findUniqueOrThrow({ where: { id: asha.id } })).deviceHash).toBeNull();
+    expect(await listPhoneAlerts(db, admin, ist("2026-12-01", "00:00"))).toMatchObject([
+      { account: "Asha", kind: "PHONE_OF_OTHER_EMPLOYEE", phoneOwner: "Priya" },
+    ]);
+  });
+
+  it("a failed scan (outside the office) does not link the phone", async () => {
+    const asha = await makeUser("asha");
+    const t = ist("2026-12-10", "09:30");
+    await punch(asha, input("check-in", tokenAt(t), FAR_AWAY, phone("someone-at-home")), deps(t));
+    expect((await db.user.findUniqueOrThrow({ where: { id: asha.id } })).deviceHash).toBeNull();
+    expect(await punch(asha, input("check-in", tokenAt(t)), deps(t))).toMatchObject({ ok: true });
+  });
+
+  it("two phones racing to be first: exactly one is linked", async () => {
+    const asha = await makeUser("asha");
+    const t = ist("2026-12-10", "09:30");
+    const results = await Promise.all(
+      ["a", "b"].map((p) => punch(asha, input("check-in", tokenAt(t), INSIDE, phone(p)), deps(t))),
+    );
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    expect(results.filter((r) => !r.ok)).toMatchObject([{ code: "PHONE_MISMATCH" }]);
+  });
+
+  it("the admin can reset a phone; deactivating frees it too", async () => {
+    const admin = await makeUser("boss", "ADMIN");
+    const asha = await makeUser("asha");
+    const t1 = ist("2026-12-10", "09:30");
+    await punch(asha, input("check-in", tokenAt(t1)), deps(t1));
+
+    const t2 = ist("2026-12-10", "18:00");
+    expect(await punch(asha, input("check-out", tokenAt(t2), INSIDE, phone("new")), deps(t2))).toMatchObject({ ok: false });
+    await expect(resetEmployeePhone(db, asha, asha.id)).rejects.toMatchObject({ status: 403 });
+    await resetEmployeePhone(db, admin, asha.id);
+    expect(await punch(asha, input("check-out", tokenAt(t2), INSIDE, phone("new")), deps(t2))).toMatchObject({ ok: true });
+
+    await deactivateEmployee(db, admin, asha.id);
+    expect((await db.user.findUniqueOrThrow({ where: { id: asha.id } })).deviceHash).toBeNull();
+  });
+
+  it("refuses a request with no usable phone ID", async () => {
+    const asha = await makeUser("asha");
+    const t = ist("2026-12-10", "09:30");
+    expect(await punch(asha, input("check-in", tokenAt(t), INSIDE, "short"), deps(t))).toMatchObject({
+      ok: false,
+      code: "BAD_REQUEST",
+    });
+  });
+});
+
+describe("work from home", () => {
+  const homeIn = (action: string, device?: string): In => ({ action, mode: "home", token: undefined, latitude: undefined, longitude: undefined, accuracy: undefined, device });
+
+  it("checks in and out from home with no QR and no location, and records the day as a home day", async () => {
+    const admin = await makeUser("boss", "ADMIN");
+    const asha = await makeUser("asha");
+    const t1 = ist("2026-12-10", "09:45");
+    const t2 = ist("2026-12-10", "18:00");
+    expect(await punch(asha, homeIn("check-in"), deps(t1))).toMatchObject({ ok: true, mode: "HOME" });
+    expect(await punch(asha, homeIn("check-out"), deps(t2))).toMatchObject({ ok: true, mode: "HOME" });
+
+    const row = await db.attendance.findFirstOrThrow();
+    expect(row).toMatchObject({ workMode: "HOME", checkInMethod: "HOME", checkOutMethod: "HOME", checkInDistanceM: null });
+    expect((await dayTable(db, admin, "2026-12-10", t2))[0]).toMatchObject({ workMode: "HOME", status: "Completed", hours: "8h 15m" });
+  });
+
+  it("a home day can't be started twice, and an office day still needs the QR to check out", async () => {
+    const asha = await makeUser("asha");
+    const t1 = ist("2026-12-10", "09:30");
+    await punch(asha, input("check-in", tokenAt(t1)), deps(t1));
+    expect(await punch(asha, homeIn("check-in"), deps(t1))).toMatchObject({ ok: false, code: "ALREADY_CHECKED_IN" });
+    // Claiming "home" for the checkout of an office day doesn't skip the QR.
+    const t2 = ist("2026-12-10", "18:00");
+    expect(await punch(asha, homeIn("check-out"), deps(t2))).toMatchObject({ ok: false, code: "QR_INVALID" });
+    expect((await db.attendance.findFirstOrThrow()).checkOutAt).toBeNull();
+  });
+
+  it("still needs the employee's own phone", async () => {
+    const asha = await makeUser("asha");
+    const t = ist("2026-12-10", "09:30");
+    await punch(asha, homeIn("check-in"), deps(t)); // links Asha's phone
+    const other = await punch(asha, homeIn("check-out", phone("ravi")), deps(ist("2026-12-10", "17:00")));
+    expect(other).toMatchObject({ ok: false, code: "PHONE_MISMATCH" });
+  });
+
+  it("rejects an unknown work place", async () => {
+    const asha = await makeUser("asha");
+    const t = ist("2026-12-10", "09:30");
+    expect(await punch(asha, { ...homeIn("check-in"), mode: "beach" }, deps(t))).toMatchObject({ ok: false, code: "BAD_REQUEST" });
   });
 });
 

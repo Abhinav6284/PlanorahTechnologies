@@ -85,14 +85,21 @@ export async function resetEmployeePassword(db: Db, actor: Actor | null, userId:
   ]);
 }
 
-/** Blocks sign-in and ends current sessions. Attendance history is kept. */
+/** Blocks sign-in, ends current sessions and frees their phone. Attendance history is kept. */
 export async function deactivateEmployee(db: Db, actor: Actor | null, userId: unknown) {
   assertAdmin(actor);
   const user = await findEmployee(db, userId);
   await db.$transaction([
-    db.user.update({ where: { id: user.id }, data: { active: false } }),
+    db.user.update({ where: { id: user.id }, data: { active: false, deviceHash: null, deviceLinkedAt: null } }),
     db.session.deleteMany({ where: { userId: user.id } }),
   ]);
+}
+
+/** Unlinks the employee's phone; the next phone they check in from becomes theirs. */
+export async function resetEmployeePhone(db: Db, actor: Actor | null, userId: unknown) {
+  assertAdmin(actor);
+  const user = await findEmployee(db, userId);
+  await db.user.update({ where: { id: user.id }, data: { deviceHash: null, deviceLinkedAt: null } });
 }
 
 export async function reactivateEmployee(db: Db, actor: Actor | null, userId: unknown) {
@@ -105,7 +112,27 @@ export async function listEmployees(db: Db, actor: Actor | null) {
   assertAdmin(actor);
   return db.user.findMany({
     where: { role: "EMPLOYEE" },
-    select: { id: true, name: true, username: true, active: true },
+    select: { id: true, name: true, username: true, active: true, deviceLinkedAt: true },
     orderBy: [{ active: "desc" }, { name: "asc" }],
   });
+}
+
+export type PhoneAlertRow = { id: string; at: Date; account: string; kind: string; phoneOwner: string | null };
+
+/** Refused check-ins under the one-phone rule, newest first. */
+export async function listPhoneAlerts(db: Db, actor: Actor | null, since: Date): Promise<PhoneAlertRow[]> {
+  assertAdmin(actor);
+  const rows = await db.phoneAlert.findMany({
+    where: { createdAt: { gte: since } },
+    orderBy: { createdAt: "desc" },
+    take: 50,
+    include: { user: { select: { name: true } }, phoneOwner: { select: { name: true } } },
+  });
+  return rows.map((r) => ({
+    id: r.id,
+    at: r.createdAt,
+    account: r.user.name,
+    kind: r.kind,
+    phoneOwner: r.phoneOwner?.name ?? null,
+  }));
 }

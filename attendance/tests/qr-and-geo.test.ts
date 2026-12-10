@@ -1,35 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { checkLocation, distanceMeters } from "@/lib/geo";
 import { looksLikeOfficeToken } from "@/lib/qr-format";
-import { createQrToken, verifyQrToken } from "@/lib/qr-token";
+import { createOfficeQrToken, verifyQrToken } from "@/lib/qr-token";
 import { FAR_AWAY, INSIDE, office } from "./support/fixtures";
 
 const SECRET = "unit-test-secret-0123456789abcdef0123456789";
-const t0 = new Date("2026-12-10T04:00:00Z");
 
-describe("office QR token", () => {
-  it("is valid for 30 seconds and then expires", () => {
-    const { token } = createQrToken(SECRET, t0, 30);
+describe("printed office QR token", () => {
+  it("is a fixed code that keeps working (one scan does not use it up)", () => {
+    const token = createOfficeQrToken(SECRET, "1");
     expect(looksLikeOfficeToken(token)).toBe(true);
-    expect(verifyQrToken(token, SECRET, new Date(t0.getTime() + 29_000)).ok).toBe(true);
-    expect(verifyQrToken(token, SECRET, new Date(t0.getTime() + 30_000)).ok).toBe(true);
-    expect(verifyQrToken(token, SECRET, new Date(t0.getTime() + 31_000))).toEqual({ ok: false, reason: "EXPIRED" });
+    expect(createOfficeQrToken(SECRET, "1")).toBe(token);
+    for (let i = 0; i < 5; i++) expect(verifyQrToken(token, SECRET, "1")).toEqual({ ok: true });
   });
 
-  it("rejects tampered tokens and tokens signed with another secret", () => {
-    const { token } = createQrToken(SECRET, t0, 30);
-    const [p, exp, nonce, sig] = token.split(".");
-    // Pushing the expiry forward breaks the signature.
-    const extended = [p, (parseInt(exp, 36) + 3600).toString(36), nonce, sig].join(".");
-    expect(verifyQrToken(extended, SECRET, t0)).toEqual({ ok: false, reason: "INVALID" });
-    expect(verifyQrToken(token, "another-secret-0123456789abcdef012345", t0)).toEqual({ ok: false, reason: "INVALID" });
-    expect(verifyQrToken("hello", SECRET, t0)).toEqual({ ok: false, reason: "INVALID" });
-    expect(verifyQrToken(undefined, SECRET, t0)).toEqual({ ok: false, reason: "INVALID" });
+  it("an older printout stops working once QR_CODE_VERSION changes", () => {
+    const old = createOfficeQrToken(SECRET, "1");
+    expect(verifyQrToken(old, SECRET, "2")).toEqual({ ok: false, reason: "REPLACED" });
+    expect(verifyQrToken(createOfficeQrToken(SECRET, "2"), SECRET, "2")).toEqual({ ok: true });
   });
 
-  it("can be verified any number of times (one scan does not use it up)", () => {
-    const { token } = createQrToken(SECRET, t0, 30);
-    for (let i = 0; i < 5; i++) expect(verifyQrToken(token, SECRET, t0).ok).toBe(true);
+  it("rejects tampered codes and codes signed with another secret", () => {
+    const token = createOfficeQrToken(SECRET, "1");
+    const [p, , sig] = token.split(".");
+    // Changing the version breaks the signature: nobody can make a new valid code.
+    expect(verifyQrToken([p, "2", sig].join("."), SECRET, "2")).toEqual({ ok: false, reason: "INVALID" });
+    expect(verifyQrToken(token, "another-secret-0123456789abcdef012345", "1")).toEqual({ ok: false, reason: "INVALID" });
+    expect(verifyQrToken("hello", SECRET, "1")).toEqual({ ok: false, reason: "INVALID" });
+    expect(verifyQrToken(undefined, SECRET, "1")).toEqual({ ok: false, reason: "INVALID" });
+    expect(looksLikeOfficeToken("https://example.com")).toBe(false);
   });
 });
 
