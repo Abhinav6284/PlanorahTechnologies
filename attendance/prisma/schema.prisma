@@ -1,0 +1,141 @@
+// Planorah Attendance — database schema.
+// User / Session / Account / Verification are the tables Better Auth needs
+// (with the username plugin). Attendance and Correction are the app's own.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id
+  name          String
+  /// Better Auth requires an email column; the app signs in by username only,
+  /// so this holds a placeholder such as `asha@users.invalid`.
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  username      String?  @unique
+  /// "ADMIN" or "EMPLOYEE"
+  role          String   @default("EMPLOYEE")
+  /// false = deactivated: cannot sign in, history is kept.
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions    Session[]
+  accounts    Account[]
+  attendance  Attendance[]
+  corrections Correction[] @relation("CorrectionAdmin")
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  /// Password hash (scrypt, written by Better Auth). Never the password itself.
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+/// One row per employee per working date (Asia/Kolkata).
+model Attendance {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  /// Local working date in Asia/Kolkata, stored as a calendar date.
+  workDate   DateTime @db.Date
+  /// Punch times are server time, stored in UTC.
+  checkInAt  DateTime?
+  checkOutAt DateTime?
+
+  /// Location-check result for each punch. Raw coordinates are never stored.
+  /// "QR" = scanned and passed the geofence; "CORRECTION" = set by an admin.
+  checkInMethod      String?
+  checkInDistanceM   Int?
+  checkInAccuracyM   Int?
+  checkOutMethod     String?
+  checkOutDistanceM  Int?
+  checkOutAccuracyM  Int?
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  corrections Correction[]
+
+  @@unique([userId, workDate])
+  @@index([workDate])
+  @@map("attendance")
+}
+
+/// Audit trail for every admin change to a punch.
+model Correction {
+  id           String     @id @default(cuid())
+  attendanceId String
+  attendance   Attendance @relation(fields: [attendanceId], references: [id], onDelete: Cascade)
+  /// "CHECK_IN" or "CHECK_OUT"
+  field        String
+  oldValue     DateTime?
+  newValue     DateTime?
+  reason       String
+  adminId      String
+  admin        User       @relation("CorrectionAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+  createdAt    DateTime   @default(now())
+
+  @@index([attendanceId])
+  @@map("correction")
+}
+
+/// Failed sign-in counter, so passwords cannot be guessed quickly.
+model LoginThrottle {
+  key         String    @id
+  failures    Int       @default(0)
+  windowStart DateTime  @default(now())
+  lockedUntil DateTime?
+
+  @@map("login_throttle")
+}
