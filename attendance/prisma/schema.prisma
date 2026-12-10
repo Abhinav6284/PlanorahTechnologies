@@ -24,6 +24,11 @@ model User {
   role          String   @default("EMPLOYEE")
   /// false = deactivated: cannot sign in, history is kept.
   active        Boolean  @default(true)
+  /// SHA-256 of the random ID kept in this employee's phone (httpOnly cookie).
+  /// Check-ins are accepted only from that phone; null = no phone linked yet.
+  /// Unique: one phone can belong to only one employee.
+  deviceHash     String?   @unique
+  deviceLinkedAt DateTime?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -31,6 +36,8 @@ model User {
   accounts    Account[]
   attendance  Attendance[]
   corrections Correction[] @relation("CorrectionAdmin")
+  phoneAlerts PhoneAlert[] @relation("PhoneAlertAccount")
+  phoneAlertsAsOwner PhoneAlert[] @relation("PhoneAlertOwner")
 
   @@map("user")
 }
@@ -93,9 +100,12 @@ model Attendance {
   /// Punch times are server time, stored in UTC.
   checkInAt  DateTime?
   checkOutAt DateTime?
+  /// Where the day was worked: "OFFICE" (QR + location) or "HOME" (work from home, no location).
+  workMode   String   @default("OFFICE")
 
   /// Location-check result for each punch. Raw coordinates are never stored.
-  /// "QR" = scanned and passed the geofence; "CORRECTION" = set by an admin.
+  /// "QR" = scanned and passed the geofence; "HOME" = work from home (no location taken);
+  /// "CORRECTION" = set by an admin.
   checkInMethod      String?
   checkInDistanceM   Int?
   checkInAccuracyM   Int?
@@ -138,4 +148,21 @@ model LoginThrottle {
   lockedUntil DateTime?
 
   @@map("login_throttle")
+}
+
+/// A refused check-in because of the one-phone-per-employee rule, shown to the admin.
+model PhoneAlert {
+  id        String   @id @default(cuid())
+  /// The account someone tried to check in as.
+  userId    String
+  user      User     @relation("PhoneAlertAccount", fields: [userId], references: [id], onDelete: Cascade)
+  /// "OTHER_PHONE": the account is linked to a different phone.
+  /// "PHONE_OF_OTHER_EMPLOYEE": this phone is linked to another employee (phoneOwnerId).
+  kind      String
+  phoneOwnerId String?
+  phoneOwner   User?  @relation("PhoneAlertOwner", fields: [phoneOwnerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("phone_alert")
 }

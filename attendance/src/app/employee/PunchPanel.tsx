@@ -8,14 +8,13 @@ import { looksLikeOfficeToken } from "@/lib/qr-format";
 type Action = "check-in" | "check-out";
 type Phase = "idle" | "camera" | "locating" | "sending";
 
-const LABEL: Record<Action, string> = { "check-in": "Check in", "check-out": "Check out" };
 
 /**
  * Primary action: opens the live rear camera, reads the office QR on the device,
  * then takes one fresh location reading and sends token + coordinates + accuracy.
  * No frames are stored or uploaded, and the location is read only at this moment.
  */
-export function PunchPanel({ action }: { action: Action }) {
+export function PunchPanel({ action, home = false }: { action: Action; /** Today was started from home. */ home?: boolean }) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState("");
@@ -110,6 +109,40 @@ export function PunchPanel({ action }: { action: Action }) {
     [action, router],
   );
 
+  /** Work from home: no QR and no location; the server still checks the linked phone. */
+  const punchFromHome = useCallback(
+    async (act: Action) => {
+      setError("");
+      setHint("");
+      setSuccess("");
+      if (act === "check-in" && !confirm("Mark today as work from home? Your check-in time is recorded now.")) return;
+      setPhase("sending");
+      try {
+        const res = await fetch("/api/punch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          cache: "no-store",
+          signal: AbortSignal.timeout(20000),
+          body: JSON.stringify({ action: act, mode: "home" }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string; message?: string; time?: string };
+        setPhase("idle");
+        if (data.ok) {
+          setSuccess(`${act === "check-in" ? "Checked in from home" : "Checked out"} at ${data.time}`);
+          router.refresh();
+          return;
+        }
+        if (data.code === "UNAUTHENTICATED" || data.code === "ALREADY_CHECKED_IN" || data.code === "ALREADY_CHECKED_OUT") router.refresh();
+        setError(data.message ?? "Something went wrong. Please try again.");
+      } catch {
+        setPhase("idle");
+        setError("Couldn't reach the server. Check your internet connection and try again.");
+      }
+    },
+    [router],
+  );
+
   const start = useCallback(async () => {
     setError("");
     setHint("");
@@ -167,7 +200,7 @@ export function PunchPanel({ action }: { action: Action }) {
             void send(code.data);
             return;
           }
-          setHint("That isn't the office attendance QR. Point at the code on the office screen.");
+          setHint("That isn't the office attendance QR. Point at the code posted in the office.");
         }
       }
       loopRef.current = window.setTimeout(scan, 120);
@@ -181,28 +214,44 @@ export function PunchPanel({ action }: { action: Action }) {
   };
 
   const busy = phase !== "idle";
+  const busyLabel = phase === "locating" ? "Checking location…" : phase === "sending" ? "Saving…" : null;
+  const primary = "flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 text-[16px] font-semibold text-white active:scale-[0.99] disabled:opacity-60";
+  const secondary = "flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-control bg-sheet px-5 text-[15px] font-medium active:scale-[0.99] disabled:opacity-60";
 
   return (
     <div>
-      <button
-        onClick={start}
-        disabled={busy}
-        className={`w-full rounded-2xl px-6 py-5 text-xl font-semibold text-white shadow-sm active:scale-[0.99] disabled:opacity-60 ${
-          action === "check-in" ? "bg-neutral-900" : "bg-orange-600"
-        }`}
-      >
-        {phase === "locating" ? "Checking location…" : phase === "sending" ? "Saving…" : LABEL[action]}
-      </button>
+      {action === "check-in" ? (
+        <div className="space-y-2.5">
+          <button onClick={start} disabled={busy} className={primary}>
+            <QrIcon />
+            {busyLabel ?? "Check in at office"}
+          </button>
+          <button onClick={() => punchFromHome("check-in")} disabled={busy} className={secondary}>
+            <HomeIcon />
+            Working from home today
+          </button>
+        </div>
+      ) : home ? (
+        <button onClick={() => punchFromHome("check-out")} disabled={busy} className={primary}>
+          <HomeIcon />
+          {busyLabel ?? "Check out"}
+        </button>
+      ) : (
+        <button onClick={start} disabled={busy} className={primary}>
+          <QrIcon />
+          {busyLabel ?? "Check out (scan office QR)"}
+        </button>
+      )}
 
       {success && (
-        <p role="status" className="mt-3 rounded-xl bg-green-50 px-4 py-3 text-center font-medium text-green-800">
+        <p role="status" className="mt-3 rounded-lg bg-[#dcfae5] px-4 py-3 text-center font-medium text-[#04250e]">
           {success}
         </p>
       )}
       {error && (
-        <div role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div role="alert" className="mt-3 rounded-lg bg-[#ffedea] px-4 py-3 text-[#831c1e]">
           <p>{error}</p>
-          <p className="mt-1 text-red-700/80">Tap “{LABEL[action]}” to try again.</p>
+          <p className="mt-1 text-[13px]">Tap the button again to retry.</p>
         </div>
       )}
 
@@ -217,7 +266,7 @@ export function PunchPanel({ action }: { action: Action }) {
             <div className="aspect-square w-[70vmin] rounded-3xl border-4 border-white/90 shadow-[0_0_0_100vmax_rgba(0,0,0,0.45)]" />
           </div>
           <p className="absolute inset-x-0 top-0 p-5 text-center text-lg font-medium text-white">
-            Point at the QR on the office screen
+            Point at the office attendance QR
           </p>
           {hint && (
             <p className="absolute inset-x-4 bottom-4 rounded-xl bg-black/70 p-3 text-center text-sm text-white">{hint}</p>
@@ -230,6 +279,22 @@ export function PunchPanel({ action }: { action: Action }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function QrIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+      <path d="M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h2v2h-2zM15 15h1.5v1.5H15z" />
+    </svg>
+  );
+}
+
+function HomeIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 9.5 10 4l7 5.5M5 8v8h10V8M8.5 16v-4h3v4" />
+    </svg>
   );
 }
 

@@ -15,6 +15,8 @@ export type DayRow = {
   checkOutHHMM: string;
   hours: string;
   status: AttendanceStatus;
+  /** Where the day was worked, when there is a record. */
+  workMode: "OFFICE" | "HOME" | null;
   corrections: { field: string; oldValue: string; newValue: string; reason: string; admin: string; at: string }[];
 };
 
@@ -60,6 +62,7 @@ export async function dayTable(db: Db, actor: Actor | null, dateKey: string, now
       checkOutHHMM: rec?.checkOutAt ? utcToIstHHMM(rec.checkOutAt) : "",
       hours: formatHours(totalMinutes(rec)),
       status: statusOf(rec, isToday),
+      workMode: rec ? asMode(rec.workMode) : null,
       corrections: (rec?.corrections ?? []).map((c) => ({
         field: c.field === "CHECK_IN" ? "Check-in" : "Checkout",
         oldValue: formatTime(c.oldValue),
@@ -74,6 +77,7 @@ export async function dayTable(db: Db, actor: Actor | null, dateKey: string, now
 
 export type MyDay = {
   date: string;
+  workMode: "OFFICE" | "HOME";
   checkIn: string;
   checkOut: string;
   hours: string;
@@ -86,10 +90,11 @@ export async function myToday(db: Db, actor: Actor | null, now = new Date()) {
   const key = istDateKey(now);
   const rec = await db.attendance.findUnique({
     where: { userId_workDate: { userId: actor.id, workDate: dateKeyToDb(key) } },
-    select: { checkInAt: true, checkOutAt: true },
+    select: { checkInAt: true, checkOutAt: true, workMode: true },
   });
   return {
     date: key,
+    workMode: rec ? asMode(rec.workMode) : null,
     hasCheckIn: !!rec?.checkInAt,
     hasCheckOut: !!rec?.checkOutAt,
     checkIn: formatTime(rec?.checkInAt),
@@ -111,12 +116,19 @@ export async function myMonth(db: Db, actor: Actor | null, now = new Date()): Pr
     const key = dbDateToKey(r.workDate);
     return {
       date: key,
+      workMode: asMode(r.workMode),
       checkIn: formatTime(r.checkInAt),
       checkOut: formatTime(r.checkOutAt),
       hours: formatHours(totalMinutes(r)),
       status: statusOf(r, key === todayKey),
     };
   });
+}
+
+const weekday = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", weekday: "long" });
+
+function asMode(v: string): "OFFICE" | "HOME" {
+  return v === "HOME" ? "HOME" : "OFFICE";
 }
 
 /** A cell for Excel: quoted, and protected against formula injection. */
@@ -136,15 +148,17 @@ export async function monthCsv(db: Db, actor: Actor | null, month: string, now =
     include: { user: { select: { name: true, username: true } }, _count: { select: { corrections: true } } },
     orderBy: [{ workDate: "asc" }, { user: { name: "asc" } }],
   });
-  const header = ["Date", "Employee", "Username", "Check-in", "Checkout", "Total hours", "Status", "Corrected"];
+  const header = ["Date", "Day", "Employee", "Username", "Worked from", "Check-in", "Checkout", "Total hours", "Status", "Corrected"];
   const lines = [header.map(csvCell).join(",")];
   for (const r of recs) {
     const key = dbDateToKey(r.workDate);
     lines.push(
       [
         key,
+        weekday.format(r.workDate),
         r.user.name,
         r.user.username ?? "",
+        asMode(r.workMode) === "HOME" ? "Home" : "Office",
         r.checkInAt ? utcToIstHHMM(r.checkInAt) : "",
         r.checkOutAt ? utcToIstHHMM(r.checkOutAt) : "",
         decimalHours(totalMinutes(r)),

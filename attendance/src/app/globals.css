@@ -1,9 +1,38 @@
 @import "tailwindcss";
 
+/*
+ * Planorah Attendance: a tinted frame holding a white sheet.
+ * Brand slate (#2D3142) is the ink; brand orange carries the data (the day bars).
+ * Colour stays on data and status; the chrome is grey.
+ */
+@theme {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+
+  --color-frame: #f3f4f6;
+  --color-sheet: #ffffff;
+  --color-raised: #f6f7f9;
+  --color-active: #e8eaee;
+  --color-line: #e5e7eb;
+  --color-rule: #eef0f2;
+  --color-control: #cdd0d6;
+  --color-ink: #2d3142;
+  --color-muted: #5b6070;
+  --color-accent: #b5562f;
+  --color-accent-soft: #fbe9e1;
+  --color-positive: #1e7b4f;
+  --color-negative: #c4242a;
+}
+
 :root {
   color-scheme: light;
 }
 
 body {
   -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }

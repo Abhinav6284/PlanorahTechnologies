@@ -1,7 +1,7 @@
 # Planorah Attendance
 
-Office attendance for Planorah Technologies. Employees check in and out by scanning a QR code shown
-on an office screen; the server checks the QR signature, its 30-second expiry and the phone's location
+Office attendance for Planorah Technologies. Employees check in and out by scanning a printed QR code
+posted in the office, from their own phone; the server checks the QR signature, the phone and its location
 before saving the punch.
 
 It lives in this repository next to the website, but it is a **separate app and a separate Vercel
@@ -17,9 +17,21 @@ for **https://employee.planorahtechnologies.com**.
 | Path | Who | What |
 |---|---|---|
 | `/login` | everyone | Username and password. No public sign-up. |
-| `/admin` | admin | Daily table (default today), Edit/correct a punch, monthly CSV, employee accounts |
-| `/admin/qr` | admin | The office QR screen. Leave it open on the office computer. |
-| `/employee` | employee | Today, one button (Check in / Check out), this month's history |
+| `/admin` | admin | One day's attendance (default today): counts, a day bar per person, Edit/correct, phone alerts, monthly CSV |
+| `/admin/employees` | admin | Add employees, reset passwords and phones, deactivate |
+| `/admin/qr` | admin | The office QR as an A4 poster: print it and stick it near the entrance |
+| `/employee` | employee | Today: **Check in at office** (scan) or **Working from home today**, then Check out; this month's history |
+
+### Install it like an app
+
+The app can be added to the home screen and opens full-screen with its own icon:
+
+- **Android (Chrome):** open the site → menu ⋮ → **Install app** (or "Add to Home screen").
+- **iPhone (Safari):** open the site → Share → **Add to Home Screen**.
+
+On iPhone the home-screen app keeps its own storage, separate from Safari, so it counts as a
+different phone for the one-phone rule. Ask employees to install the app first and always use it;
+if someone already checked in from Safari, tap **Reset phone** for them once.
 
 **Sign out** only ends the login session. It never checks anyone out of work.
 
@@ -77,7 +89,7 @@ npm test
 ```
 
 The tests use a separate database, `attendance_test`, on the same server. They create it and migrate it
-themselves. To use another server, set `TEST_DATABASE_URL`. They cover expired QR codes, geofence
+themselves. To use another server, set `TEST_DATABASE_URL`. They cover replaced and forged QR codes, the one-phone rule, work from home, geofence
 rejection, duplicate and simultaneous punches, role permissions on every service and route, missed
 checkouts and corrections, and two employees using the same QR.
 
@@ -103,6 +115,7 @@ Vercel project from the same GitHub repository.
    | `BETTER_AUTH_SECRET` | random, see above |
    | `BETTER_AUTH_URL` | `https://employee.planorahtechnologies.com` |
    | `QR_SIGNING_SECRET` | a different random value, 32+ characters |
+   | `QR_CODE_VERSION` | optional, default `1`; change it to retire the printed QR (see below) |
    | `OFFICE_LATITUDE` / `OFFICE_LONGITUDE` | office coordinates (section 3) |
    | `OFFICE_RADIUS_METERS` | `100` |
    | `MAX_LOCATION_ACCURACY_METERS` | `50` |
@@ -152,7 +165,7 @@ at a reverse proxy such as Caddy (`employee.planorahtechnologies.com { reverse_p
    imprecise, such as Wi-Fi-only fixes or "approximate location". If people at their desks are
    regularly told their location is too imprecise, raise it to 75–100.
 
-For each punch the database keeps only the result: method (`QR` or `CORRECTION`), the distance from
+For each punch the database keeps only the result: method (`QR`, `HOME` or `CORRECTION`), the distance from
 the office in metres, and the reported accuracy. Raw coordinates are never stored or logged.
 
 ---
@@ -170,20 +183,23 @@ laptop will not work. Either:
 
 Checklist:
 
-1. On a computer, sign in as admin → **Open office QR**. A large code appears with "New code in Ns".
-2. On a phone, sign in as an employee → **Check in**. The browser asks for the camera (allow), the
-   rear camera opens, and pointing it at the screen reads the code. Then it asks for location
-   (allow). You should see "Checked in at …" and the button becomes **Check out**.
+1. On a computer, sign in as admin → **Office QR** → **Print**, and put the printout up.
+2. On a phone, sign in as an employee → **Check in at office**. The browser asks for the camera
+   (allow), the rear camera opens, and pointing it at the printout reads the code. Then it asks for
+   location (allow). You should see "Checked in at …" and the button becomes **Check out**.
 3. Try the failure paths. Each should show a plain message, and tapping the button again retries
    without reloading:
    - deny the camera permission → "Camera permission is blocked…"
    - deny location → "Location permission is blocked…"
-   - take a photo of the QR, wait 40 seconds, scan the photo → "That office QR code has expired…"
+   - sign in as the same employee on a second phone and try → "Your account is linked to a different phone…"
+     (and the admin sees it under **Phone alerts**)
    - test from outside the building (or temporarily set the office coordinates elsewhere) →
      "You appear to be N m from the office…"
    - Android with "Use precise location" off → "Your location is too imprecise…"
 4. Tap **Cancel** on the camera screen: the camera light/indicator turns off.
 5. Two phones can scan the same code one after the other; both succeed.
+6. **Working from home today** records the check-in without camera or location; the admin table
+   shows "from home" and a slate bar instead of orange.
 
 To reset a blocked permission: Chrome on Android → padlock icon in the address bar → Permissions.
 On iPhone → Settings → Safari → Camera / Location (or "aA" → Website Settings in Safari).
@@ -192,13 +208,22 @@ On iPhone → Settings → Safari → Camera / Location (or "aA" → Website Set
 
 ## How it works
 
-- **QR codes**: `/api/qr` (admin only, `Cache-Control: no-store`) returns a token
-  `PLA1.<expiry>.<nonce>.<HMAC-SHA256>` signed with `QR_SIGNING_SECRET`, valid for 30 s. The screen
-  switches to a new code every 20 s, so a code that was just scanned still has at least 10 s left.
-  Tokens are not used up by scanning, so one scan never invalidates the code for anyone else.
-  The geofence is what stops a forwarded photo of the code being used from home.
-- **Punches** (`POST /api/punch`): signed-in active employee → QR signature and expiry → coordinate
-  validity → reported accuracy → distance. Server time is used, stored in UTC. The working date is
+- **The office QR** is fixed: `PLA2.<version>.<HMAC-SHA256>` signed with `QR_SIGNING_SECRET`, so
+  nobody can make their own. A photo of it keeps working, so what stops check-ins from home is the
+  location check and the one-phone rule. If a photo of the code leaks, set `QR_CODE_VERSION` to a new
+  value (e.g. `2`), redeploy and print again: older printouts then show "That QR code has been replaced".
+- **One phone per employee**: the server gives each phone a random ID in an httpOnly cookie and
+  stores only its SHA-256 hash on the account. The first successful check-in links the phone; after
+  that only that phone is accepted, and a phone linked to one employee can't be used for another.
+  Refusals appear as **Phone alerts** on the admin page. **Reset phone** (Employees) unlinks it, e.g.
+  after a new phone or cleared browser data; deactivating an employee unlinks it too. Signing out
+  keeps the phone linked.
+- **Work from home**: the employee taps **Working from home today**. The check-in and checkout take no
+  QR and no location, but still need their linked phone. The day is stored with `workMode = HOME`,
+  shown as "from home" on the admin page and in the CSV's "Worked from" column. A day started at the
+  office still needs the QR to check out.
+- **Punches** (`POST /api/punch`): signed-in active employee → (office days) QR signature → coordinate
+  validity → reported accuracy → distance → linked phone. Server time is used, stored in UTC. The working date is
   the Asia/Kolkata date. Check-in and check-out are separate actions: a repeated check-in is
   rejected and can never become a check-out. One row per employee per date is enforced by a unique
   index.

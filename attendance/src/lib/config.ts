@@ -45,7 +45,14 @@ export function getQrSecret(): string {
   return secret;
 }
 
-/** How long a displayed office QR stays valid. */
-export const QR_TTL_SECONDS = 30;
-/** The office screen swaps to a new code this often, so a scanned code always has time left. */
-export const QR_REFRESH_SECONDS = 20;
+/**
+ * Version of the printed office QR. Change it (e.g. 1 → 2) and redeploy to retire
+ * every printout made before; then print the new code from the admin screen.
+ */
+export function getQrVersion(): string {
+  const v = (process.env.QR_CODE_VERSION ?? "1").trim() || "1";
+  if (!/^[A-Za-z0-9_-]{1,20}$/.test(v)) {
+    throw new Error("QR_CODE_VERSION may only contain letters, numbers, - and _ (up to 20)");
+  }
+  return v;
+}
