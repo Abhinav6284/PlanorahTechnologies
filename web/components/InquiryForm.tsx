@@ -1,37 +1,12 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
-import { getAttribution } from '@/lib/attribution';
+import { BUDGETS, SERVICE_OPTIONS, TIMELINES, sendInquiry, validate, type Errors } from '@/lib/inquiry';
 import { EMAIL, WA_DISCUSS, PHONE, PHONE_HREF } from '@/lib/site';
-
-/** Keep in step with SERVICE_OPTIONS in server/inquiry-core.mjs (the server rejects anything else). */
-export const SERVICE_OPTIONS = [
-  'Website development', 'E-commerce development', 'CRM development', 'Custom software', 'Mobile app development',
-  'AI and workflow automation', 'AI voice agents', 'WhatsApp automation', 'Google Business Profile', 'TV app development',
-  'Not sure yet',
-];
-const BUDGETS = ['Under ₹50,000', '₹50,000 – ₹2,00,000', '₹2,00,000 – ₹5,00,000', 'Above ₹5,00,000', 'Not sure yet'];
-const TIMELINES = ['As soon as possible', 'Within 1–3 months', 'Within 3–6 months', 'Just exploring'];
-const ENDPOINT = process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || '/api/inquiry';
-
-type Errors = Partial<Record<'name' | 'contact' | 'service' | 'requirement' | 'form', string>>;
-type State = 'idle' | 'sending' | 'ok' | 'error';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-function validate(f: Record<string, string>): Errors {
-  const e: Errors = {};
-  if ((f.name || '').trim().length < 2) e.name = 'Please enter your name.';
-  const c = (f.contact || '').trim(); const digits = c.replace(/\D/g, '');
-  if (!c) e.contact = 'Please enter a phone number or email.';
-  else if (!EMAIL_RE.test(c) && !(/^\+?[\d\s()-]{7,20}$/.test(c) && digits.length >= 7 && digits.length <= 15)) e.contact = 'Please enter a valid phone number or email address.';
-  if (!SERVICE_OPTIONS.includes(f.service)) e.service = 'Please choose a service.';
-  if ((f.requirement || '').trim().length < 10) e.requirement = 'Please tell us a little more (at least 10 characters).';
-  return e;
-}
 
 export default function InquiryForm({ service, zone = 'form', compact = false }: { service?: string; zone?: string; compact?: boolean }) {
   const id = useId();
-  const [state, setState] = useState<State>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [more, setMore] = useState(false);
   const [preset, setPreset] = useState<{ service?: string; note?: string }>({ service });
@@ -68,34 +43,20 @@ export default function InquiryForm({ service, zone = 'form', compact = false }:
       return;
     }
     setState('sending');
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          name: f.name, business: f.business || '', contact: f.contact, service: f.service, requirement: f.requirement,
-          budget: f.budget || '', timeline: f.timeline || '', page: location.pathname, assessment: preset.note || '',
-          attribution: getAttribution(), company_website: f.company_website || '',
-          elapsed_ms: startedAt.current ? Date.now() - startedAt.current : 0,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setMode(data.mode);
-        setState('ok');
-        track('lead_form_submitted', { service: f.service, location: zone, has_budget: !!f.budget, has_timeline: !!f.timeline });
-        setTimeout(() => okRef.current?.focus(), 50);
-        return;
-      }
-      const reason = String(data.error || res.status);
-      if (data.error === 'validation' && data.fields) setErrors(data.fields);
-      else setErrors({ form: messageFor(reason) });
-      setState('error');
-      track('lead_form_error', { reason, location: zone });
-    } catch {
-      setErrors({ form: messageFor('network') });
-      setState('error');
-      track('lead_form_error', { reason: 'network', location: zone });
+    const res = await sendInquiry({
+      name: f.name, business: f.business || '', contact: f.contact, service: f.service, requirement: f.requirement,
+      budget: f.budget || '', timeline: f.timeline || '', assessment: preset.note || '', company_website: f.company_website || '',
+    }, startedAt.current);
+    if (res.ok) {
+      setMode(res.mode);
+      setState('ok');
+      track('lead_form_submitted', { service: f.service, location: zone, has_budget: !!f.budget, has_timeline: !!f.timeline });
+      setTimeout(() => okRef.current?.focus(), 50);
+      return;
     }
+    setErrors(res.errors);
+    setState('error');
+    track('lead_form_error', { reason: res.reason, location: zone });
     setTimeout(() => status.current?.focus(), 30);
   }
 
@@ -185,15 +146,4 @@ export default function InquiryForm({ service, zone = 'form', compact = false }:
       <p className="form-legal">We use these details only to reply to you. See our <a href="/privacy-policy/">privacy policy</a>.</p>
     </form>
   );
-}
-
-function messageFor(reason: string) {
-  switch (reason) {
-    case 'rate_limited': return 'You have sent several inquiries in a short time. Please wait a few minutes, or reach us directly:';
-    case 'not_configured': return 'Our form is not accepting messages at the moment, and your inquiry was not sent. Please reach us directly:';
-    case 'delivery_failed': return 'We could not save your inquiry just now, so it was not sent. Please try again, or reach us directly:';
-    case 'too_fast': case 'rejected': return 'Your inquiry could not be accepted. Please try again, or reach us directly:';
-    case 'network': return 'We could not reach our server, so your inquiry was not sent. Please check your connection, or reach us directly:';
-    default: return 'Something went wrong and your inquiry was not sent. Please try again, or reach us directly:';
-  }
 }

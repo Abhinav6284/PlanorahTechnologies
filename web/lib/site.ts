@@ -56,5 +56,8 @@ export const NAV = [
 export const LANGUAGES = ['English', 'Hindi', 'Punjabi'];
 export const IN_PERSON = ['Ludhiana', 'Jalandhar', 'Amritsar'];
 
+/** "A, B and C" */
+export const listOf = (a: string[]) => `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+
 /** Lower-cases the first letter for use mid-sentence, leaving acronyms (AI, CRM, SEO) intact. */
 export const lcFirst = (t: string) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));

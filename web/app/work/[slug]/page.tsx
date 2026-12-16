@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import TrackView from '@/components/TrackView';
-import { PageHead, CtaBand } from '@/components/Blocks';
+import { Lit, PageHead, CtaBand, at, of } from '@/components/Blocks';
 import { Photo } from '@/components/Pic';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
 import { WORK, caseBySlug, UNVERIFIED_NOTE } from '@/lib/content/work';
@@ -32,19 +32,19 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <JsonLd graph={pageGraph(i)} />
       <TrackView event="case_study_view" params={{ case_study: c.slug }} />
       <PageHead crumbs={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/work/' }]} current={c.title} path={i.path}
-        title={c.title} lead={`${c.sector} · ${c.weeks} weeks. ${c.context}`} />
+        title={c.title} lead={`${c.context} ${c.sector}, ${c.weeks} weeks.`} />
 
       <section className="section tone-grey" aria-labelledby="ctx-h">
         <div className="wrap split">
           <div className="l">
-            <h2 id="ctx-h" data-rv style={{ fontSize: 'clamp(1.8rem, 1.2rem + 2vw, 3rem)' }}>The problem, and what we built</h2>
-            <dl className="ba" style={{ display: 'grid', gap: 18, marginTop: 32 }} data-rv>
+            <h2 id="ctx-h" data-rv>The problem, and what we built</h2>
+            <dl className="ba ba--case" data-scroll="enter">
               <div><dt className="muted" style={{ fontWeight: 600 }}>Before</dt><dd className="lead">{c.before}</dd></div>
               <div><dt className="muted" style={{ fontWeight: 600 }}>After</dt><dd className="lead">{c.after}</dd></div>
             </dl>
           </div>
-          <div className="r prose" data-rv style={{ ['--d' as string]: 1 }}>
-            <p className="lead">{c.body}</p>
+          <div className="r prose">
+            <Lit text={c.body} />
             <div className="work-row" style={{ padding: '32px 0 0', display: 'flex', gap: 48 }}>
               <div className="figs" style={{ display: 'flex', gap: 48 }}>{c.figures.map((f) => <p key={f.label}><b>{f.value}</b><span>{f.label}</span></p>)}</div>
             </div>
@@ -55,8 +55,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <section className="section tone-white" aria-labelledby="tech-h">
         <div className="wrap split">
           <div className="l">
-            <h2 id="tech-h" data-rv style={{ fontSize: 'clamp(1.8rem, 1.2rem + 2vw, 3rem)', marginBottom: 24 }}>Technology and services</h2>
-            <ul className="points" role="list">{c.technology.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h2 id="tech-h" data-rv style={{ marginBottom: 24 }}>Technology and services</h2>
+            <ul className="points" role="list" data-scroll="enter" style={of(c.technology.length)}>{c.technology.map((t, n) => <li key={t} style={at(n)}>{t}</li>)}</ul>
             <ul className="links-row" role="list" style={{ marginTop: 28 }}>
               {c.services.map((s) => { const sv = serviceBySlug(s); return sv && <li key={s}><Link href={`/services/${s}/`}>{sv.name}</Link></li>; })}
             </ul>

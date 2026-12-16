@@ -2,8 +2,8 @@
    Inquiry handling, framework-neutral. Used by:
      - api/inquiry.mjs        (Vercel serverless function, repo root)
      - web/server/serve.mjs   (self-hosted Node server)
-   It validates with Zod, filters spam, rate-limits, stores in PostgreSQL and/or delivers to a
-   webhook, and only reports success when at least one of those actually succeeded.
+   It validates with Zod, filters spam, rate-limits, then emails the team over SMTP, stores in PostgreSQL
+   and/or calls a webhook, and only reports success when at least one of those actually succeeded.
    ══════════════════════════════════════════════════════════════ */
 import { z } from 'zod';
 import { createHash, createHmac, randomUUID } from 'node:crypto';
@@ -11,10 +11,11 @@ import { appendFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** Keep in step with SERVICE_OPTIONS in components/InquiryForm.tsx. */
+/** Keep in step with lib/inquiry.ts (tests/inquiry.test.mjs compares the lists). */
 export const SERVICE_OPTIONS = [
   'Website development', 'E-commerce development', 'CRM development', 'Custom software', 'Mobile app development',
   'AI and workflow automation', 'AI voice agents', 'WhatsApp automation', 'Google Business Profile', 'TV app development',
+  'AI agents and chatbots', 'Cloud and DevOps', 'SEO and digital marketing', 'Technology consulting', 'Cybersecurity and data privacy',
   'Not sure yet',
 ];
 export const BUDGETS = ['', 'Under ₹50,000', '₹50,000 – ₹2,00,000', '₹2,00,000 – ₹5,00,000', 'Above ₹5,00,000', 'Not sure yet'];
@@ -83,6 +84,44 @@ async function deliver(payload) {
   } catch { return false; }
 }
 
+/** The email the team receives. Plain text: phone numbers and links are tappable in any mail app. */
+function emailText(r) {
+  const digits = (r.phone || '').replace(/\D/g, '');
+  const rows = [
+    ['Service', r.service], ['Name', r.name], ['Business', r.business], ['Phone', r.phone], ['Email', r.email],
+    ['WhatsApp', digits.length >= 10 && `https://wa.me/${digits.length === 10 ? '91' + digits : digits}`],
+    ['Budget', r.budget], ['Timeline', r.timeline],
+  ];
+  const from = r.attribution?.first?.utm_source || r.attribution?.first?.referrer;
+  return [
+    ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
+    '', 'What they told us', r.requirement, ...(r.assessment ? ['', r.assessment] : []),
+    '', `Sent from: ${r.page || '/'}`, ...(from ? [`Came from: ${from}`] : []), `Reference: ${r.id}`,
+  ].join('\n');
+}
+
+/** Emails the inquiry over SMTP. null = not configured, so leaving SMTP_PASS empty switches it off. */
+async function sendEmail(r) {
+  const user = env('SMTP_USER'); const host = env('SMTP_HOST') || 'smtp.gmail.com'; const port = Number(env('SMTP_PORT') || 465);
+  const pass = host === 'smtp.gmail.com' ? env('SMTP_PASS').replace(/\s/g, '') : env('SMTP_PASS'); // Google shows app passwords with spaces
+  if (!user || !pass) return null;
+  try {
+    const { default: nodemailer } = await import('nodemailer');
+    const mail = nodemailer.createTransport({
+      host, port, secure: port === 465, auth: { user, pass },
+      requireTLS: port !== 465 && !['127.0.0.1', 'localhost'].includes(host), // never send the password in the clear
+      connectionTimeout: 4000, greetingTimeout: 4000, socketTimeout: 6000,    // inside the function's 10 s limit
+    });
+    await mail.sendMail({
+      from: { name: 'Planorah website', address: user }, to: env('INQUIRY_TO') || user,
+      replyTo: r.email ? { name: r.name, address: r.email } : undefined,
+      subject: `Quote request: ${r.service}, from ${r.name}${r.business ? ` (${r.business})` : ''}`.replace(/\s+/g, ' '),
+      text: emailText(r),
+    });
+    return true;
+  } catch (e) { console.error('[inquiry] email failed:', e?.code || '', e?.message); return false; }
+}
+
 const json = (status, body) => ({ status, body });
 
 /**
@@ -120,7 +159,7 @@ export async function handleInquiry({ raw, ip = '', userAgent = '', origin = '' 
     ip_hash: ipHash, user_agent: userAgent.slice(0, 300),
   };
 
-  let stored = false; let delivered = null;
+  let stored = false;
   const pg = await db().catch(() => null);
   if (pg) {
     try {
@@ -137,9 +176,9 @@ export async function handleInquiry({ raw, ip = '', userAgent = '', origin = '' 
   }
 
   const { ip_hash: _h, user_agent: _u, ...forWebhook } = record;
-  delivered = await deliver({ type: 'inquiry', ...forWebhook });
+  const [delivered, emailed] = await Promise.all([deliver({ type: 'inquiry', ...forWebhook }), sendEmail(record)]);
 
-  if (!pg && delivered === null) {
+  if (!pg && delivered === null && emailed === null) {
     // Nothing configured. Development mode keeps a local file so the form can be tested end to end;
     // in production we refuse, so the visitor is never told an inquiry was received when it was not.
     if (env('INQUIRY_DEV_STORE') === '1' || process.env.NODE_ENV !== 'production') {
@@ -148,10 +187,10 @@ export async function handleInquiry({ raw, ip = '', userAgent = '', origin = '' 
       await appendFile(join(dir, 'inquiries.ndjson'), JSON.stringify(record) + '\n');
       return json(201, { ok: true, id, mode: 'development' });
     }
-    console.error('[inquiry] no DATABASE_URL or INQUIRY_WEBHOOK_URL configured');
+    console.error('[inquiry] no SMTP_USER/SMTP_PASS, DATABASE_URL or INQUIRY_WEBHOOK_URL configured');
     return json(503, { ok: false, error: 'not_configured' });
   }
 
-  if (stored || delivered) return json(201, { ok: true, id, stored, delivered: !!delivered });
+  if (stored || delivered || emailed) return json(201, { ok: true, id, stored, delivered: !!delivered, emailed: !!emailed });
   return json(502, { ok: false, error: 'delivery_failed' });
 }

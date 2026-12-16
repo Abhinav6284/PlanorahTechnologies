@@ -10,8 +10,12 @@ const G: Record<string, string> = {
   'ai-voice-agents': 'M9 4h6v9H9zM5 11c0 4 3 6 7 6s7-2 7-6M12 17v4',
   'whatsapp-automation': 'M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5',
   'google-business-profile': 'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+  'ai-agents': 'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z',
+  'cloud-devops': 'M7 18a4 4 0 01-.6-7.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9zM9.5 14.5l2-2 2 2',
+  'digital-marketing': 'M4 19V9M10 19V5M16 19v-7M21 19H3',
+  'technology-consulting': 'M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.3.3.5.7.5 1.1v.5h6V15c0-.4.2-.8.5-1.1A6 6 0 0012 3z',
 };
-const TONE: Record<number, string> = { 1: 'teal', 2: 'orange', 3: 'rose', 4: 'marigold', 5: 'mint' };
+const TONE: Record<number, string> = { 1: 'teal', 2: 'orange', 3: 'rose', 4: 'marigold', 5: 'mint', 6: 'teal', 7: 'orange', 8: 'rose' };
 
 export default function ServiceIcon({ slug, capability }: { slug: string; capability: number }) {
   return (

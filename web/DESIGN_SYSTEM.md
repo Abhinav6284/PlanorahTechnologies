@@ -76,3 +76,58 @@ the build-your-app preview. Do not bring those back.
 - **Motion:** small only: tab change, packets on the diagram, hover. No pinned or scroll-driven sections.
 - Every product picture is our own product with sample data and says so.
 - Backups in `d:/Planorah Technologies/_backup/`: `web-xray-2026-12-16`, `web-devices-2026-12-16` and older ones.
+
+## Home showpiece, 2026-12-16 (current for the home page; inner pages keep the platform style)
+
+The owner asked for a bold home page with scroll effects built around eight disciplines (60 services). Stylesheet section 41.
+
+- **Disciplines:** `CAPABILITIES` in `lib/content/services.ts`, one per area, in the owner's words: `items` (all 60), `services`
+  (detail pages), `link` (Planorah Security at `/security/`). Menus, the services page and the home page read it.
+- **Dark chapter:** `--abyss` #052725, `--mist` #bcd6d0, `--gold` #ffc233 with `--orange`. Display face Archivo at width 68
+  (`.hx-d`), loaded with the `wdth` axis in `app/layout.tsx`.
+- **Hero and close:** `components/home/FlutedLight.tsx`, a WebGL shader of orange light behind fluted glass (from the visiting card).
+  Follows the pointer, pauses off screen, one still frame without motion, CSS fallback behind the canvas.
+- **Wall:** every service in four drifting rows (`data-scroll="through"`), lit where it crosses the middle of the screen.
+- **Stage:** `#disciplines`, pinned at 1000 px and wider with motion on, 85vh of scroll per discipline. Each panel has a demo in
+  `components/home/Demos.tsx`, played by `--s` (steps use `.st` with `--at`). `StageScript` makes faded panels inert and turns
+  `#d-<id>` links into a scroll to that discipline. Stacked everywhere else.
+- Every demo uses sample data and its caption says so.
+
+## Every page in the light, 2026-12-16 (current for the whole site)
+
+The owner asked for the whole site, not only the home page. Stylesheet section 42.
+
+- **Heads:** `PageHead` (every inner page), contact, the four insight articles and the 404 are dark (`.hx-top`) with the
+  fluted light behind a scrim. The h1 words rise out of a mask (`Words` in `components/Blocks.tsx`); the head drifts up as it
+  leaves (`data-scroll="leave"`). The header is clear over any `.hx-top` until the page moves.
+- **Headings:** h1 and h2 everywhere use the condensed display face (Archivo, width 72; 68 in heads).
+- **CTA band and footer:** the band at the foot of inner pages is a window onto the same light; the footer is `--abyss`.
+- **Sun:** `lib/sun.ts` works out the sun over Ludhiana (NOAA approximation). The light is gold by day, deep orange low in the
+  sky, a dim teal glow at night, and sits a little higher when the sun is high. Checked once a minute. The footer says so
+  (`SunNote`). Preview any hour with `?sun=HH` (IST). Test: `tests/sun.test.mjs`.
+- **Page changes:** `components/PageTransition.tsx` keys a React `<ViewTransition>` on the path: the new page fades in
+  over the old one in 0.32 s. A ribbed-glass version was tried and removed at the owner's request (16 Dec 2026). Off without `html.motion`; browsers without view transitions swap.
+  `data-scroll-behavior="smooth"` on `<html>` lets Next turn smooth scrolling off during a route change (without it a new page
+  could open part-way down).
+- **Films (Higgsfield, see `HIGGSFIELD_ASSETS.md`):** `components/home/LoopFilm.tsx` plays a forward-and-back loop in place of the
+  fluted light: beams on the services head, dusk on the home close and contact head (those three do not follow the sun).
+  Loops play only on screen; without motion every film is its poster. The brand film (`IntroFilm`) stays in the Why section.
+  A film played by scroll after the home hero was tried and removed at the owner's request (16 Dec 2026).
+- **Also:** the services hub has the service wall (`components/home/Wall.tsx`).
+
+## Scroll on every page, 2026-12-16 (stylesheet section 43)
+
+The owner kept the structure and asked for more scroll effects, some copy changes and small design changes. All of it follows `--p` or `.in` and rests finished without motion.
+
+- **No ribs between sections:** light sections and the footer used to open through glass ribs; removed at the owner's request (16 Dec 2026).
+  Section edges are plain.
+- **Photos** (`.mask`) open through 26 px glass ribs, once. **Section h2s** (`data-rv`) rise out of a mask. Do not use `clip-path` to hide
+  something that IntersectionObserver must reveal: a fully clipped element counts as off screen.
+- **`Lit`** (`Blocks.tsx`): a paragraph that lights up word by word. One per page at most: the service problem, the case story, About.
+- **`.hx-line`**: rules that fill in order (process, deliverables, use cases, industry problems).
+- **Work:** a line runs from Before to After and the result lights up. **Industries:** sheets that stack (1000 px and wider, 720 px
+  and taller); a sheet with a focused link comes to the front. **About:** scrolling travels down the 1891 map.
+- **Articles:** a reading bar under the header, and the current section marked in the contents list.
+- **Columns:** in a `.split`, the shorter column waits beside the longer one. **CTA band:** opens from a narrower window.
+- **Light:** the shader keeps its hue at full strength, so midday is gold, not lemon.
+- **Copy:** one process everywhere (`PROCESS`, six stages, rendered by `ProcessSteps`); the service pages used to say four steps.

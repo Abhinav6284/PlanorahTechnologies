@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { preload } from 'react-dom';
 import JsonLd from '@/components/JsonLd';
 import Crumbs from '@/components/Crumbs';
+import FlutedLight from '@/components/home/FlutedLight';
+import { Words } from '@/components/Blocks';
 import Faq from '@/components/Faq';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
 
@@ -27,11 +29,12 @@ export default function Page() {
   return (
     <>
       <JsonLd graph={pageGraph(info)} />
-      <section className="ch ph" data-field="or" data-in-group="">
+      <section className="ch ph hx-top" data-field="or" data-in-group="" data-scroll="leave">
+        <FlutedLight fx={0.8} fy={0.8} />
         <Crumbs items={[{"label": "Home", "href": "/"}, {"label": "Insights", "href": "/insights/"}]} current="Excel & Tally to CRM" path="/insights/excel-tally-to-crm-guide/" />
-        <h1 data-in="">From Excel and Tally to a CRM: a practical guide</h1>
+        <h1><Words text="From Excel and Tally to a CRM: a practical guide" /></h1>
         <div className="ph-body" data-in="">
-          <p className="lead">Registers, Excel sheets and WhatsApp groups carry a growing business a long way — until they don’t. How to tell it is time, and how to move without losing a single record.</p>
+          <p className="lead">Registers, Excel sheets and WhatsApp groups carry a growing business a long way, until they don’t. How to tell it is time, and how to move without losing a single record.</p>
           <p className="post-meta"><span>Planorah Technologies</span><span>19 November 2026</span><span>7 min read</span></p>
         </div>
         <figure className="ph-fig" data-in="">
@@ -40,7 +43,7 @@ export default function Page() {
         </figure>
       </section>
       <section className="ch" data-field="wh" data-in-group="">
-        <div className="post">
+        <div className="post" data-scroll="read">
           <nav className="toc" aria-label="On this page">
             <p>On this page</p>
             <a href="#signs">Six signs you have outgrown spreadsheets</a>
@@ -65,15 +68,15 @@ export default function Page() {
             <h2 id="what-a-crm-does">What a CRM actually does</h2>
             <p>CRM stands for customer relationship management, but for most businesses in Punjab it means something broader: <strong>one place where leads, quotations, orders, stock, payments due and staff tasks all live</strong>, with each person seeing the part they need.</p>
             <ul>
-              <li><strong>One record per customer and product</strong> — edited once, seen everywhere.</li>
-              <li><strong>Roles</strong> — the counter sees orders, accounts sees payments, the owner sees everything.</li>
-              <li><strong>Alerts on WhatsApp and email</strong> — quotation sent, payment overdue, stock below reorder level — so people stop chasing each other.</li>
-              <li><strong>An audit trail</strong> — who changed what, and when.</li>
-              <li><strong>Reports that build themselves</strong> — and export to Excel whenever you want them.</li>
+              <li><strong>One record per customer and product</strong>: edited once, seen everywhere.</li>
+              <li><strong>Roles</strong>: the counter sees orders, accounts sees payments, the owner sees everything.</li>
+              <li><strong>Alerts on WhatsApp and email</strong> when a quotation is sent, a payment is overdue or stock falls below the reorder level, so people stop chasing each other.</li>
+              <li><strong>An audit trail</strong>: who changed what, and when.</li>
+              <li><strong>Reports that build themselves</strong> and export to Excel whenever you want them.</li>
             </ul>
             <h2 id="buy-or-build">Buy one, or have one built?</h2>
-            <p>Be honest with yourself here. Off-the-shelf tools such as Zoho CRM are good, inexpensive, and often enough for a sales team that simply needs to track leads. If one of them fits how you work, buy it — it will cost less than having anything built.</p>
-            <p>Custom software makes sense when the off-the-shelf tools force your team to work around them — when your business has a process that is genuinely its own:</p>
+            <p>Be honest with yourself here. Off-the-shelf tools such as Zoho CRM are good, inexpensive, and often enough for a sales team that simply needs to track leads. If one of them fits how you work, buy it. It will cost less than having anything built.</p>
+            <p>Custom software makes sense when the off-the-shelf tools force your team to work around them, because your business has a process that is genuinely its own:</p>
             <ul>
               <li>A manufacturer tracking orders through cutting, stitching and dispatch across two units</li>
               <li>A wholesaler with dealer-specific price lists and credit limits</li>
@@ -83,18 +86,18 @@ export default function Page() {
             <p>A custom system is built around how your counter, godown and office already work, so your team learns it in a day rather than changing how they work to suit the software.</p>
             <h2 id="tally">Working alongside Tally</h2>
             <p>Most businesses keep Tally for accounts and want the new system to stay in step with it. That is usually possible, with one practical detail worth knowing before you pay for anything.</p>
-            <p><strong>Tally Prime runs on a computer in your office</strong> and talks to other software through that machine. So a sync needs that computer switched on and reachable — either through a small connector running inside your office network, or a fixed connection in. Cloud accounting tools like Zoho Books are simpler, because they are always online and have proper connections built in.</p>
+            <p><strong>Tally Prime runs on a computer in your office</strong> and talks to other software through that machine. So a sync needs that computer switched on and reachable, either through a small connector running inside your office network, or a fixed connection in. Cloud accounting tools like Zoho Books are simpler, because they are always online and have proper connections built in.</p>
             <p className="callout"><b>Ask before you start:</b> any good developer should tell you in the first conversation which of these applies to you, and the quote should say plainly what is needed from your side.</p>
             <h2 id="moving-data">Moving your old data safely</h2>
             <p>Your existing Excel sheets and Tally exports are valuable. A careful migration looks like this:</p>
             <ol>
-              <li><strong>Collect the exports</strong> — Excel, CSV, Tally, or whatever your current system can produce.</li>
-              <li><strong>Map the columns</strong> to the new records — which column is the customer, the GST number, the credit limit.</li>
+              <li><strong>Collect the exports</strong>: Excel, CSV, Tally, or whatever your current system can produce.</li>
+              <li><strong>Map the columns</strong> to the new records: which column is the customer, the GST number, the credit limit.</li>
               <li><strong>Run a duplicate and consistency check</strong>, and review it before anything is loaded.</li>
-              <li><strong>Get a list of rows that could not be matched</strong>, to decide on — nothing should be quietly dropped.</li>
+              <li><strong>Get a list of rows that could not be matched</strong>, to decide on. Nothing should be quietly dropped.</li>
               <li><strong>Keep the old files untouched</strong>, so there is always something to compare against.</li>
             </ol>
-            <p>Then roll out to one team first — say the sales counter — for a week, fix what they find, and bring the rest of the business on after.</p>
+            <p>Then roll out to one team first, say the sales counter, for a week, fix what they find, and bring the rest of the business on after.</p>
             <h2 id="cost">Cost and timeline</h2>
             <p>A custom CRM or business system from Planorah starts from <strong>₹50,000</strong>; the final price depends on how many teams use it and what it connects to, and is fixed in writing before work begins. You get the code, the database and the documentation, plus 30 days of fixes after launch, with an optional maintenance retainer after that.</p>
             <p>You can read more about <Link href="/services/crm-development/">how we build CRM and custom software</Link> and <Link href="/services/custom-software-development/">how we connect it to Tally, Zoho, WhatsApp and payments</Link>.</p>
@@ -103,11 +106,11 @@ export default function Page() {
               <Faq items={[
                 {
                   "q": "Will my staff be able to use it?",
-                  "a": "If it is built around how they already work, yes — usually after a single training session. Training on handover day, a recorded walkthrough, and calls in Punjabi, Hindi or English all help."
+                  "a": "Yes, if it is built around how they already work. Usually one training session is enough. Training on handover day, a recorded walkthrough, and calls in Punjabi, Hindi or English all help."
                 },
                 {
                   "q": "Can I still get my data out into Excel?",
-                  "a": "You should always be able to. Every record should export to CSV or Excel on demand — data you cannot get out is data you do not really own."
+                  "a": "You should always be able to. Every record should export to CSV or Excel on demand. Data you cannot get out is data you do not really own."
                 },
                 {
                   "q": "Does it work on phones and tablets?",

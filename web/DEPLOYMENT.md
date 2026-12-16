@@ -12,16 +12,19 @@ The site is static HTML in `web/out/` plus one function for `POST /api/inquiry`.
 
 Steps:
 
-1. Create the database (Neon, Supabase, Vercel Postgres or any PostgreSQL 13+) and run `web/server/schema.sql`
+1. **Email.** Set `SMTP_USER` (the sending mailbox), `SMTP_PASS` (a Gmail app password: turn on 2-Step Verification, then
+   https://myaccount.google.com/apppasswords) and `INQUIRY_TO` (who receives requests) in Vercel, Project, Settings,
+   Environment Variables. Each request arrives as an email with the visitor as the reply address. This alone is enough to launch.
+2. Optional: create a database (Neon, Supabase, Vercel Postgres or any PostgreSQL 13+) and run `web/server/schema.sql`
    once. Set `DATABASE_URL` (and `PGSSL=no-verify` only if the provider requires it).
-2. Optionally set `INQUIRY_WEBHOOK_URL` (+ `INQUIRY_WEBHOOK_SECRET`) to receive each inquiry by email, Slack or
-   CRM through Make, Zapier or n8n. With both set, the inquiry is stored **and** delivered; success needs either.
-3. Set `IP_HASH_SALT` (random) and `ALLOWED_ORIGINS` (the production origins).
-4. Set any `NEXT_PUBLIC_*` overrides from `.env.example`, then redeploy (they are baked in at build).
-5. After deploy: submit the contact form once and confirm the row or webhook arrived; open `/sitemap.xml`,
+3. Optionally set `INQUIRY_WEBHOOK_URL` (+ `INQUIRY_WEBHOOK_SECRET`) to send each inquiry to Slack or
+   a CRM through Make, Zapier or n8n. Everything that is set runs; success needs at least one of them.
+4. Set `IP_HASH_SALT` (random) and `ALLOWED_ORIGINS` (the production origins).
+5. Set any `NEXT_PUBLIC_*` overrides from `.env.example`, then redeploy (they are baked in at build).
+6. After deploy: use "Get a quote" once and confirm the email arrived; open `/sitemap.xml`,
    `/robots.txt`, an old address such as `/blog/` (should 308 to `/insights/`), and `/security/`.
 
-If neither `DATABASE_URL` nor `INQUIRY_WEBHOOK_URL` is set, the function answers 503 and the form shows the
+If none of `SMTP_PASS`, `DATABASE_URL` and `INQUIRY_WEBHOOK_URL` is set, the function answers 503 and the form shows the
 WhatsApp, phone and email fallbacks. It never pretends to have received an inquiry.
 
 ## B. Any Node host or VPS

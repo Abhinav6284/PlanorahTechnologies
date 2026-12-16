@@ -16,6 +16,10 @@ const SHORT: Record<string, string> = {
   'ai-voice-agents': 'Answer calls and take bookings',
   'whatsapp-automation': 'Replies, order updates and reminders',
   'google-business-profile': 'Be found on Google Maps and Search',
+  'ai-agents': 'Agents and chatbots that know your business',
+  'cloud-devops': 'Hosting, releases, monitoring and backups',
+  'digital-marketing': 'SEO, social media, ads and reels',
+  'technology-consulting': 'AI strategy, MVPs and modernisation',
 };
 export const shortLine = (slug: string) => SHORT[slug];
 
@@ -23,11 +27,11 @@ export const MENUS: Menu[] = [
   {
     label: 'Services', match: '/services/', all: { href: '/services/', label: 'All services and prices' },
     groups: CAPABILITIES.map((c) => ({
-      title: c.title,
-      items: c.services.map((slug) => {
+      title: c.short,
+      items: [...c.services.map((slug) => {
         const s = serviceBySlug(slug)!;
         return { href: `/services/${slug}/`, label: s.name, text: SHORT[slug] + (s.priceFrom ? `. From ${inr(s.priceFrom)}` : '') };
-      }),
+      }), ...(c.link ? [c.link] : [])],
     })),
   },
   {

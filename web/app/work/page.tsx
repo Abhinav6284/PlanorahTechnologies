@@ -17,8 +17,8 @@ export default function Work() {
     <>
       <JsonLd graph={pageGraph(info)} />
       <PageHead crumbs={[{ label: 'Home', href: '/' }]} current="Work" path={info.path} plate="software"
-        title="Technology built for real business."
-        lead="Each project is described by the problem the business had, what we built, and what changed afterwards." />
+        title="What changed, project by project."
+        lead="The problem each business had, what we built, and how the work ran afterwards. Client names are withheld." />
       <section className="section tone-grey" aria-labelledby="list-h">
         <div className="wrap">
           <h2 id="list-h" className="vh">Projects</h2>
@@ -26,7 +26,7 @@ export default function Work() {
             <ul className="work-list" role="list">
               {WORK.map((c) => (
                 <li key={c.slug}>
-                  <Link className="work-row" href={`/work/${c.slug}/`} data-rv>
+                  <Link className="work-row" href={`/work/${c.slug}/`} data-scroll="enter">
                     <p className="meta">{c.sector}<br />{c.weeks} weeks</p>
                     <h3>{c.title}</h3>
                     <div className="ba"><p><b>Before</b>{c.before}</p><p><b>After</b>{c.after}</p></div>

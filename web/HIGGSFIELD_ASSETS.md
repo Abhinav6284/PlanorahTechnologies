@@ -79,3 +79,19 @@ Save-Data. With FFmpeg, `scripts/encode-video.sh` can make smaller WebM/MP4 file
 These are illustrations of the kind of work Planorah does. They are not client projects, client products,
 screenshots of shipped software or photographs of the office, and the site does not present them as such.
 Alt texts (in `lib/cine.ts`) describe what is in each picture.
+
+## In use: "glass" films, 16 December 2026
+
+The owner chose three short films and topped up the account (budget about 35 credits; spent 33). Originals:
+`scripts/studio/higgsfield/films/` (not in git). Stills: `gpt_image_2_6`, 16:9, 2k, high, 2 credits each. Films:
+`cinematic_studio_video_v2`, pro, 6 s, sound off, linear speed, opening on the still, 9 credits each. All abstract: no text,
+no logos, no people.
+
+| File | Still job | Film job | Used for |
+|---|---|---|---|
+| (removed) glass | 031a6994 | 13233cae | was on the home page after the hero, played by scroll; the owner did not like it, removed the same day. Original kept in the films folder |
+| beams-loop.mp4, beams-poster.webp | f46dfaf6 | d3c73e40 | services page head (`PageHead film`) |
+| dusk-loop.mp4, dusk-poster.webp | f08c4c42 | 92d3b835 | home close and contact head (`LoopFilm`) |
+
+Encodes: loops at 1280 px played forward then backward so the seam does not show (`[0:v]split[a][b];[b]reverse[r];[a][r]concat`).
+Posters are the first frame, cwebp q72.

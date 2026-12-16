@@ -3,13 +3,15 @@ import Link from 'next/link';
 import { preload } from 'react-dom';
 import JsonLd from '@/components/JsonLd';
 import Crumbs from '@/components/Crumbs';
+import FlutedLight from '@/components/home/FlutedLight';
+import { Words } from '@/components/Blocks';
 import Faq from '@/components/Faq';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
 
 const info: PageInfo = {
   "path": "/insights/website-or-mobile-app/",
   "title": "Website or Mobile App: What Does Your Business Need First?",
-  "description": "Should your Punjab business build a website or an Android and iOS app first? Costs, timelines and a simple checklist to decide — from a studio that builds both.",
+  "description": "Should your Punjab business build a website or an Android and iOS app first? Costs, timelines and a simple checklist to decide, from a studio that builds both.",
   "image": "/assets/img/fediverse-smartphone-apps-photo-by-elena-rossini.jpg",
   "article": {
     "headline": "Website or mobile app: what does your business need first?",
@@ -27,11 +29,12 @@ export default function Page() {
   return (
     <>
       <JsonLd graph={pageGraph(info)} />
-      <section className="ch ph" data-field="or" data-in-group="">
+      <section className="ch ph hx-top" data-field="or" data-in-group="" data-scroll="leave">
+        <FlutedLight fx={0.8} fy={0.8} />
         <Crumbs items={[{"label": "Home", "href": "/"}, {"label": "Insights", "href": "/insights/"}]} current="Website or app" path="/insights/website-or-mobile-app/" />
-        <h1 data-in="">Website or mobile app: what does your business need first?</h1>
+        <h1><Words text="Website or mobile app: what does your business need first?" /></h1>
         <div className="ph-body" data-in="">
-          <p className="lead">An app sounds bigger, but for most businesses a website comes first. Here is how to tell which one yours needs — with real costs and a five-question checklist.</p>
+          <p className="lead">An app sounds bigger, but for most businesses a website comes first. Here is how to tell which one yours needs, with real costs and a five-question checklist.</p>
           <p className="post-meta"><span>Planorah Technologies</span><span>19 November 2026</span><span>6 min read</span></p>
         </div>
         <figure className="ph-fig" data-in="">
@@ -40,7 +43,7 @@ export default function Page() {
         </figure>
       </section>
       <section className="ch" data-field="wh" data-in-group="">
-        <div className="post">
+        <div className="post" data-scroll="read">
           <nav className="toc" aria-label="On this page">
             <p>On this page</p>
             <a href="#difference">The real difference</a>
@@ -55,7 +58,7 @@ export default function Page() {
             <h2 id="difference">The real difference</h2>
             <p>A <strong>website</strong> is how new customers find you. Anyone can open it from a Google search, a WhatsApp link or your Instagram bio, on any phone, without installing anything.</p>
             <p>An <strong>app</strong> is how existing customers come back. It lives on their home screen, can send them notifications, works when the signal drops, and makes repeat orders a two-tap job. But nobody installs an app from a business they have not heard of.</p>
-            <p>So the question is less “which is better” and more “which problem do you have right now — being found, or being used again and again?”</p>
+            <p>So the question is less “which is better” and more “which problem do you have right now: being found, or being used again and again?”</p>
             <h2 id="compare">Side by side</h2>
             <div className="tbl">
               <table>
@@ -69,7 +72,7 @@ export default function Page() {
                 <tbody>
                   <tr>
                     <td><strong>Found on Google</strong></td>
-                    <td>Yes — the main way new customers arrive</td>
+                    <td>Yes, the main way new customers arrive</td>
                     <td>Only through the app stores</td>
                   </tr>
                   <tr>
@@ -80,7 +83,7 @@ export default function Page() {
                   <tr>
                     <td><strong>Notifications</strong></td>
                     <td>Limited</td>
-                    <td>Yes — offers, order updates, reminders</td>
+                    <td>Yes: offers, order updates, reminders</td>
                   </tr>
                   <tr>
                     <td><strong>Works offline</strong></td>
@@ -99,28 +102,28 @@ export default function Page() {
                   </tr>
                   <tr>
                     <td><strong>Running costs</strong></td>
-                    <td>Domain and hosting — often under ₹2,000 a month</td>
+                    <td>Domain and hosting, often under ₹2,000 a month</td>
                     <td>Store accounts, servers and updates for new phone versions</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <h2 id="website-first">When a website is the right start</h2>
-            <p>Start with a website — and a <Link href="/insights/google-maps-business-profile-punjab/">Google Business Profile</Link> — if any of these sound like you:</p>
+            <p>Start with a website and a <Link href="/insights/google-maps-business-profile-punjab/">Google Business Profile</Link> if any of these sound like you:</p>
             <ul>
               <li>Most of your customers buy once, or a few times a year</li>
               <li>You need new customers more than you need repeat ones</li>
               <li>People need to see your products, prices or work before they call</li>
               <li>Your budget is closer to a website than to a two-platform app</li>
             </ul>
-            <p>A showroom, a clinic, a coaching institute, a manufacturer selling to dealers, a wedding photographer — almost all of them are better served by a fast website and a strong Google listing first.</p>
+            <p>A showroom, a clinic, a coaching institute, a manufacturer selling to dealers, a wedding photographer: almost all of them are better served by a fast website and a strong Google listing first.</p>
             <h2 id="app-first">When an app is worth it</h2>
             <p>An app pays for itself when people use it often. Build one when:</p>
             <ul>
-              <li>Customers order again and again — groceries, food, milk, medicines, spare parts for dealers</li>
-              <li>Your own staff need it in the field — delivery riders, sales reps taking orders, technicians on visits</li>
+              <li>Customers order again and again: groceries, food, milk, medicines, spare parts for dealers</li>
+              <li>Your own staff need it in the field: delivery riders, sales reps taking orders, technicians on visits</li>
               <li>It must work with a weak signal and sync later</li>
-              <li>Notifications are central — appointment reminders, order status, offers to regular customers</li>
+              <li>Notifications are central: appointment reminders, order status, offers to regular customers</li>
             </ul>
             <p>An app built for staff rather than customers is often the best value of all, because every one of them actually uses it every day. You can read more about <Link href="/services/mobile-app-development/">how we build Android and iOS apps</Link>.</p>
             <h2 id="middle">The middle ground: a web app</h2>
@@ -134,7 +137,7 @@ export default function Page() {
               <li>Is the budget tight? <em>Website or web app.</em></li>
               <li>Do you need it live within a month? <em>Website or web app.</em></li>
             </ol>
-            <p>Still unsure? Send us a few lines about your business and who will use it. We will tell you which to build first — including when the answer is “neither yet, start with your Google listing”.</p>
+            <p>Still unsure? Send us a few lines about your business and who will use it. We will tell you which to build first, including when the answer is “neither yet, start with your Google listing”.</p>
             <h2 id="questions">Common questions</h2>
             <div className="qs">
               <Faq items={[

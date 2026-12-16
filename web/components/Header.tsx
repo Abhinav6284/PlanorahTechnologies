@@ -90,7 +90,7 @@ export default function Header({ menus }: { menus: Menu[] }) {
                       {m.groups.map((g) => (
                         <div key={g.title}>
                           <p>{g.title}</p>
-                          <ul role="list">{g.items.map((x) => <li key={x.href}><Link href={x.href} onClick={() => setDrop(-1)}><b>{x.label}</b>{x.text && <span>{x.text}</span>}</Link></li>)}</ul>
+                          <ul role="list">{g.items.map((x) => { const L = x.href.startsWith('/security') ? 'a' : Link; return <li key={x.href}><L href={x.href} onClick={() => setDrop(-1)}><b>{x.label}</b>{x.text && <span>{x.text}</span>}</L></li>; })}</ul>
                         </div>
                       ))}
                     </div>
@@ -102,7 +102,7 @@ export default function Header({ menus }: { menus: Menu[] }) {
             </ul>
           </nav>
           <Link className="btn btn--light hd-alt" href="/work/">See our work</Link>
-          <Link className="btn hd-cta" href="/contact/" data-track="nav_cta">Get a quote</Link>
+          <Link className="btn hd-cta" href="/contact/" data-quote data-track="nav_cta">Get a quote</Link>
           <button ref={btn} className="hd-menu" type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
             <span>{open ? 'Close' : 'Menu'}</span>
             <span className="bars" aria-hidden="true"><i /><i /></span>
@@ -114,7 +114,7 @@ export default function Header({ menus }: { menus: Menu[] }) {
           <details key={m.label} className="menu-sec">
             <summary>{m.label}<Chevron /></summary>
             <ul role="list">
-              {m.groups.flatMap((g) => g.items).map((x) => <li key={x.href}><Link href={x.href} onClick={() => setOpen(false)}>{x.label}</Link></li>)}
+              {m.groups.flatMap((g) => g.items).map((x) => { const L = x.href.startsWith('/security') ? 'a' : Link; return <li key={x.href}><L href={x.href} onClick={() => setOpen(false)}>{x.label}</L></li>; })}
               {m.all && <li><Link href={m.all.href}>{m.all.label}</Link></li>}
             </ul>
           </details>
@@ -122,7 +122,7 @@ export default function Header({ menus }: { menus: Menu[] }) {
         <Link className="menu-link" href="/#prices" onClick={() => setOpen(false)}>Pricing</Link>
         <Link className="menu-link" href="/contact/">Contact</Link>
         <div className="acts">
-          <Link className="btn" href="/contact/">Get a quote <Arrow /></Link>
+          <Link className="btn" href="/contact/" data-quote onClick={() => setOpen(false)}>Get a quote <Arrow /></Link>
           <a className="btn btn--light" href={WA_DISCUSS} target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>

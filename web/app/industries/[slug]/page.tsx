@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import Faq from '@/components/Faq';
-import { PageHead, CtaBand } from '@/components/Blocks';
+import { PageHead, CtaBand, at, of } from '@/components/Blocks';
 import { Photo } from '@/components/Pic';
 import { Arrow } from '@/components/Icons';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
@@ -40,7 +40,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className="section tone-grey" aria-labelledby="p-h">
         <div className="wrap">
           <div className="shead"><h2 id="p-h" data-rv>What gets in the way</h2></div>
-          <ul className="uses" role="list">{ind.problems.map((p, k) => <li key={p.title} data-rv style={{ ['--d' as string]: k }}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+          <ul className="uses hx-line" role="list" data-scroll="enter" style={of(ind.problems.length)}>{ind.problems.map((p, k) => <li key={p.title} style={at(k)}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
         </div>
       </section>
 
@@ -69,12 +69,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="wrap split">
             <div className="l">
               {cases.length > 0 && (<>
-                <h2 id="q-h" data-rv style={{ fontSize: 'clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem)', marginBottom: 20 }}>Related work</h2>
+                <h2 id="q-h" data-rv style={{ marginBottom: 20 }}>Related work</h2>
                 <ul className="links-row" role="list">{cases.map((c) => <li key={c.slug}><Link href={`/work/${c.slug}/`}>{c.title}</Link></li>)}</ul>
               </>)}
             </div>
             <div className="r">
-              {ind.questions?.length ? (<><h2 className={cases.length ? undefined : undefined} id={cases.length ? undefined : 'q-h'} style={{ fontSize: 'clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem)', marginBottom: 12 }}>Common questions</h2><Faq items={ind.questions} /></>) : null}
+              {ind.questions?.length ? (<><h2 id={cases.length ? undefined : 'q-h'} data-rv style={{ fontSize: 'var(--t-h2)', marginBottom: 12 }}>Common questions</h2><Faq items={ind.questions} /></>) : null}
             </div>
           </div>
         </section>
