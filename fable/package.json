@@ -1,0 +1,33 @@
+{
+  "name": "planorah-fable",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build && node scripts/add-security.mjs && node scripts/flatten-prefetch.mjs",
+    "preview": "npx serve@14 out",
+    "build:main": "next build",
+    "serve": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server/serve.mjs",
+    "dev:api": "PORT=3201 DEV_CORS_ORIGIN=http://localhost:3001 npm run serve",
+    "assets:hero": "node scripts/optimize-media.mjs --hero",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/alias.mjs --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  }
+}
