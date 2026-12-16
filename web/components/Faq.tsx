@@ -1,21 +1,15 @@
-import JsonLd from './JsonLd';
-
-export type QA = { q: string; a: string };
-
-/** Questions and answers, rendered once for people and once for search engines from the same list. */
-export default function Faq({ items }: { items: QA[] }) {
+/** Questions as native <details>: keyboard and screen-reader friendly, no script needed. */
+export default function Faq({ items, open = 0 }: { items: { q: string; a: string }[]; open?: number }) {
   return (
-    <>
-      <JsonLd graph={[{
-        '@type': 'FAQPage',
-        mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
-      }]} />
-      {items.map((i) => (
-        <details className="qa" data-in="" key={i.q}>
-          <summary>{i.q}</summary>
-          <div><p>{i.a}</p></div>
-        </details>
+    <ul className="faq qs" role="list">
+      {items.map((it, i) => (
+        <li key={it.q}>
+          <details open={i === open || undefined}>
+            <summary>{it.q}</summary>
+            <div className="a"><p>{it.a}</p></div>
+          </details>
+        </li>
       ))}
-    </>
+    </ul>
   );
 }

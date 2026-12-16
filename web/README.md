@@ -1,77 +1,56 @@
-# Planorah Technologies — Next.js site
+# Planorah Technologies website
 
-The same website as the plain-HTML version in the folder above, rebuilt as a Next.js (App Router, TypeScript)
-project. It builds to a **static export**, so it deploys exactly like the HTML site did — no server needed.
+The production website for Planorah Technologies: a static Next.js (App Router, TypeScript) site with one small
+server function for the inquiry form. Concept: a white and orange service site.
 
 ## Run it
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000, reloads as you edit
-npm run build      # writes the finished site to out/
-npm run preview    # serves out/ locally to check the build
+npm ci
+npm run dev          # http://localhost:3000 while editing
+npm run build        # full production export to out/ (also builds ../security into out/security/)
+npm run build:main   # main site only, faster
+npm run serve        # serves out/ AND handles POST /api/inquiry on http://localhost:3200
+npm test             # inquiry handler + assessment rules (node:test)
+npm run typecheck
+npm run assets:hero  # re-optimise the hero render into AVIF/WebP sizes + the OG image
 ```
 
-## Deploy
+To test the form end to end locally: `npm run build:main && npm run serve`, then submit on `/contact/`. With no
+database or webhook configured and `NODE_ENV` not `production`, submissions go to `web/.data/inquiries.ndjson`.
 
-Upload the contents of `out/` to any static host, or connect the repository and set:
+## Map
 
-| Host | Setting |
+| Area | Where |
 |---|---|
-| Vercel | Root directory `web`; framework Next.js (it detects the static export) |
-| Netlify / Cloudflare Pages | Base directory `web`, build command `npm run build`, publish directory `web/out` |
-| cPanel / shared hosting | Run `npm run build`, upload the contents of `out/` into `public_html` |
+| Contact details, prices, navigation, feature flags | `lib/site.ts` (env overrides in `.env.example`) |
+| Services, capabilities, industries, work, insights, home copy | `lib/content/*.ts` |
+| Assessment questions and the rules that turn answers into a recommendation | `lib/content/assessment.ts` |
+| Page layouts | `app/**/page.tsx` (dynamic: `services/[slug]`, `industries/[slug]`, `work/[slug]`) |
+| Articles | `app/insights/<slug>/page.tsx` + their metadata in `lib/content/insights.ts` |
+| Design system (tokens, every component style) | `app/globals.css`, documented in `DESIGN_SYSTEM.md` |
+| SEO: metadata, JSON-LD, sitemap, robots | `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts` → `SEO_STRATEGY.md` |
+| Analytics, attribution, experiments | `lib/analytics.ts`, `lib/attribution.ts`, `lib/experiments.ts`, `components/Consent.tsx` → `CONVERSION_STRATEGY.md` |
+| Inquiry backend | `server/inquiry-core.mjs` (shared), `../api/inquiry.mjs` (Vercel), `server/serve.mjs` (self-host), `server/schema.sql` |
+| Look, components, scroll motion | `app/globals.css`, `components/SiteScripts.tsx` → `DESIGN_SYSTEM.md` |
+| Redirects from the previous site | `../vercel.json` |
 
-Point the host's 404 page at `404.html`.
+## Prices
 
-### Planorah Security at /security/
+Configured once in `PRICING` (`lib/site.ts`) and read everywhere (service pages, capability list, Service
+structured data): websites from ₹15,000; CRM, custom software and apps from ₹50,000; Google Business Profile from
+₹10,000. No other prices, guarantees or commercial terms appear on the site.
 
-`npm run build` also builds the Planorah Security site from `../security` (its own Next.js app) and copies its
-export into `out/security/`. One upload serves both: `planorahtechnologies.com/` and
-`planorahtechnologies.com/security/`. On Vercel, keep "Include files outside the root directory" switched on so
-the build can see `../security`. `npm run build:main` builds the main site alone.
+## Before launch (owner)
 
-`scripts/flatten-prefetch.mjs` runs last. It works around a Next 16.4 static-export quirk in which link
-prefetches 404, and only adds files.
+1. **Case studies** in `lib/content/work.ts` were carried over from the previous site and are marked
+   `verified: false`; the site shows them with a disclosure. Confirm each figure, or set `SHOW_UNVERIFIED_WORK`
+   to `false` to hide them.
+2. **Privacy policy** (`app/privacy-policy/page.tsx`) was rewritten for server-side storage. Have it reviewed.
+3. **Inquiry delivery**: set `DATABASE_URL` and/or `INQUIRY_WEBHOOK_URL` in the host. Without either, production
+   refuses submissions with 503 and shows the WhatsApp, phone and email fallbacks.
+4. **LocalBusiness data** is off (`NEXT_PUBLIC_LOCATION_VERIFIED=false`) until the address and hours match a
+   verified Google Business Profile.
+5. **Pictures** are screenshots of our own products with sample data (`lib/content/products.ts`).
 
-**security.planorahtechnologies.com** should be a 301 redirect to `https://www.planorahtechnologies.com/security/`,
-so search engines see one address. Add a DNS record for `security` pointing at the same host, then add the
-redirect in the host:
-
-| Host | Redirect |
-|---|---|
-| Vercel | Add the `security` domain to the project and set it to redirect to `www.planorahtechnologies.com/security` |
-| Netlify | Add the domain, then in `_redirects`: `https://security.planorahtechnologies.com/* https://www.planorahtechnologies.com/security/:splat 301!` |
-| Cloudflare | A Redirect Rule: hostname equals `security.planorahtechnologies.com` → `https://www.planorahtechnologies.com/security/` + path, 301 |
-| cPanel | Domains → Redirects: `security.planorahtechnologies.com` → `https://www.planorahtechnologies.com/security/`, permanent |
-
-## Where things live
-
-| To change | Edit |
-|---|---|
-| Phone, WhatsApp, email, address, Instagram, menu and footer links | `lib/site.ts` |
-| A page's words and layout | `app/<page>/page.tsx` (the home page is `app/page.tsx`) |
-| A page's title and description | the `info` object at the top of that page |
-| Questions and answers on a page | the `items` list given to `<Faq>` — the answers on the page and the FAQ data for Google come from that one list |
-| The business details Google reads (hours, cities served, services) | `lib/seo.ts` and `lib/site.ts` |
-| Every style | `app/globals.css` |
-| Header, footer, forms | `components/` |
-| Photos | `public/assets/img/` (each JPEG has 480/800/1200px WebP copies beside it) |
-
-Pages use clean addresses with a trailing slash: `/services/websites/`, `/blog/website-cost-ludhiana-punjab/`.
-
-## What each part does
-
-- `components/Header.tsx` — the menu, the current page marked, and the header taking the colour of what it passes over.
-- `components/Motion.tsx` — smooth scrolling (Lenis) and the staggered entrances; set `RESPECT_REDUCED_MOTION` there
-  to switch motion off for visitors whose device asks for less.
-- `components/AskForm.tsx`, `components/EnquiryForm.tsx` — the home and contact forms; both open WhatsApp with the
-  message written. `?service=CRM` on the contact address preselects the service.
-- `components/Crumbs.tsx`, `components/Faq.tsx`, `components/JsonLd.tsx` — breadcrumbs, questions and answers, and
-  the structured data for search engines.
-- `app/sitemap.ts`, `app/robots.ts` — written into `out/` on every build.
-
-## Adding a blog post
-
-Copy one folder in `app/blog/`, rename it to the new address, change its `info` (title, description, date, image)
-and the article, then add a card for it in `app/blog/page.tsx` and its address to `app/sitemap.ts`.
+See `DEPLOYMENT.md` for hosting and `TEST_REPORT.md` for what was tested and what is still open.

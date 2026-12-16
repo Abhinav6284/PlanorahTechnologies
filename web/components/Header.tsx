@@ -1,90 +1,131 @@
 'use client';
-
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { NAV } from '@/lib/site';
-import { ArrowNE } from './Icons';
+import { WA_DISCUSS, PHONE_HREF, PHONE } from '@/lib/site';
+import { Arrow, PhoneIcon } from './Icons';
 
-/** Is the part of the page under the header light? Photos and dark panels count as dark. */
-function lightUnder(hd: HTMLElement) {
-  const r = hd.getBoundingClientRect();
-  const els = document.elementsFromPoint(window.innerWidth / 2, r.top + r.height / 2);
-  for (const start of els) {
-    if (hd.contains(start) || start.closest('.mob')) continue;
-    for (let el: Element | null = start; el; el = el.parentElement) {
-      if (/^(IMG|VIDEO|PICTURE|CANVAS|IFRAME)$/.test(el.tagName)) return false;
-      const cs = getComputedStyle(el);
-      if (cs.backgroundImage !== 'none' && cs.backgroundImage.includes('url(')) return false;
-      const m = cs.backgroundColor.match(/[\d.]+/g);
-      if (m && (m[3] === undefined || +m[3] > 0.5)) return (0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2]) / 255 > 0.55;
-    }
-    return true;
-  }
-  return true;
-}
+export type MenuItem = { href: string; label: string; text?: string };
+export type Menu = { label: string; match: string; groups: { title: string; items: MenuItem[] }[]; all?: MenuItem };
 
-export default function Header() {
+const Chevron = () => <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>;
+
+/** Slim notice bar, then the main bar with dropdown menus. Menu data comes from the layout, so page copy stays out of this bundle. */
+export default function Header({ menus }: { menus: Menu[] }) {
   const path = usePathname();
-  const hd = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
-  const [stuck, setStuck] = useState(false);
-  const [light, setLight] = useState(false);
+  const [drop, setDrop] = useState(-1);
+  const [down, setDown] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const timer = useRef(0);
 
-  /* the header takes the colour of whatever it is passing over */
+  useEffect(() => { setOpen(false); setDrop(-1); }, [path]);
   useEffect(() => {
-    let queued = false;
-    const tint = () => {
-      queued = false;
-      if (!hd.current) return;
-      setStuck(window.scrollY > 24);
-      setLight(lightUnder(hd.current));
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(tint); } };
-    tint();
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('load', queue);
-    return () => {
-      window.removeEventListener('scroll', queue);
-      window.removeEventListener('resize', queue);
-      window.removeEventListener('load', queue);
-    };
-  }, [path]);
+    const on = () => setDown(scrollY > 60);
+    on();
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
 
-  /* the mobile menu: closes on navigation and on Escape, and stops the page scrolling while open */
-  useEffect(() => { setOpen(false); }, [path]);
+  // Dropdowns: close on Escape or a press outside.
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('keydown', esc);
-    return () => document.removeEventListener('keydown', esc);
+    if (drop < 0) return;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setDrop(-1); nav.current?.querySelectorAll('button')[drop]?.focus(); } };
+    const out = (e: PointerEvent) => { if (!nav.current?.contains(e.target as Node)) setDrop(-1); };
+    addEventListener('keydown', key); addEventListener('pointerdown', out);
+    return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', out); };
+  }, [drop]);
+
+  // Phone menu: lock page scroll, close on Escape, keep focus inside, return focus to the button.
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.style.overflow = 'hidden';
+    sheet.current?.querySelector<HTMLElement>('a, summary')?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); }
+      if (e.key === 'Tab' && sheet.current) {
+        const f = [btn.current!, ...[...sheet.current.querySelectorAll<HTMLElement>('a, summary')].filter((x) => x.offsetParent)];
+        const i = f.indexOf(document.activeElement as HTMLElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    };
+    addEventListener('keydown', key);
+    return () => { document.documentElement.style.overflow = ''; removeEventListener('keydown', key); };
   }, [open]);
 
-  const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
-  const links = NAV.map((n) => (
-    <Link key={n.href} href={n.href} aria-current={current(n.href)}>{n.label}</Link>
-  ));
+  const hover = (i: number, wait = 120) => (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setDrop(i), wait);
+  };
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header ref={hd} className={'hd' + (stuck ? ' stuck' : '') + (light ? ' on-light' : '')} id="hd">
-        <div className="hd-in">
-          <Link className="wm" href="/" aria-label="Planorah Technologies, home">
-            <img src="/assets/planorah-header.webp" width={36} height={36} alt="" />Planorah
+      <header className={'hd' + (down ? ' is-down' : '')}>
+        <div className="hd-note"><div className="wrap">
+          <Link href="/services/">Fixed price in writing before any work starts <Arrow /></Link>
+          <ul role="list">
+            <li><a href={PHONE_HREF}><PhoneIcon />{PHONE}</a></li>
+            <li><a href={WA_DISCUSS} target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><Link href="/contact/">Contact</Link></li>
+          </ul>
+        </div></div>
+        <div className="wrap hd-main">
+          <Link className="hd-brand" href="/" aria-label="Planorah Technologies, home">
+            <img src="/assets/mark.svg" width="30" height="30" alt="" />
+            Planorah
           </Link>
-          <nav className="hd-nav" aria-label="Primary">{links}</nav>
-          <Link className="btn btn-talk" href="/contact/">Send your requirement <span className="arr"><ArrowNE /></span></Link>
-          <button className="burger" aria-expanded={open} aria-controls="mob" onClick={() => setOpen(!open)}>
-            {open ? 'Close' : 'Menu'}
+          <nav className="hd-nav" aria-label="Main" ref={nav}>
+            <ul role="list">
+              {menus.map((m, i) => (
+                <li key={m.label} onPointerEnter={hover(i)} onPointerLeave={hover(-1, 180)}>
+                  <button type="button" aria-expanded={drop === i} aria-controls={`drop-${i}`} className={path.startsWith(m.match) ? 'is-on' : undefined}
+                    onClick={() => { clearTimeout(timer.current); setDrop(drop === i ? -1 : i); }}>{m.label}<Chevron /></button>
+                  <div className={`drop drop--${m.groups.length}`} id={`drop-${i}`} hidden={drop !== i}>
+                    <div className="drop-in">
+                      {m.groups.map((g) => (
+                        <div key={g.title}>
+                          <p>{g.title}</p>
+                          <ul role="list">{g.items.map((x) => <li key={x.href}><Link href={x.href} onClick={() => setDrop(-1)}><b>{x.label}</b>{x.text && <span>{x.text}</span>}</Link></li>)}</ul>
+                        </div>
+                      ))}
+                    </div>
+                    {m.all && <Link className="drop-all" href={m.all.href} onClick={() => setDrop(-1)}>{m.all.label} <Arrow /></Link>}
+                  </div>
+                </li>
+              ))}
+              <li><Link href="/#prices">Pricing</Link></li>
+            </ul>
+          </nav>
+          <Link className="btn btn--light hd-alt" href="/work/">See our work</Link>
+          <Link className="btn hd-cta" href="/contact/" data-track="nav_cta">Get a quote</Link>
+          <button ref={btn} className="hd-menu" type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
+            <span>{open ? 'Close' : 'Menu'}</span>
+            <span className="bars" aria-hidden="true"><i /><i /></span>
           </button>
         </div>
       </header>
-      <nav className={'mob' + (open ? ' open' : '')} id="mob" aria-label="Menu">
-        {links}
-        <Link className="btn" href="/contact/">Send your requirement</Link>
-      </nav>
+      <div id="site-menu" ref={sheet} className="menu" hidden={!open} role="dialog" aria-modal="true" aria-label="Site menu">
+        {menus.map((m) => (
+          <details key={m.label} className="menu-sec">
+            <summary>{m.label}<Chevron /></summary>
+            <ul role="list">
+              {m.groups.flatMap((g) => g.items).map((x) => <li key={x.href}><Link href={x.href} onClick={() => setOpen(false)}>{x.label}</Link></li>)}
+              {m.all && <li><Link href={m.all.href}>{m.all.label}</Link></li>}
+            </ul>
+          </details>
+        ))}
+        <Link className="menu-link" href="/#prices" onClick={() => setOpen(false)}>Pricing</Link>
+        <Link className="menu-link" href="/contact/">Contact</Link>
+        <div className="acts">
+          <Link className="btn" href="/contact/">Get a quote <Arrow /></Link>
+          <a className="btn btn--light" href={WA_DISCUSS} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
     </>
   );
 }

@@ -6,18 +6,26 @@
     "dev": "next dev",
     "build": "next build && node scripts/add-security.mjs && node scripts/flatten-prefetch.mjs",
     "preview": "npx serve@14 out",
-    "build:main": "next build"
+    "build:main": "next build",
+    "serve": "node server/serve.mjs",
+    "assets:hero": "node scripts/optimize-media.mjs --hero",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/alias.mjs --test \"tests/*.test.mjs\""
   },
   "dependencies": {
-    "lenis": "^1.1.13",
     "next": "^16.4.6",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
   }
 }
