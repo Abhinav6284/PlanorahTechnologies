@@ -7,6 +7,126 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/services/websites/",
+      "destination": "/services/website-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/websites",
+      "destination": "/services/website-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/crm/",
+      "destination": "/services/crm-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/crm",
+      "destination": "/services/crm-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile/",
+      "destination": "/services/mobile-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile",
+      "destination": "/services/mobile-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/google/",
+      "destination": "/services/google-business-profile/",
+      "permanent": true
+    },
+    {
+      "source": "/services/google",
+      "destination": "/services/google-business-profile/",
+      "permanent": true
+    },
+    {
+      "source": "/services/integrations/",
+      "destination": "/services/custom-software-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/integrations",
+      "destination": "/services/custom-software-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/tv/",
+      "destination": "/services/tv-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/tv",
+      "destination": "/services/tv-app-development/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/insights/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/insights/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/process/",
+      "destination": "/about/#process",
+      "permanent": true
+    },
+    {
+      "source": "/process",
+      "destination": "/about/#process",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/contact/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/contact/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/punjab/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/punjab",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -71,5 +191,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/inquiry.mjs": {
+      "maxDuration": 10,
+      "includeFiles": "web/server/**"
+    }
+  }
 }

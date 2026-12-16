@@ -1,33 +1,29 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
+import { SERVICES } from '@/lib/content/services';
+import { INDUSTRIES } from '@/lib/content/industries';
+import { WORK } from '@/lib/content/work';
+import { INSIGHTS } from '@/lib/content/insights';
 
 export const dynamic = 'force-static';
 
-const ROUTES: [string, number][] = [
-  ["/", 1.0],
-  ["/services/", 0.9],
-  ["/services/crm/", 0.9],
-  ["/services/google/", 0.9],
-  ["/services/integrations/", 0.9],
-  ["/services/mobile/", 0.9],
-  ["/services/tv/", 0.9],
-  ["/services/websites/", 0.9],
-  ["/about/", 0.7],
-  ["/blog/", 0.8],
-  ["/blog/excel-tally-to-crm-guide/", 0.8],
-  ["/blog/google-maps-business-profile-punjab/", 0.8],
-  ["/blog/website-cost-ludhiana-punjab/", 0.8],
-  ["/blog/website-or-mobile-app/", 0.8],
-  ["/contact/", 0.8],
-  ["/faq/", 0.7],
-  ["/privacy/", 0.3],
-  ["/process/", 0.7],
-  ["/punjab/", 0.9],
-  ["/terms/", 0.3],
-  ["/work/", 0.8],
-];
-
+/** Built from the content files, so a new service, industry, project or article is listed automatically. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  return ROUTES.map(([path, priority]) => ({ url: SITE + path, lastModified, priority }));
+  const now = new Date();
+  const e = (path: string, priority: number, lastModified: Date = now) => ({ url: SITE + path, lastModified, priority });
+  return [
+    e('/', 1.0),
+    e('/services/', 0.9),
+    ...SERVICES.map((s) => e(`/services/${s.slug}/`, 0.9)),
+    e('/industries/', 0.7),
+    ...INDUSTRIES.filter((i) => i.page).map((i) => e(`/industries/${i.slug}/`, 0.8)),
+    e('/work/', 0.7),
+    ...WORK.map((c) => e(`/work/${c.slug}/`, 0.6)),
+    e('/insights/', 0.7),
+    ...INSIGHTS.map((a) => e(`/insights/${a.slug}/`, 0.7, new Date(a.date))),
+    e('/about/', 0.6),
+    e('/contact/', 0.8),
+    e('/privacy-policy/', 0.2),
+    e('/terms/', 0.2),
+  ];
 }
