@@ -16,7 +16,7 @@ export default function MobileBar() {
     <nav className={'mbar' + (away ? ' is-away' : '')} aria-label="Quick contact">
       <a href={WA_DISCUSS} target="_blank" rel="noopener"><WaIcon />WhatsApp</a>
       <a href={PHONE_HREF}><PhoneIcon />Call</a>
-      <Link className="go" href="/contact/" data-track="mobile_bar_enquire">Enquire</Link>
+      <Link className="go" href="/contact/" data-quote data-track="mobile_bar_enquire">Get a quote</Link>
     </nav>
   );
 }

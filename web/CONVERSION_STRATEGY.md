@@ -13,17 +13,20 @@
    receives at each step.
 7. **Close**: the short form, plus WhatsApp, phone and email for people who would rather not fill in a form.
 
-On phones a fixed bar keeps WhatsApp, Call and Enquire one tap away.
+On phones a fixed bar keeps WhatsApp, Call and Get a quote one tap away.
 
 ## The form
 
-- Short by default: name, phone or email, service, requirement. Budget and timeline appear behind "Add budget
+- **"Get a quote" popup** (`components/QuoteDialog.tsx`, `QuoteSteps.tsx`): four questions (service, what it should include, budget and
+  timing, contact). Opens from any link marked `data-quote`; on a service page the first answer is already filled in. Without JavaScript
+  the link goes to `/contact/`. The options per service are in `lib/content/quote.ts`. Events use `location: quote_dialog`.
+- The one-page form is short by default: name, phone or email, service, requirement. Budget and timeline appear behind "Add budget
   and timeline (optional)".
 - Pre-fill from links: `/contact/?service=CRM%20development&from=assessment&note=…`.
 - Client validation with inline messages and focus on the first error; the server validates again with Zod.
 - Spam protection without a captcha: hidden honeypot field, minimum fill time (2.5 s), per-IP rate limit
   (5 per 10 minutes, in memory and checked again against the database), optional origin allow-list.
-- **Success is shown only after the server returns 201**, meaning the inquiry was stored in PostgreSQL or
+- **Success is shown only after the server returns 201**, meaning the inquiry was emailed, stored in PostgreSQL or
   accepted by the webhook. Any other result shows a specific message and the WhatsApp, phone and email fallbacks.
 - Each inquiry stores first-touch and last-touch attribution (UTM parameters, gclid/fbclid, referrer, landing
   page) captured by `lib/attribution.ts`, plus the page and assessment summary.

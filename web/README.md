@@ -16,8 +16,9 @@ npm run typecheck
 npm run assets:hero  # re-optimise the hero render into AVIF/WebP sizes + the OG image
 ```
 
-To test the form end to end locally: `npm run build:main && npm run serve`, then submit on `/contact/`. With no
-database or webhook configured and `NODE_ENV` not `production`, submissions go to `web/.data/inquiries.ndjson`.
+To test the forms locally: run `npm run dev` and, in a second terminal, `npm run dev:api` (port 3200), then use any "Get a quote" button or
+`/contact/`. To receive real emails, put the Gmail app password in `.env.local` (see `.env.example`) and restart `dev:api`. With no
+email, database or webhook configured and `NODE_ENV` not `production`, submissions go to `web/.data/inquiries.ndjson`.
 
 ## Map
 
@@ -47,7 +48,7 @@ structured data): websites from â‚¹15,000; CRM, custom software and apps from â‚
    `verified: false`; the site shows them with a disclosure. Confirm each figure, or set `SHOW_UNVERIFIED_WORK`
    to `false` to hide them.
 2. **Privacy policy** (`app/privacy-policy/page.tsx`) was rewritten for server-side storage. Have it reviewed.
-3. **Inquiry delivery**: set `DATABASE_URL` and/or `INQUIRY_WEBHOOK_URL` in the host. Without either, production
+3. **Inquiry delivery**: set `SMTP_USER` and `SMTP_PASS` (email), `DATABASE_URL` and/or `INQUIRY_WEBHOOK_URL` in the host. Without any, production
    refuses submissions with 503 and shows the WhatsApp, phone and email fallbacks.
 4. **LocalBusiness data** is off (`NEXT_PUBLIC_LOCATION_VERIFIED=false`) until the address and hours match a
    verified Google Business Profile.

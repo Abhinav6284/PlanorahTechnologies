@@ -6,7 +6,7 @@
 import { PRICING } from '@/lib/site';
 
 export type Stage = 'discover' | 'engage' | 'convert' | 'operate' | 'scale';
-export type Capability = 1 | 2 | 3 | 4 | 5;
+export type Capability = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export type Service = {
   slug: string;
@@ -21,18 +21,10 @@ export type Service = {
   solution: { heading: string; body: string[] };
   deliverables: string[];
   useCases: { title: string; text: string }[];
-  process: { name: string; text: string }[];
   faqs: { q: string; a: string }[];
   related: string[];
   industries: string[];
 };
-
-const PROCESS_DEFAULT = [
-  { name: 'Understand', text: 'A working session on how the business runs today: who does what, where information lives, and what is costing you time or customers.' },
-  { name: 'Scope in writing', text: 'A written scope with the deliverables, the order they arrive in and a fixed price, agreed before any build starts.' },
-  { name: 'Build in the open', text: 'You get a preview link early and see the real thing improve, instead of waiting for a reveal at the end.' },
-  { name: 'Launch and hand over', text: 'Go-live, training for the people who will use it, and every account, credential and line of code handed to you.' },
-];
 
 export const SERVICES: Service[] = [
   {
@@ -79,7 +71,6 @@ export const SERVICES: Service[] = [
       { title: 'Service business sites', text: 'Clinics, institutes and consultancies where the site needs to answer questions and book a conversation.' },
       { title: 'Campaign landing pages', text: 'Single-purpose pages for an ad campaign or a trade show, with the enquiry and its source captured properly.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'What does a website cost?', a: `Professional websites start from ₹${PRICING.website.toLocaleString('en-IN')}. The final figure depends on the number of pages, the content we write or migrate, and anything the site connects to. You get a written scope with a fixed price before any work starts.` },
       { q: 'Can our own team update the website?', a: 'Yes. Text, images, pages and posts are editable from a browser. We set up the fields around your content so edits cannot break a layout, and show whoever will be editing how it works.' },
@@ -131,7 +122,6 @@ export const SERVICES: Service[] = [
       { title: 'B2B ordering', text: 'Repeat orders from dealers and distributors, with their own price lists and minimum order quantities.' },
       { title: 'Catalogue-first stores', text: 'Large ranges where filtering and search matter more than banners.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Which payment methods can the store accept?', a: 'Whatever your payment gateway supports. Indian gateways typically offer UPI, cards, net banking and wallets. The merchant account is opened in your name.' },
       { q: 'Can the store connect to our billing software?', a: 'Often, yes. It depends on what your billing software allows. We check the options during scoping and tell you plainly what is possible before you commit.' },
@@ -182,7 +172,6 @@ export const SERVICES: Service[] = [
       { title: 'Admissions offices', text: 'Manage enquiries by course and counsellor, with callbacks scheduled and visible.' },
       { title: 'Clinics and service businesses', text: 'Appointments, patient or client history and reminders in one place.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Why custom instead of an off-the-shelf CRM?', a: 'Off-the-shelf CRMs work well when your process matches their template. When it does not, teams stop using them. A custom CRM follows your stages and your vocabulary, and you do not pay per-user licence fees for it.' },
       { q: 'What does a custom CRM cost?', a: `CRM and custom software projects start from ₹${PRICING.software.toLocaleString('en-IN')}. The price depends on the modules, integrations and number of roles, and is fixed in writing before work begins.` },
@@ -234,7 +223,6 @@ export const SERVICES: Service[] = [
       { title: 'Multi-branch operations', text: 'One view across branches, with each branch working in its own space.' },
       { title: 'Approvals and internal workflows', text: 'Purchase requests, quotations and approvals that move without paper.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Do you build full ERP systems?', a: 'We build ERP modules around what your operation needs (inventory, production, purchase, sales, dispatch) and phase them so you start using the system early rather than waiting for everything at once.' },
       { q: 'What does custom software cost?', a: `Custom software starts from ₹${PRICING.software.toLocaleString('en-IN')}. Each phase is scoped and priced in writing before it starts.` },
@@ -246,7 +234,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'mobile-app-development',
     name: 'Mobile app development',
-    capability: 3,
+    capability: 2,
     stage: 'operate',
     priceFrom: PRICING.software,
     meta: {
@@ -283,7 +271,6 @@ export const SERVICES: Service[] = [
       { title: 'Field staff apps', text: 'Visits, deliveries, photos and signatures recorded on site and synced to the office.' },
       { title: 'Internal operations', text: 'Stock checks, approvals and reports for managers on the move.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Should we build an app or a website first?', a: 'For most businesses, a website comes first: it is how new customers find you. An app earns its place when people come back often. We cover this in detail in our article on the question.' },
       { q: 'What does an app cost?', a: `Mobile applications start from ₹${PRICING.software.toLocaleString('en-IN')}. The price depends on screens, integrations and platforms, and is fixed in writing before work begins.` },
@@ -333,7 +320,6 @@ export const SERVICES: Service[] = [
       { title: 'Lead routing', text: 'Enquiries classified, assigned and followed up automatically.' },
       { title: 'Scheduled reporting', text: 'The reports owners ask for, generated and delivered on time.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Is AI reliable enough for business work?', a: 'For some tasks, yes; for others, not yet. We use AI where errors can be caught and reviewed, keep a person in the loop for decisions that matter, and use plain rules wherever they do the job.' },
       { q: 'What does automation cost?', a: 'It depends entirely on the workflow. We scope it in writing after understanding the process. No figure is quoted before that.' },
@@ -345,7 +331,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'ai-voice-agents',
     name: 'AI voice agents',
-    capability: 4,
+    capability: 3,
     stage: 'engage',
     priceFrom: undefined,
     meta: {
@@ -382,7 +368,6 @@ export const SERVICES: Service[] = [
       { title: 'Enquiry capture', text: 'First-response for new enquiries, with details recorded for a callback.' },
       { title: 'Routine information', text: 'Timings, locations, availability and status questions answered consistently.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Will callers know they are speaking to an AI?', a: 'Yes. We recommend the agent says so at the start of the call, and that callers can always ask for a person.' },
       { q: 'Which languages are supported?', a: 'That depends on the voice platform chosen. We test the languages your customers use, including Hindi and Punjabi, before recommending a setup.' },
@@ -431,7 +416,6 @@ export const SERVICES: Service[] = [
       { title: 'Appointment reminders', text: 'Fewer no-shows, with confirmation and rescheduling in the chat.' },
       { title: 'Lead first-response', text: 'An immediate reply with the information a new enquiry needs.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Is this the same as the WhatsApp Business app?', a: 'No. Automation uses the WhatsApp Business Platform (API), which supports templates, integrations and multiple agents. Meta charges for some conversation types; we explain the current pricing during scoping.' },
       { q: 'Can we keep our existing number?', a: 'Usually, yes, though a number registered on the API cannot be used in the regular WhatsApp app at the same time. We plan the move with you.' },
@@ -443,7 +427,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'google-business-profile',
     name: 'Google Business Profile',
-    capability: 5,
+    capability: 7,
     stage: 'discover',
     priceFrom: PRICING.googleBusiness,
     meta: {
@@ -481,7 +465,6 @@ export const SERVICES: Service[] = [
       { title: 'Clinics and institutes', text: 'People comparing options by location, hours and reviews.' },
       { title: 'Multi-location businesses', text: 'Every branch with correct, consistent details.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Can you guarantee a top position on Maps?', a: 'No, and nobody honestly can. Ranking depends on relevance, distance and prominence. We make sure everything within your control is complete and accurate.' },
       { q: 'What does it cost?', a: `Google Business Profile services start from ₹${PRICING.googleBusiness.toLocaleString('en-IN')}, scoped in writing to the number of locations and the work involved.` },
@@ -493,7 +476,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'tv-app-development',
     name: 'TV app development',
-    capability: 3,
+    capability: 2,
     stage: 'engage',
     priceFrom: PRICING.software,
     meta: {
@@ -528,7 +511,6 @@ export const SERVICES: Service[] = [
       { title: 'Streaming services', text: 'Regional and niche content services reaching the living room.' },
       { title: 'Digital signage', text: 'Screens in shops, clinics and offices managed from one place.' },
     ],
-    process: PROCESS_DEFAULT,
     faqs: [
       { q: 'Which TV platforms do you build for?', a: 'Android TV (including Google TV), Apple TV (tvOS) and LG webOS. Other platforms can be assessed during scoping.' },
       { q: 'What does a TV app cost?', a: `TV apps are priced like other applications, from ₹${PRICING.software.toLocaleString('en-IN')}, and fixed in writing after scoping.` },
@@ -536,17 +518,262 @@ export const SERVICES: Service[] = [
     related: ['mobile-app-development', 'custom-software-development'],
     industries: ['retail'],
   },
+  {
+    slug: 'ai-agents',
+    name: 'AI agents and chatbots',
+    capability: 3,
+    stage: 'engage',
+    priceFrom: undefined,
+    meta: {
+      title: 'Custom AI Agents, Chatbots & RAG Systems in India | Planorah Technologies',
+      description: 'AI agents and chatbots that answer from your own documents, work inside your systems and hand over to a person when they should. LLM integration, RAG and enterprise copilots.',
+    },
+    h1: 'AI that knows your business, not just the internet.',
+    lead: 'We build AI agents, support chatbots and copilots that answer from your own documents and data, act inside the tools you already use, and pass the conversation to a person when it matters.',
+    problem: {
+      heading: 'A general chatbot does not know your prices, policies or customers.',
+      body: 'Most AI pilots stall in the same place. The model sounds confident but answers from general knowledge, cannot see your records, and nobody can check where an answer came from. So it never reaches real customers or real work.',
+      points: [
+        'Staff answer the same questions from the same documents every day.',
+        'Knowledge lives in PDFs, spreadsheets and people’s heads.',
+        'A demo worked, but nobody trusts it with customers.',
+        'There is no record of what the AI said or why.',
+      ],
+    },
+    solution: {
+      heading: 'Grounded in your data, measured before it goes live.',
+      body: [
+        'We connect the model to your own documents and systems (retrieval-augmented generation), so every answer is drawn from your material and can show its source.',
+        'Agents get only the actions they need, such as looking up an order or creating a ticket, with limits on what they can change and a person in the loop for anything sensitive.',
+        'Before launch we test the agent against real questions from your business and agree what good looks like. After launch every conversation is logged so it can be reviewed and improved.',
+      ],
+    },
+    deliverables: [
+      'A knowledge base built from your documents, with sources shown in answers',
+      'A chat or voice agent on your website, WhatsApp or internal tools',
+      'Actions connected to your CRM, order system or helpdesk',
+      'Hand-over to a person, with the conversation so far',
+      'A test set of real questions and the results before launch',
+      'Conversation logs and a simple review screen',
+      'Deployment on infrastructure you control',
+    ],
+    useCases: [
+      { title: 'Customer support', text: 'Order status, policies and product questions answered at any hour, with a person taking over the rest.' },
+      { title: 'Internal copilots', text: 'Sales and operations staff ask questions of price lists, contracts and manuals in plain language.' },
+      { title: 'Document processing', text: 'Invoices, forms and purchase orders read, checked and entered into your system for a person to confirm.' },
+    ],
+    faqs: [
+      { q: 'Which AI models do you use?', a: 'We choose the model for the job: hosted models from the major providers, or open models that run on your own servers when data must stay in-house. You are not locked to one provider.' },
+      { q: 'Will our data be used to train someone else’s model?', a: 'We configure providers that do not train on your data, or run the model on infrastructure you control. This is agreed in writing during scoping.' },
+      { q: 'Can the AI make mistakes?', a: 'Yes, which is why answers are grounded in your documents, show their source, and hand sensitive cases to a person. We test against your real questions before launch and keep logs so problems can be found and fixed.' },
+      { q: 'What does an AI agent cost?', a: 'AI projects are quoted individually after a scoping conversation, because the cost depends on the data, the integrations and the volume. You receive a written scope and price before work begins.' },
+    ],
+    related: ['ai-voice-agents', 'ai-automation', 'whatsapp-automation'],
+    industries: ['healthcare', 'education', 'retail'],
+  },
+  {
+    slug: 'cloud-devops',
+    name: 'Cloud and DevOps',
+    capability: 5,
+    stage: 'scale',
+    priceFrom: undefined,
+    meta: {
+      title: 'Cloud Hosting, DevOps & Server Management in India | Planorah Technologies',
+      description: 'Cloud deployment, hosting, Docker, CI/CD pipelines, monitoring, backups and disaster recovery, set up in your own accounts and documented.',
+    },
+    h1: 'Software that stays online, fast and backed up.',
+    lead: 'We deploy and run websites and applications on cloud infrastructure in your name: automated releases, monitoring that tells someone when something breaks, and backups that have actually been restored.',
+    problem: {
+      heading: 'Most outages start with a server nobody is watching.',
+      body: 'Many businesses run important software on a server set up once, by someone who has since moved on. Updates are done by hand, backups are assumed rather than tested, and the first sign of trouble is a customer calling.',
+      points: [
+        'Nobody is told when the site or app goes down.',
+        'Releases are copied to the server by hand.',
+        'Backups exist, but have never been restored.',
+        'Hosting accounts are in a former developer’s name.',
+      ],
+    },
+    solution: {
+      heading: 'Infrastructure written down, automated and watched.',
+      body: [
+        'Applications are packaged in containers and released through a pipeline that builds, tests and deploys every change the same way, with a way back if something goes wrong.',
+        'Uptime, errors and resources are monitored, with alerts going to a named person. Backups run on a schedule and are restored on a test system so you know they work.',
+        'Every account is created in your name, and the setup is documented so any competent engineer could take it over.',
+      ],
+    },
+    deliverables: [
+      'Cloud accounts and hosting set up in your name',
+      'Docker containers for your applications',
+      'A CI/CD pipeline for build, test and deployment',
+      'Uptime and error monitoring with alerts',
+      'Scheduled backups with a tested restore',
+      'A written disaster recovery plan',
+      'Documentation of the whole setup',
+    ],
+    useCases: [
+      { title: 'Moving off an old server', text: 'A legacy application moved to managed cloud hosting with no change for its users.' },
+      { title: 'Growing applications', text: 'Databases, caching and scaling tuned as more people use the system.' },
+      { title: 'Ongoing management', text: 'Updates, monitoring and backups looked after month by month.' },
+    ],
+    faqs: [
+      { q: 'Which cloud providers do you work with?', a: 'The major public clouds and simpler providers, chosen for your budget and needs. Everything is set up in your own accounts.' },
+      { q: 'Can you take over hosting for software someone else built?', a: 'Usually, yes. We start with an assessment of what is running, then move it to a documented, monitored setup.' },
+      { q: 'What does it cost?', a: 'Setup is quoted after we see what needs to run. Ongoing management is a monthly arrangement agreed in writing. Cloud provider charges are billed to your account directly.' },
+    ],
+    related: ['custom-software-development', 'website-development', 'technology-consulting'],
+    industries: ['manufacturing', 'healthcare', 'education'],
+  },
+  {
+    slug: 'digital-marketing',
+    name: 'SEO and digital marketing',
+    capability: 7,
+    stage: 'discover',
+    priceFrom: undefined,
+    meta: {
+      title: 'SEO, Local SEO & Digital Marketing in Ludhiana, Punjab | Planorah Technologies',
+      description: 'Search engine optimisation, local SEO and Google Maps visibility, social media, AI-assisted ad creatives, promotional videos and branding for growing businesses.',
+    },
+    h1: 'Be the business people find first.',
+    lead: 'Search, maps, social media and advertising, run by the same team that builds your website, so every campaign lands on pages built to turn visitors into enquiries.',
+    problem: {
+      heading: 'Marketing spend leaks when nobody can see what works.',
+      body: 'Posts go out without a plan, ads point to a page that was never built to convert, and the report shows reach instead of enquiries. The business pays every month without knowing which part brings customers.',
+      points: [
+        'Competitors appear first on Google and Maps.',
+        'Social media is posted when someone remembers.',
+        'Ads send visitors to the home page.',
+        'Nobody can say which channel brings enquiries.',
+      ],
+    },
+    solution: {
+      heading: 'One plan, measured by enquiries.',
+      body: [
+        'We start with what your customers search for and where they decide, then fix the website and profiles those searches lead to before spending on promotion.',
+        'Content, reels and ad creatives are produced in a steady rhythm, with AI used to speed up drafts and variations and people deciding what goes out.',
+        'Every channel is tracked to the enquiries it produces, and you get a plain monthly report of what happened and what changes next.',
+      ],
+    },
+    deliverables: [
+      'Search and competitor research for your market',
+      'On-page and technical SEO for your website',
+      'Local SEO and Google Maps optimisation',
+      'A content and social media calendar',
+      'Ad creatives, reels and promotional videos',
+      'Brand basics: logo use, colours and tone',
+      'Monthly report tied to enquiries, not just reach',
+    ],
+    useCases: [
+      { title: 'Local businesses', text: 'Clinics, showrooms and institutes that need to appear when nearby customers search.' },
+      { title: 'Launches and campaigns', text: 'A new product, branch or course promoted with landing pages and creatives built for it.' },
+      { title: 'B2B lead generation', text: 'Manufacturers and service firms reaching buyers who compare suppliers online.' },
+    ],
+    faqs: [
+      { q: 'Can you guarantee first place on Google?', a: 'No, and nobody honestly can. We do the work search engines reward and show you in Search Console and Analytics how visibility and enquiries change.' },
+      { q: 'Do you run paid ads?', a: 'Yes, on Google and Meta platforms. Ad budgets are paid by you directly to the platform, separate from our fee.' },
+      { q: 'What does it cost?', a: `Google Business Profile services start from ₹${PRICING.googleBusiness.toLocaleString('en-IN')}. Ongoing SEO and marketing are quoted monthly after a short review of where you stand.` },
+    ],
+    related: ['google-business-profile', 'website-development', 'whatsapp-automation'],
+    industries: ['retail', 'healthcare', 'education'],
+  },
+  {
+    slug: 'technology-consulting',
+    name: 'Technology consulting',
+    capability: 8,
+    stage: 'scale',
+    priceFrom: undefined,
+    meta: {
+      title: 'Technology Consulting, AI Strategy & MVP Development | Planorah Technologies',
+      description: 'Independent technology advice for growing businesses and startups: AI adoption, software architecture, MVP development, legacy modernisation and ongoing technical support.',
+    },
+    h1: 'Know what to build before you spend on it.',
+    lead: 'Clear, practical advice on technology and AI from people who build software every day: what to do first, what to leave alone, and how to get there without betting the business on it.',
+    problem: {
+      heading: 'Expensive technology mistakes are made before the first line of code.',
+      body: 'Businesses buy software that does not fit, start AI projects without data to support them, or rebuild a working system when a smaller change would do. Startups spend their runway on features nobody asked for.',
+      points: [
+        'Several vendors, several opinions, no clear plan.',
+        'An AI idea, but no view of whether the data supports it.',
+        'Old systems nobody dares to touch.',
+        'A startup idea that needs proof before a full build.',
+      ],
+    },
+    solution: {
+      heading: 'A plan you can act on, from people who build.',
+      body: [
+        'We look at how the business runs, the systems it uses and the data it has, then recommend the smallest set of changes with the biggest practical effect.',
+        'For AI, we check whether the data and the process are ready, design a small pilot with a clear measure of success, and plan what production would need.',
+        'For startups, we shape the idea into a minimum viable product that can be built quickly and put in front of real users.',
+      ],
+    },
+    deliverables: [
+      'An assessment of current systems, data and processes',
+      'A written roadmap with priorities and rough costs',
+      'AI readiness review and pilot design',
+      'Software architecture for new or modernised systems',
+      'MVP scope and build for startups',
+      'Vendor and tool selection support',
+      'Ongoing technical support on a monthly basis',
+    ],
+    useCases: [
+      { title: 'AI adoption', text: 'Finding the processes where AI is reliable and worth it, and the ones where it is not.' },
+      { title: 'Legacy modernisation', text: 'Replacing spreadsheets, Tally exports and old desktop software step by step, without stopping the business.' },
+      { title: 'Startup MVPs', text: 'From idea to a working first version that real users can try.' },
+    ],
+    faqs: [
+      { q: 'Do we have to build with you after the consultation?', a: 'No. The roadmap is yours to use with any team. Many clients do ask us to build it, but that is a separate decision.' },
+      { q: 'How long does an assessment take?', a: 'It depends on the size of the business and the number of systems involved. You receive a written scope with the timeline and price before we start.' },
+      { q: 'What does consulting cost?', a: 'Consulting is quoted per engagement or as a monthly retainer, agreed in writing before work starts.' },
+    ],
+    related: ['custom-software-development', 'ai-agents', 'cloud-devops'],
+    industries: ['manufacturing', 'startups', 'professional-services'],
+  },
 ];
 
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
 
-/** The nine services the brief requires in the main navigation, in order. */
+/** Services listed in the footer: every page except TV apps. */
 export const PRIMARY_SERVICES = SERVICES.filter((s) => s.slug !== 'tv-app-development');
 
-export const CAPABILITIES: { n: Capability; title: string; line: string; services: string[]; extra?: string[] }[] = [
-  { n: 1, title: 'Digital experiences', line: 'Websites, e-commerce and digital presence that turn searches into conversations.', services: ['website-development', 'ecommerce-development'] },
-  { n: 2, title: 'Business software', line: 'Custom CRM, ERP and operational systems that give the business one version of the truth.', services: ['crm-development', 'custom-software-development'] },
-  { n: 3, title: 'Mobile applications', line: 'Customer-facing and internal apps for the work that happens away from a desk.', services: ['mobile-app-development', 'tv-app-development'] },
-  { n: 4, title: 'AI and automation', line: 'AI voice agents, WhatsApp automation and workflows that take repetitive work off your team.', services: ['ai-automation', 'ai-voice-agents', 'whatsapp-automation'] },
-  { n: 5, title: 'Digital growth', line: 'Google Business Profile, technical SEO and ongoing support, so what we build keeps performing.', services: ['google-business-profile'], extra: ['Technical SEO', 'Hosting and maintenance'] },
+/**
+ * The eight disciplines, in the owner's words. `items` is the full list of what each one covers (60 in all);
+ * `services` are the detail pages under /services/; `link` points outside this app (Planorah Security).
+ */
+export type Discipline = {
+  n: Capability; id: string; title: string; short: string; line: string;
+  items: string[]; services: string[]; link?: { href: string; label: string; text: string };
+};
+export const CAPABILITIES: Discipline[] = [
+  { n: 1, id: 'web', title: 'Web development and digital experience', short: 'Websites',
+    line: 'Sites and stores that load fast on a phone, show up on Google and turn visitors into enquiries.',
+    items: ['Business and corporate websites', 'E-commerce websites', 'Custom web applications', 'Landing pages', 'Website redesign and maintenance', 'UI/UX design'],
+    services: ['website-development', 'ecommerce-development'] },
+  { n: 2, id: 'software', title: 'Custom software and applications', short: 'Software and apps',
+    line: 'Software shaped around how your business already works, on the web, Android and iOS.',
+    items: ['Custom business software', 'CRM and ERP solutions', 'SaaS product development', 'Android and iOS applications', 'Billing and inventory management systems', 'Enterprise dashboards and portals', 'Third-party API integrations'],
+    services: ['crm-development', 'custom-software-development', 'mobile-app-development', 'tv-app-development'] },
+  { n: 3, id: 'ai', title: 'Artificial intelligence and generative AI', short: 'AI',
+    line: 'AI agents that answer from your own documents, talk to customers on the phone and work inside your systems.',
+    items: ['Custom AI agents', 'AI voice calling agents', 'AI customer support chatbots', 'RAG-based knowledge systems', 'LLM integration and fine-tuning', 'Intelligent document processing', 'Enterprise AI copilots', 'AI product development and production deployment'],
+    services: ['ai-agents', 'ai-voice-agents'] },
+  { n: 4, id: 'automation', title: 'Business process automation', short: 'Automation',
+    line: 'The repetitive work between WhatsApp, your CRM, email and your team, done automatically and on time.',
+    items: ['WhatsApp automation and AI agents', 'Instagram and Facebook automation', 'Sales and lead generation automation', 'CRM workflow automation', 'Email automation', 'Customer onboarding automation', 'Business workflow integrations', 'AI-powered multi-agent systems'],
+    services: ['whatsapp-automation', 'ai-automation'] },
+  { n: 5, id: 'cloud', title: 'Cloud infrastructure and DevOps', short: 'Cloud',
+    line: 'Hosting, releases and monitoring set up properly, so what we build stays fast, backed up and online.',
+    items: ['Cloud deployment and management', 'Website and application hosting', 'Docker containerization', 'CI/CD pipelines', 'Server management', 'Infrastructure monitoring', 'Production scaling and optimization', 'Backup and disaster recovery'],
+    services: ['cloud-devops'] },
+  { n: 6, id: 'security', title: 'Cybersecurity and data privacy', short: 'Security',
+    line: 'DPDP readiness, security assessments and the policies to back them, under the Planorah Security name.',
+    items: ['DPDP compliance consulting', 'Data privacy assessments', 'Data protection policies', 'Security risk assessments', 'Application security assessments', 'AI security and governance', 'Compliance implementation and monitoring'],
+    services: [], link: { href: '/security/', label: 'Planorah Security', text: 'DPDP compliance and security assessments' } },
+  { n: 7, id: 'growth', title: 'Digital marketing and business growth', short: 'Marketing',
+    line: 'Be found on Google Maps and Search, with content and creatives that bring the right enquiries.',
+    items: ['Google Business Profile setup and optimization', 'Local SEO and Google Maps visibility', 'Search engine optimization', 'Social media management', 'AI-assisted advertising creatives', 'Promotional videos and reels', 'Business branding', 'Digital lead generation'],
+    services: ['google-business-profile', 'digital-marketing'] },
+  { n: 8, id: 'consulting', title: 'Technology consulting and transformation', short: 'Consulting',
+    line: 'Clear advice before you spend: what to build first, what to modernise and how to roll out AI safely.',
+    items: ['AI adoption strategy', 'Business technology consulting', 'Startup MVP development', 'Software architecture consulting', 'Legacy system modernization', 'AI production readiness', 'Technology integration', 'Ongoing technical support'],
+    services: ['technology-consulting'] },
 ];
+export const ALL_ITEMS = CAPABILITIES.flatMap((c) => c.items);

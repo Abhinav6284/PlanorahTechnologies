@@ -4,6 +4,7 @@ import { PRIMARY_SERVICES, SERVICES } from '@/lib/content/services';
 import { INDUSTRIES } from '@/lib/content/industries';
 import Credits from './Credits';
 import MotionToggle from './MotionToggle';
+import SunNote from './SunNote';
 
 export default function Footer() {
   const tv = SERVICES.find((s) => s.slug === 'tv-app-development');
@@ -14,6 +15,7 @@ export default function Footer() {
           <div>
             <Link className="hd-brand" href="/" aria-label="Planorah Technologies, home"><img src="/assets/mark.svg" width="30" height="30" alt="" />Planorah</Link>
             <p className="ft-line">Websites, apps and software, built in Ludhiana.</p>
+            <SunNote />
           </div>
           <nav aria-label="Services">
             <h3>Services</h3>

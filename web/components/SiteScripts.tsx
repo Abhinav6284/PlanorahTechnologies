@@ -25,8 +25,19 @@ export default function SiteScripts() {
     return () => io.disconnect();
   }, [path]);
 
-  // Scroll-linked motion: each [data-scroll] element gets --p from 0 to 1. 'enter' runs while it rises from the bottom of
-  // the screen towards the middle; 'pin' and 'hero' run while a tall section passes a sticky child. Follows the scroll, never drives it.
+  // Articles: mark the section being read in the "On this page" list.
+  useEffect(() => {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+    if (!links.length) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) links.forEach((a) => (a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }, { rootMargin: '-12% 0px -60% 0px' });
+    links.forEach((a) => { const h = document.getElementById(a.hash.slice(1)); if (h) io.observe(h); });
+    return () => io.disconnect();
+  }, [path]);
+
+  // Scroll-linked motion: each [data-scroll] element gets --p from 0 to 1. 'enter' runs while it rises from the
+  // bottom of the screen towards the middle; 'read' follows the middle of the screen down an article; 'pin' and 'hero' run while a tall section passes a sticky child. Follows the scroll, never drives it.
   useEffect(() => {
     const root = document.documentElement;
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll]')).map((el) => ({ el, kind: el.dataset.scroll, p: -1 }));
@@ -43,7 +54,10 @@ export default function SiteScripts() {
         const r = rects[k];
         if (i.p >= 0 && (r.bottom < -vh || r.top > 2 * vh)) return;
         let t: number;
-        if (i.kind !== 'enter' && pinned) t = -r.top / Math.max(1, (r.height - vh) * (i.kind === 'hero' ? 0.8 : 1));
+        if (i.kind === 'leave') t = -r.top / Math.max(1, r.height);              // 0 at rest, 1 once scrolled past
+        else if (i.kind === 'through') t = (vh - r.top) / (vh + r.height);       // 0 entering at the bottom, 1 leaving at the top
+        else if (i.kind === 'read') t = (vh * 0.5 - r.top) / Math.max(1, r.height);
+        else if ((i.kind === 'pin' || i.kind === 'hero') && pinned) t = -r.top / Math.max(1, (r.height - vh) * (i.kind === 'hero' ? 0.8 : 1));
         else if (i.kind === 'hero') t = scrollY / (vh * 0.45);
         else t = (vh - r.top) / (vh * 0.5 + Math.min(r.height, vh) * 0.5);
         t = Math.min(1, Math.max(0, t));

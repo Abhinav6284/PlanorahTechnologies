@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { preload } from 'react-dom';
 import JsonLd from '@/components/JsonLd';
 import Crumbs from '@/components/Crumbs';
+import FlutedLight from '@/components/home/FlutedLight';
+import { Words } from '@/components/Blocks';
 import Faq from '@/components/Faq';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
 
@@ -27,9 +29,10 @@ export default function Page() {
   return (
     <>
       <JsonLd graph={pageGraph(info)} />
-      <section className="ch ph" data-field="or" data-in-group="">
+      <section className="ch ph hx-top" data-field="or" data-in-group="" data-scroll="leave">
+        <FlutedLight fx={0.8} fy={0.8} />
         <Crumbs items={[{"label": "Home", "href": "/"}, {"label": "Insights", "href": "/insights/"}]} current="Website cost" path="/insights/website-cost-ludhiana-punjab/" />
-        <h1 data-in="">How much does a website cost in Ludhiana and Punjab?</h1>
+        <h1><Words text="How much does a website cost in Ludhiana and Punjab?" /></h1>
         <div className="ph-body" data-in="">
           <p className="lead">What goes into a business website, an online store and a landing page, what moves the price, and what you keep paying after launch.</p>
           <p className="post-meta"><span>Planorah Technologies</span><span>19 November 2026</span><span>7 min read</span></p>
@@ -40,7 +43,7 @@ export default function Page() {
         </figure>
       </section>
       <section className="ch" data-field="wh" data-in-group="">
-        <div className="post">
+        <div className="post" data-scroll="read">
           <nav className="toc" aria-label="On this page">
             <p>On this page</p>
             <a href="#short-answer">The short answer</a>
@@ -72,17 +75,17 @@ export default function Page() {
                     <td>Under a week</td>
                   </tr>
                   <tr>
-                    <td><strong>Business website</strong> — 5 to 15 pages, a contact form, Google Maps, WhatsApp</td>
+                    <td><strong>Business website</strong>: 5 to 15 pages, a contact form, Google Maps, WhatsApp</td>
                     <td>Moderate</td>
                     <td>3 – 5 weeks</td>
                   </tr>
                   <tr>
-                    <td><strong>Website with a CMS</strong> your team edits — products, blog, case studies</td>
+                    <td><strong>Website with a CMS</strong> your team edits: products, blog, case studies</td>
                     <td>Higher</td>
                     <td>4 – 5 weeks</td>
                   </tr>
                   <tr>
-                    <td><strong>Online store</strong> — catalogue, cart, UPI and card payments, stock</td>
+                    <td><strong>Online store</strong>: catalogue, cart, UPI and card payments, stock</td>
                     <td>Highest of these</td>
                     <td>6 – 8 weeks</td>
                   </tr>
@@ -100,7 +103,7 @@ export default function Page() {
               <li><strong>Content.</strong> If the words and photos are ready, the site moves faster. Writing copy or arranging photography adds time.</li>
               <li><strong>Languages.</strong> A site in English and Hindi or Punjabi is more work than one language, mainly in content and testing.</li>
             </ul>
-            <p className="callout"><b>Tip:</b> the single most useful thing you can tell a studio is your budget. It changes what they recommend more than any other detail — and a good studio will tell you if something cheaper does the job.</p>
+            <p className="callout"><b>Tip:</b> the single most useful thing you can tell a studio is your budget. It changes what they recommend more than any other detail, and a good studio will tell you if something cheaper does the job.</p>
             <h2 id="running-costs">What it costs to run</h2>
             <p>After launch, a website has small running costs that you pay to the providers directly. When the accounts are in your name, there is no margin added on top.</p>
             <div className="tbl">
@@ -133,7 +136,7 @@ export default function Page() {
             </div>
             <p>A maintenance retainer is optional. Many businesses run their site for months without one, and come back only when they want something new.</p>
             <h2 id="cheap-websites">About very cheap websites</h2>
-            <p>You will see websites offered for a few thousand rupees. Some are fine for what they are — a template with your name on it. Before you choose one, ask three questions:</p>
+            <p>You will see websites offered for a few thousand rupees. Some are fine for what they are: a template with your name on it. Before you choose one, ask three questions:</p>
             <ol>
               <li><strong>Whose name is the domain and hosting in?</strong> If it is the seller’s, you do not own your site, and moving it later can be difficult or impossible.</li>
               <li><strong>How fast does it open on a phone over 4G?</strong> Most of your visitors in Punjab will arrive on a mid-range Android phone. A slow site loses them, and Google ranks it lower.</li>
@@ -143,7 +146,7 @@ export default function Page() {
             <p>You do not need a specification. A short message with these five things is enough to get a fixed price:</p>
             <ul>
               <li>What your business does and who your customers are</li>
-              <li>What the website must do — show your work, take enquiries, sell online, take bookings</li>
+              <li>What the website must do: show your work, take enquiries, sell online, take bookings</li>
               <li>Whether your team will edit it after launch</li>
               <li>Any website you like the look of</li>
               <li>Your budget and the date you need it by</li>
@@ -166,7 +169,7 @@ export default function Page() {
                 },
                 {
                   "q": "Do I need to pay every month for my website?",
-                  "a": "Only the small running costs — the domain once a year and hosting, which can be free for a small site. A maintenance retainer is optional."
+                  "a": "Only the small running costs: the domain once a year and hosting, which can be free for a small site. A maintenance retainer is optional."
                 }
               ]} />
             </div>

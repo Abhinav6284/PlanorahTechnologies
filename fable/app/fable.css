@@ -1,0 +1,127 @@
+/* ══════════════════════════════════════════════════════════════
+   THE TOWN THAT RAN ON PAPER. The look of this site, on top of globals.css (layout and components).
+   One idea: everything is card. Things stand up the way a pop-up book does (hinged at the bottom, with a little spring),
+   and colour arrives with the bicycle. The 3D town is components/town and lib/town.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --paper-2: #eaf4f1; --paper-3: #dcebe7; --tint: #d3ece6; --line: #c9ddd8;
+  --ink: #12302e; --ink-2: #45605d; --teal: #0e7370; --accent-ink: #0b625f; --marigold: #ffb81c; --rose: #e2507f; --deep: #123f3d;
+  --font-sans: var(--font-anek), system-ui, sans-serif; --font-display: var(--font-sans); --font-cond: var(--font-sans);
+  --t-h2: clamp(2.3rem, 1.5rem + 2.6vw, 4.2rem); --t-h3: 1.35rem; --t-body: 1.0625rem; --t-lead: 1.25rem;
+  --r: 12px; --r-lg: 20px; --header-h: 92px;
+  --up: linear(0, .32 8%, .85 18%, 1.09 26%, 1.12 31%, 1.07 41%, .985 54%, .97 61%, 1.004 78%, 1); /* standing up, with a little spring */
+  --ride: 0;
+}
+@media (min-width: 1081px) { :root { --header-h: 92px; } html { scroll-padding-top: 92px; } }
+body { background: linear-gradient(#59b9c4, #ffcfa6 62%, #f4f6f4 62%) fixed; line-height: 1.5; } /* dawn over blank paper, until the town is drawn or where it cannot be */
+h1, h2, .work-row h3, .hx-d { font-family: var(--font-sans); font-variation-settings: 'wdth' 88; font-weight: 800; letter-spacing: -.025em; line-height: .95; text-wrap: balance; }
+h3 { letter-spacing: -.01em; font-weight: 700; }
+h2[data-rv] { padding-bottom: .06em; }
+
+/* The town, behind everything */
+.town { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; opacity: 0; transition: opacity .9s ease-out; }
+.town.is-on { opacity: 1; }
+main { position: relative; z-index: 1; } .ft { position: relative; z-index: 1; }
+html:not(.motion) .town { transition: none; }
+.motion .pg { animation: pg .45s ease-out; } @keyframes pg { from { opacity: 0; } }
+
+/* Headline words swing up from the line they stand on */
+.w { overflow: visible; padding: 0; margin: 0; perspective: 900px; }
+.w > span { transform-origin: 50% 88%; }
+.motion .w > span { animation: up 1s var(--up) calc(var(--l) * 80ms + 150ms) both; }
+@keyframes up { from { transform: rotateX(-92deg); opacity: 0; } 12% { opacity: 1; } }
+
+/* ── Header: a strip of card ── */
+.hd { top: 14px; left: 50%; right: auto; width: min(1240px, calc(100vw - 28px)); height: 62px; translate: -50% 0; transform: none !important; border: 0; border-radius: 999px; background: #fff !important; color: var(--ink) !important; box-shadow: 0 10px 30px -10px rgba(8, 40, 40, .38); }
+.hd .wrap { padding-inline: 12px 8px; max-width: none; } .hd-note { display: none !important; } .hd-main { height: 62px !important; }
+.hd-brand { font-family: var(--font-sans); font-weight: 800; font-variation-settings: 'wdth' 92; letter-spacing: -.02em; font-size: 1.35rem; padding-left: 8px; }
+html .hd .hd-nav > ul > li > :is(button, a) { color: var(--ink) !important; } html .hd .hd-nav > ul > li > :is(button, a):hover, html .hd .hd-nav button[aria-expanded='true'] { background: var(--paper-2) !important; }
+html .hd .hd-alt { --fg: var(--ink) !important; box-shadow: none !important; } .hd .btn { min-height: 46px; }
+.drop { border-radius: 24px; } .menu { inset: 0; padding-top: 96px; }
+
+.btn { font-weight: 700; min-height: 52px; padding: 2px 26px 0; font-size: 1.05rem; } .btn--paper { --bg: #fff; --fg: var(--ink); }
+.arrow-link { font-weight: 700; }
+
+/* ── The card: words in front of the town ── */
+.street { position: relative; min-height: 92svh; display: grid; align-items: end; padding: calc(var(--header-h) + 24px) 0 clamp(40px, 9vh, 96px); color: var(--ink); }
+.street--full { min-height: 100svh; } .street--close { min-height: 88svh; }
+.street .wrap { width: 100%; }
+.card { position: relative; width: min(600px, 100%); padding: clamp(26px, 2.8vw, 42px); background: #fff; color: var(--ink); border-radius: 6px 34px 6px 6px; box-shadow: 0 40px 70px -28px rgba(6, 32, 34, .62), 0 2px 0 rgba(6, 32, 34, .07); }
+/* the turned-down corner */
+.card::after { content: ''; position: absolute; top: 0; right: 0; width: 46px; height: 46px; background: linear-gradient(225deg, transparent 50%, var(--fold, var(--marigold)) 50%); border-bottom-left-radius: 10px; filter: drop-shadow(-2px 3px 3px rgba(6, 32, 34, .22)); }
+.card { clip-path: none; -webkit-mask: linear-gradient(225deg, transparent 32.5px, #000 33px); mask: linear-gradient(225deg, transparent 32.5px, #000 33px); border-radius: 6px; }
+.street > .wrap { filter: drop-shadow(0 30px 34px rgba(6, 32, 34, .34)); }
+.card--wide { width: min(760px, 100%); }
+.card h1 { font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); margin: 12px 0 16px; } .card h2 { font-size: var(--t-h2); margin-bottom: 14px; max-width: 14ch; }
+.card .crumbs { color: var(--ink-2); padding-right: 40px; margin: 0; } .card .lead { color: var(--ink-2); font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); line-height: 1.42; max-width: 46ch; }
+.card .acts { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .card .price-note { margin: 0; width: 100%; color: var(--ink-2); } .card .price-note b { font-size: 1.6rem; color: var(--ink); font-weight: 800; }
+.card .post-meta { margin-top: 16px; } .card .contact-lines { margin-top: 18px; } .card .contact-lines a { border-top: 1px solid var(--line); } .card .contact-lines b { color: var(--ink-2); }
+.motion .street .card { transform-origin: 50% 100%; animation: stand .95s var(--up) .12s both; }
+.motion .street--close .card { animation: none; }
+@keyframes stand { from { transform: perspective(1400px) rotateX(-88deg); opacity: 0; } 14% { opacity: 1; } }
+
+/* ── The ride ── */
+.ride { position: relative; }
+.rd-open { min-height: 128svh; padding-top: clamp(120px, 19vh, 210px); }
+.rd-open h1 { font-size: clamp(3.5rem, 1rem + 9.4vw, 10.4rem); line-height: .82; max-width: 8.6ch; letter-spacing: -.04em; font-variation-settings: 'wdth' 92; color: var(--ink); margin: 0 0 24px; text-wrap: initial; }
+.rd-lead { font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); line-height: 1.32; font-weight: 500; max-width: 34ch; }
+.rd-open .rd-lead { color: var(--ink); } .rd-open .acts, .rd-end .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.rd-skip { color: var(--ink); font-weight: 600; text-underline-offset: .25em; padding: 12px 8px; }
+.motion :is(.rd-open .rd-lead, .rd-open .acts) { animation: pg .8s ease-out .95s both; }
+.rd-ch { min-height: 175vh; padding: 46vh 0 0; scroll-margin-top: -50vh; }
+.rd-ch > .wrap { position: sticky; top: max(96px, calc(50vh - 290px)); }
+.card--story { width: min(440px, 100%); padding: 30px 32px 26px; --fold: var(--c); }
+.rd-ch:nth-of-type(4n + 2) { --c: var(--orange); } .rd-ch:nth-of-type(4n + 3) { --c: var(--marigold); } .rd-ch:nth-of-type(4n) { --c: var(--rose); } .rd-ch:nth-of-type(4n + 1) { --c: var(--teal); }
+.rd-time { font-weight: 700; color: var(--accent-ink); margin-bottom: 10px; }
+.card--story h2 { font-size: clamp(2.1rem, 1.5rem + 1.5vw, 3rem); margin-bottom: 14px; padding-right: 10px; }
+.card--story > p:not(.rd-time) { font-size: 1.16rem; line-height: 1.42; } .card--story .rd-turn { font-weight: 800; font-size: 1.45rem !important; line-height: 1.15 !important; margin-top: 14px; letter-spacing: -.015em; }
+.rd-real { margin-top: 20px; padding-top: 16px; border-top: 2px dashed var(--line); color: var(--ink-2); line-height: 1.42; } .rd-real b { color: var(--ink); }
+.rd-real ul { margin: 12px 0 0; display: grid; } .rd-real li + li { border-top: 1px solid var(--line); }
+.rd-real a { display: grid; grid-template-columns: 1fr auto 18px; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; } .rd-real a:hover span { text-decoration: underline; text-underline-offset: .25em; } .rd-real small { color: var(--accent-ink); font-size: .95rem; font-weight: 600; } .rd-real svg { width: 18px; grid-column: 3; transition: transform .2s; } .rd-real a:hover svg { transform: translateX(4px); }
+/* A card lies flat until its chapter arrives, then stands up; it lies down again when the bicycle moves on */
+.motion [data-fold] { transform-origin: 50% 100%; transform: perspective(1500px) rotateX(-90deg); opacity: 0; transition: transform .5s cubic-bezier(.6, 0, .9, .4), opacity .2s .3s; }
+.motion [data-fold].in { transform: perspective(1500px) rotateX(0); opacity: 1; transition: transform .95s var(--up), opacity .1s; }
+.rd-end { min-height: 250vh; } .rd-end > .wrap { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; } .rd-end > .wrap > div { width: min(560px, 42vw); margin-top: 60vh; }
+.rd-end { padding-top: 90vh; } .rd-end > .wrap > div { margin-top: 0; }
+.rd-end h2 { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 5rem); margin-bottom: 20px; }
+
+.rd-map { position: sticky; bottom: 22px; z-index: 3; float: right; margin: 0 22px 22px 0; display: grid; justify-items: center; gap: 8px; width: 124px; }
+.rd-map svg { display: block; width: 124px; overflow: visible; filter: drop-shadow(0 8px 14px rgba(6, 32, 34, .4)); }
+.rd-road { fill: none; stroke: #fff; stroke-width: 62; stroke-linejoin: round; } .rd-road--done { stroke: var(--orange); stroke-width: 26; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--ride)); }
+.rd-dot { fill: color-mix(in srgb, #fff calc(clamp(0, (var(--ride) - var(--at)) * 200, 1) * 100%), #9dbbb5); transition: r .2s; } .rd-hit { fill: transparent; } .rd-map a:hover .rd-dot { r: 22px; } .rd-map a:focus-visible { outline: none; } .rd-map a:focus-visible .rd-dot { stroke: var(--ink); stroke-width: 10; }
+.rd-map button { min-height: 40px; padding: 2px 16px 0; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font: 700 .95rem/1 var(--font-sans); cursor: pointer; box-shadow: 0 8px 18px -6px rgba(6, 32, 34, .5); } .rd-map button:active { scale: .95; }
+
+/* ── Sheets: the rest of every page ── */
+.section, .hx-wall, .ch { position: relative; padding-block: clamp(72px, 8vw, 130px); }
+.street + .section, .street + .ch, .street + .hx-wall, .ride + div > .hx-wall { border-radius: 34px 34px 0 0; }
+.section:has(+ .street) { border-radius: 0 0 34px 34px; } .street + .section:has(+ .street) { border-radius: 34px; }
+.tone-tint { background: var(--paper-2); } .ch { background: #fff; }
+.motion [data-rv]:not(h2) { transform: translateY(14px); }
+.motion h2[data-rv] { mask: none; -webkit-mask: none; transform-origin: 0 100%; transform: perspective(1200px) rotateX(-88deg); opacity: 0; transition: transform .95s var(--up), opacity .12s; } .motion h2[data-rv].in { transform: none; opacity: 1; }
+.motion .mask { mask: none; -webkit-mask: none; transform-origin: 50% 100%; transform: perspective(1600px) rotateX(-80deg); opacity: 0; transition: transform 1s var(--up), opacity .15s; } .motion .mask.in { transform: none; opacity: 1; }
+
+/* The wall of services, on the deep green */
+.hx-wall { background: var(--deep); } .hx-row span { -webkit-text-stroke-color: rgba(190, 226, 219, .36); background: radial-gradient(circle at 50% 50%, var(--marigold) 0, var(--orange) 12vmax, rgba(226, 80, 127, .9) 19vmax, rgba(226, 80, 127, 0) 27vmax) fixed; -webkit-background-clip: text; background-clip: text; } .hx-row { line-height: 1; }
+
+.tone-teal.close { background: var(--teal); color: #fff; border-radius: 0; } .close-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 110px); align-items: center; }
+.close h2 { font-size: clamp(2.6rem, 1.4rem + 4vw, 5.6rem); } .close .lead { margin: 22px 0 20px; color: #d8efeb; } .close .contact-lines a, .close .contact-lines b { color: #fff; } .close .close-form { margin: 0; grid-column: auto; background: #fff; color: var(--ink); border-radius: var(--r-lg); }
+.plans > li, .pcard, .assess-tool, .ind a, .svc-row, .sheet { border-color: transparent !important; background: #fff; box-shadow: 0 18px 34px -22px rgba(6, 32, 34, .5); } .tone-white :is(.pcard, .assess-tool, .ind a) { background: var(--paper-2); box-shadow: none; }
+.plan-price { font-weight: 800; } .ft { background: var(--deep); } .ft .hd-brand { padding-left: 0; }
+.qt-brief { background: var(--deep); } .qt { border-radius: 26px; }
+.mbar { border-radius: 20px 20px 0 0; }
+
+@media (max-width: 1080px) { .hd-main { padding-left: 4px; } }
+@media (max-width: 819px) {
+  :root { --header-h: 84px; }
+  .street { min-height: 96svh; } .street--close { min-height: 92svh; } .street { padding-bottom: 92px; }
+  .rd-open { padding-top: 112px; min-height: 120svh; } .rd-open h1 { font-size: clamp(3.6rem, 18.4vw, 6rem); }
+  .rd-ch { min-height: 190vh; padding-top: 64vh; } .rd-ch > .wrap { top: auto; bottom: 84px; position: sticky; } .rd-ch { display: flex; align-items: flex-end; } .rd-ch > .wrap { padding-inline: 12px; width: 100%; }
+  .card--story { padding: 18px 20px 10px; } .card--story .rd-time { margin-bottom: 4px; } .rd-real a { min-height: 40px; } .card--story h2 { font-size: 1.75rem; margin-bottom: 8px; } .card--story > p:not(.rd-time) { font-size: 1.04rem; } .card--story .rd-turn { font-size: 1.2rem !important; margin-top: 8px; } .rd-real { margin-top: 12px; padding-top: 10px; font-size: .98rem; } .rd-real ul { margin-top: 4px; }
+  .rd-end > .wrap { align-items: end; padding-bottom: 110px; } .rd-end > .wrap > div { width: 100%; } .rd-end h2 { font-size: 2.3rem; }
+  .rd-map { position: fixed; float: none; margin: 0; right: 12px; bottom: auto; top: 90px; width: 74px; } .rd-map svg { width: 74px; } .rd-map button { display: none; }
+  .close-in { grid-template-columns: minmax(0, 1fr); }
+}
+/* Motion off: the story is a plain page of cards over one still picture */
+html:not(.motion) .rd-ch { min-height: 0; padding: 60px 0; display: block; } html:not(.motion) .rd-ch > .wrap, html:not(.motion) .rd-end > .wrap { position: static; height: auto; } html:not(.motion) .rd-end { min-height: 0; padding: 80px 0 140px; } html:not(.motion) .rd-end > .wrap > div { padding: 32px; background: #fff; border-radius: 12px; } html:not(.motion) .rd-map { display: none; }
+@media (max-width: 1080px) { body { padding-bottom: 0; } .ft { padding-bottom: calc(90px + env(safe-area-inset-bottom)); } }
+.pg { overflow-x: clip; } /* cards lying flat in perspective are wider than the page; clip keeps sticky working */
