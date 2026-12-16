@@ -35,6 +35,7 @@ poor thing to run one on."
 
 Everyone gets the green opening and the normal page. `See our 3D town` (`components/town/TownSwitch.tsx`) loads the town and opens the doors;
 it is hidden on devices that would run it badly (`?town=1` shows it anyway). `html.town-on` is the switch for all styles and drawing. A reload goes back to green.
+With motion off the panels still turn under the pointer, because the visitor causes it; everything else stays still.
 
 ## Rules
 

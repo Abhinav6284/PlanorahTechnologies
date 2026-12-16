@@ -9,6 +9,11 @@ export default function Footer() {
   const tv = SERVICES.find((s) => s.slug === 'tv-app-development');
   return (
     <footer className="ft">
+      {/* A still of the town's first street, so it shows on every device. Retake it from the town if the shop or bicycle changes. */}
+      <picture className="ft-sign">
+        <source media="(max-width: 819px)" srcSet="/assets/scene/planorah-shop-small.webp" width="820" height="700" />
+        <img src="/assets/scene/planorah-shop.webp" width="2400" height="1000" alt="Illustration: a cyclist with the Planorah mark on the delivery box rides past a shop with a Planorah sign." loading="lazy" decoding="async" />
+      </picture>
       <div className="wrap">
         <div className="ft-top">
           <div>

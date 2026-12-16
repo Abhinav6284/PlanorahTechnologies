@@ -155,3 +155,7 @@ html:not(.town-on) .street { background: linear-gradient(90deg, rgba(5, 39, 37, 
 @media (max-width: 1080px) { .rd-leave { left: 12px; bottom: auto; top: 90px; } }
 .gl .rd-skip { padding-inline: 10px; }
 .gl-pin::before { background: linear-gradient(90deg, rgba(5, 39, 37, .6), transparent 65%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 13px, rgba(0, 0, 0, .24) 28px), radial-gradient(44% 80% at 76% 60%, #7fc3a0, #1f7a68 45%, transparent 80%), #07312e; } /* the same wall without WebGL */
+
+/* The shop sign and the bicycle, above the footer */
+.ft { padding-top: 0; } .ft-sign { display: block; margin-bottom: clamp(40px, 5vw, 72px); } .ft-sign img { display: block; width: 100%; height: clamp(340px, 41vw, 760px); object-fit: cover; object-position: 60% 100%; }
+@media (max-width: 819px) { .ft-sign img { height: clamp(320px, 88vw, 600px); object-position: 88% 100%; } }

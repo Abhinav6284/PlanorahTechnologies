@@ -8,7 +8,7 @@ import { sunNow } from '@/lib/sun';
  * One full-screen shader, no library. Draws only while on screen. The light follows the sun over Ludhiana (lib/sun.ts).
  * It writes --o (0 shut, 1 open) on its section, and data-open on the ride once the town can be seen.
  * Until the visitor chooses the town (html.town-on) the doors stay shut: the panels still turn, with only light behind them.
- * With motion off it is one still picture that scrolls away; without WebGL the CSS background fades instead.
+ * With motion off the light stands still and nothing follows the scroll, but the panels still answer the pointer (owner's request); without WebGL the CSS background fades instead.
  */
 const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAG = `precision highp float;
@@ -89,7 +89,7 @@ export default function GlassDoors() {
       ride.toggleAttribute('data-open', town && (!live || o > 0.88));
       host.toggleAttribute('data-away', o > 0.4);
       ride.toggleAttribute('data-shut', live && o < 0.002 && hover < 0.01 && !over); // Town.tsx rests while nothing of it shows
-      m.x += (m.tx - m.x) * 0.09; m.y += (m.ty - m.y) * 0.09; hover += ((live ? over : 0) - hover) * 0.07;
+      m.x += (m.tx - m.x) * 0.09; m.y += (m.ty - m.y) * 0.09; hover += (over - hover) * 0.07; if (!over && hover < 0.01) hover = 0;
       const open = o >= 0.78, rest = live && !over && hover < 0.01 && o === want && t > 2;
       if (rest && now - drawn < 48) { if (on) raf = requestAnimationFrame(draw); return; } // only the slow drift of the light: 20 pictures a second is enough
       drawn = now;
@@ -99,12 +99,12 @@ export default function GlassDoors() {
         gl.drawArrays(gl.TRIANGLES, 0, 3); host.classList.add('is-glass');
       }
       wasOpen = open;
-      if (live && on) raf = requestAnimationFrame(draw);
+      if (on && (live || over || hover)) raf = requestAnimationFrame(draw);
     };
     const start = () => { if (!raf) raf = requestAnimationFrame(draw); };
     const ro = new ResizeObserver(() => { size(); start(); }); ro.observe(cv);
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; start(); }); io.observe(host);
-    const move = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width; m.ty = 1 - (e.clientY - r.top) / r.height; over = 1; };
+    const move = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width; m.ty = 1 - (e.clientY - r.top) / r.height; over = 1; start(); };
     const leave = () => { over = 0; };
     host.addEventListener('pointermove', move, { passive: true }); host.addEventListener('pointerdown', move, { passive: true });
     for (const n of ['pointerleave', 'pointercancel'] as const) host.addEventListener(n, leave);
