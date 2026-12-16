@@ -1,6 +1,6 @@
 # Planorah Technologies — website
 
-> **The live site is now the Next.js version in [`web/`](web/README.md)** (with Planorah Security from
+> **The live site is now the Next.js version in [`fable/`](fable/README.md)** (the one before it is in [`web/`](web/README.md)) (with Planorah Security from
 > [`security/`](security/) at `/security/`). Vercel builds it using the root `vercel.json`, which also redirects
 > the old `.html` addresses to the new clean ones. The plain-HTML site described below stays in the repository
 > for reference but is no longer deployed.

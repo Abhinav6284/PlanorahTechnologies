@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "cd web && npm ci && cd ../security && npm ci",
-  "buildCommand": "cd web && npm run build",
-  "outputDirectory": "web/out",
+  "installCommand": "cd fable && npm ci && cd ../security && npm ci",
+  "buildCommand": "cd fable && npm run build",
+  "outputDirectory": "fable/out",
   "trailingSlash": true,
   "redirects": [
     {
@@ -195,7 +195,7 @@
   "functions": {
     "api/inquiry.mjs": {
       "maxDuration": 10,
-      "includeFiles": "web/server/**"
+      "includeFiles": "fable/server/**"
     }
   }
 }

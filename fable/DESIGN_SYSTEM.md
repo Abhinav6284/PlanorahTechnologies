@@ -1,7 +1,7 @@
 # The town that ran on paper
 
-An alternative Planorah site, beside the live one in `../web` (16 December 2026, at the owner's request: "a fully animated crazy website",
-all decisions left to us). Same pages, copy, prices, forms and server code as `web/`; a different idea and look.
+The Planorah site (16 December 2026, at the owner's request: "a fully animated crazy website",
+all decisions left to us). It began as a copy of `../web` and keeps its pages, copy, prices, forms and server code.
 
 **The idea.** A fable. A town made of blank card runs everything on paper. An orange bicycle (Planorah) rides in; where it passes, houses
 fold up and take colour. Eight chapters, one per discipline, from dawn to the next dawn. Then the camera rises and the island turns out to
@@ -43,7 +43,8 @@ poor thing to run one on."
 
 With motion off each page shows one still picture and the chapters become plain cards. Without WebGL the body shows a dawn sky.
 
-## Search
+## Live site
 
-This copy is `noindex` (`lib/seo.ts`, `app/layout.tsx`) and `robots.ts` blocks it, so it does not compete with the live site. Undo all three
-if it replaces the live site.
+Since 16 December 2026 this folder is the live site: `../vercel.json` installs and builds `fable/` and `../api/inquiry.mjs` uses
+`fable/server`. `../web` is the previous site, kept for reference. To go back, point those two files at `web` again (or use
+"Instant Rollback" in Vercel).

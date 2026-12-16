@@ -1,4 +1,4 @@
-> Experimental copy of `../web`: "The town that ran on paper". See `DESIGN_SYSTEM.md`.
+> The live site: "The town that ran on paper". See `DESIGN_SYSTEM.md`. The previous site is in `../web`.
 
 # Planorah Technologies website
 

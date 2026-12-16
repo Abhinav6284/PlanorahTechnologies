@@ -1,7 +1,7 @@
 // Vercel serverless function: POST /api/inquiry
-// The static site is built into web/out; this function runs beside it.
-// All logic lives in web/server/inquiry-core.mjs so the self-hosted server uses the same code.
-import { handleInquiry } from '../web/server/inquiry-core.mjs';
+// The static site is built into fable/out; this function runs beside it.
+// All logic lives in fable/server/inquiry-core.mjs so the self-hosted server uses the same code.
+import { handleInquiry } from '../fable/server/inquiry-core.mjs';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');

@@ -10,7 +10,7 @@
 - Content lives in `lib/content/*.ts`. Service names must stay identical to `SERVICE_OPTIONS` in
   `server/inquiry-core.mjs` and `lib/inquiry.ts` (the forms validate against that list; a test compares them), and each needs an entry
   in `lib/content/quote.ts`. Prices only through `PRICING`.
-- This is the experimental "paper town" site, a copy of `../web` (port 3001, forms API on 3201). Read `DESIGN_SYSTEM.md` before changing the look.
+- This is the live site, "the paper town" (port 3001, forms API on 3201). `../web` is the previous one, kept for reference. Read `DESIGN_SYSTEM.md` before changing the look.
 - Styles: `app/globals.css` is layout and components carried over from `web/`; `app/fable.css` on top is this site's look and wins.
 - The 3D town is `lib/town` and `components/town`. Scroll effects in the page sections use `--p` from `SiteScripts` as in `web/`.
 - Analytics: call `track()` from `lib/analytics.ts` or put `data-event` / `data-label` on a link. Never send

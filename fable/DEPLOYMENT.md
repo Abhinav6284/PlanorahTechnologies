@@ -1,13 +1,13 @@
 # Deployment
 
-The site is static HTML in `web/out/` plus one function for `POST /api/inquiry`. Two supported setups.
+The site is static HTML in `fable/out/` plus one function for `POST /api/inquiry`. Two supported setups.
 
 ## A. Vercel (current setup)
 
 `../vercel.json` already configures the project from the repository root:
 
-- install `cd web && npm ci && cd ../security && npm ci`, build `cd web && npm run build`, output `web/out`
-- the function `api/inquiry.mjs` (imports `web/server/inquiry-core.mjs`; `includeFiles: web/server/**`, 10 s max)
+- install `cd fable && npm ci && cd ../security && npm ci`, build `cd fable && npm run build`, output `fable/out`
+- the function `api/inquiry.mjs` (imports `fable/server/inquiry-core.mjs`; `includeFiles: fable/server/**`, 10 s max)
 - redirects from the previous site's addresses
 
 Steps:
@@ -15,7 +15,7 @@ Steps:
 1. **Email.** Set `SMTP_USER` (the sending mailbox), `SMTP_PASS` (a Gmail app password: turn on 2-Step Verification, then
    https://myaccount.google.com/apppasswords) and `INQUIRY_TO` (who receives requests) in Vercel, Project, Settings,
    Environment Variables. Each request arrives as an email with the visitor as the reply address. This alone is enough to launch.
-2. Optional: create a database (Neon, Supabase, Vercel Postgres or any PostgreSQL 13+) and run `web/server/schema.sql`
+2. Optional: create a database (Neon, Supabase, Vercel Postgres or any PostgreSQL 13+) and run `fable/server/schema.sql`
    once. Set `DATABASE_URL` (and `PGSSL=no-verify` only if the provider requires it).
 3. Optionally set `INQUIRY_WEBHOOK_URL` (+ `INQUIRY_WEBHOOK_SECRET`) to send each inquiry to Slack or
    a CRM through Make, Zapier or n8n. Everything that is set runs; success needs at least one of them.
@@ -30,7 +30,7 @@ WhatsApp, phone and email fallbacks. It never pretends to have received an inqui
 ## B. Any Node host or VPS
 
 ```bash
-cd web && npm ci && npm run build
+cd fable && npm ci && npm run build
 cp .env.example .env    # fill in; then export the variables (e.g. via systemd EnvironmentFile)
 NODE_ENV=production TRUST_PROXY=1 node server/serve.mjs     # PORT defaults to 3200
 ```

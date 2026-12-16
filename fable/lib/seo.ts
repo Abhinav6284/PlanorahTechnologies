@@ -23,7 +23,7 @@ export function pageMeta(p: PageInfo): Metadata {
     title: { absolute: p.title },
     description: p.description,
     ...(p.noindex ? {} : { alternates: { canonical: url(p.path) } }),
-    robots: { index: false, follow: false }, // a copy beside the live site; see "Search" in DESIGN_SYSTEM.md
+    robots: p.noindex ? { index: false, follow: true } : { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     openGraph: {
       type: p.article ? 'article' : 'website', siteName: COMPANY, locale: 'en_IN', title: p.title, description: p.description, url: url(p.path),
       images: [{ url: image, width: 1200, height: 630, alt: 'Planorah Technologies: websites, apps and software for growing businesses' }],

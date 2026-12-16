@@ -22,7 +22,6 @@ const anek = Anek_Gurmukhi({ subsets: ['latin', 'gurmukhi'], axes: ['wdth'], var
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  robots: { index: false, follow: false }, // an experiment beside the live site: keep it out of search until it replaces it
   icons: {
     icon: [{ url: '/assets/favicon.ico', sizes: '16x16 32x32 48x48 64x64' }, { url: '/assets/favicon-192.png', type: 'image/png', sizes: '192x192' }],
     apple: '/assets/apple-touch-icon.png',
