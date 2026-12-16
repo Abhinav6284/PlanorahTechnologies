@@ -8,6 +8,9 @@ import InquiryForm from '@/components/InquiryForm';
 import GlassDoors from '@/components/home/GlassDoors';
 import Wall from '@/components/home/Wall';
 import { ProcessSteps, Words } from '@/components/Blocks';
+import { TownOpen, TownClose } from '@/components/town/TownSwitch';
+import ServiceIcon from '@/components/ServiceIcon';
+import { shortLine } from '@/lib/content/menus';
 import RideMap from '@/components/town/RideMap';
 import { Screen } from '@/components/Pic';
 import { Arrow, Tick } from '@/components/Icons';
@@ -48,8 +51,8 @@ export default function Home() {
               <p className="rd-lead">Websites, business software, AI agents, automation, cloud, security and marketing. Designed, built and looked after by one team in Ludhiana.</p>
               <div className="acts">
                 <Link className="btn" href="/contact/" data-quote data-event="hero_cta_click" data-label="primary">Get a quote</Link>
-                <a className="btn btn--paper" href="#town" data-event="hero_cta_click" data-label="open">Open the doors</a>
-                <a className="rd-skip" href="#services">Skip to services and prices</a>
+                <a className="rd-skip" href="#services">Services and prices</a>
+                <TownOpen />
               </div>
             </div>
           </div>
@@ -98,10 +101,29 @@ export default function Home() {
           </div>
         </section>
         <RideMap />
+        <TownClose />
       </div>
 
       {/* Every service */}
       <div id="services"><Wall title={`${ALL_ITEMS.length} services. Eight disciplines. One team.`} text="From a landing page to a fine-tuned language model. The people who scope it also build it and support it." /></div>
+
+      {/* The catalogue */}
+      <section className="section tone-white" aria-labelledby="svc-h">
+        <div className="wrap">
+          <div className="hm-head"><h2 id="svc-h" data-rv>What we build</h2><Link className="more" href="/services/">All services <Arrow /></Link></div>
+          <div className="cat">
+            {CAPABILITIES.map((c) => (
+              <div key={c.id} className="cat-group">
+                <div><h3>{c.title}</h3><p>{c.line}</p></div>
+                <ul role="list">
+                  {c.services.map((slug) => { const s = serviceBySlug(slug)!; return <li key={slug}><Link href={`/services/${slug}/`} data-event="service_cta_click" data-label={slug}><ServiceIcon slug={slug} capability={c.n} /><b>{s.name}</b><span>{shortLine(slug)}</span><small>{s.priceFrom ? `From ${inr(s.priceFrom)}` : 'Quoted per project'}</small></Link></li>; })}
+                  {c.link && <li><a href={c.link.href}><ServiceIcon slug="technology-consulting" capability={c.n} /><b>{c.link.label}</b><small>Quoted per project</small></a></li>}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Prices */}
       <section className="section tone-grey" id="prices" aria-labelledby="price-h">

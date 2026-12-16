@@ -31,6 +31,11 @@ poor thing to run one on."
 - `front` is how far the town has stood up, `ink` how far it has taken colour (`inkAt` spreads it at each stop; tested).
 - In development `window.town` is the engine: `town.state`, `town.info()`.
 
+## Green first, town by choice (17 December 2026, owner's request)
+
+Everyone gets the green opening and the normal page. `See our 3D town` (`components/town/TownSwitch.tsx`) loads the town and opens the doors;
+it is hidden on devices that would run it badly (`?town=1` shows it anyway). `html.town-on` is the switch for all styles and drawing. A reload goes back to green.
+
 ## Rules
 
 - Everything is made in code from card shapes: no models or downloaded textures. Colours come from `C` in `kit.ts` (the logo's four plus support).

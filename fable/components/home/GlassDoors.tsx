@@ -7,6 +7,7 @@ import { sunNow } from '@/lib/sun';
  * Each panel turns on its upright axis (a little under the pointer, all the way as the page scrolls) and the town shows through the gaps.
  * One full-screen shader, no library. Draws only while on screen. The light follows the sun over Ludhiana (lib/sun.ts).
  * It writes --o (0 shut, 1 open) on its section, and data-open on the ride once the town can be seen.
+ * Until the visitor chooses the town (html.town-on) the doors stay shut: the panels still turn, with only light behind them.
  * With motion off it is one still picture that scrolls away; without WebGL the CSS background fades instead.
  */
 const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -69,7 +70,7 @@ export default function GlassDoors() {
     const at: Record<string, WebGLUniformLocation | null> = {};
     if (gl && pr) for (const n of ['R', 'T', 'G', 'O', 'N', 'H', 'M', 'F', 'C1', 'C2']) at[n] = gl.getUniformLocation(pr, n);
 
-    let glow = 1, raf = 0, on = false, o = -1, hover = 0, over = 0, wasOpen = false;
+    let glow = 1, raf = 0, on = false, o = -1, hover = 0, over = 0, wasOpen = false, drawn = 0;
     const t0 = performance.now(), m = { x: FX, y: FY, tx: FX, ty: FY };
     const sun = () => { if (!gl || !pr) return; const s = sunNow(); gl.uniform3fv(at.C1, s.c1); gl.uniform3fv(at.C2, s.c2); gl.uniform2f(at.F, FX, FY + s.lift); glow = s.glow; };
     const size = () => {
@@ -82,14 +83,16 @@ export default function GlassDoors() {
     const draw = (now: number) => {
       raf = 0;
       const live = motion(), t = live ? (now - t0) / 1000 : 4, r = host.getBoundingClientRect();
-      const want = live ? Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) : 0;
+      const town = root.classList.contains('town-on'), want = live && town ? Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) : 0;
       o = o < 0 || !live || Math.abs(want - o) < 0.0005 ? want : o + (want - o) * 0.16;
       host.style.setProperty('--o', o.toFixed(4));
-      ride.toggleAttribute('data-open', !live || o > 0.88);
+      ride.toggleAttribute('data-open', town && (!live || o > 0.88));
       host.toggleAttribute('data-away', o > 0.4);
       ride.toggleAttribute('data-shut', live && o < 0.002 && hover < 0.01 && !over); // Town.tsx rests while nothing of it shows
       m.x += (m.tx - m.x) * 0.09; m.y += (m.ty - m.y) * 0.09; hover += ((live ? over : 0) - hover) * 0.07;
-      const open = o >= 0.78;
+      const open = o >= 0.78, rest = live && !over && hover < 0.01 && o === want && t > 2;
+      if (rest && now - drawn < 48) { if (on) raf = requestAnimationFrame(draw); return; } // only the slow drift of the light: 20 pictures a second is enough
+      drawn = now;
       if (gl && pr && !(open && wasOpen)) { // fully open: the last picture is empty, nothing more to draw
         gl.uniform1f(at.T, t + 20); gl.uniform1f(at.G, glow * (live ? 1 - Math.pow(1 - Math.min(1, t / 1.8), 3) : 1));
         gl.uniform1f(at.O, Math.min(1, o / 0.78)); gl.uniform1f(at.H, hover); gl.uniform2f(at.M, m.x, m.y);

@@ -49,7 +49,7 @@ export default function Town({ views }: { views: Record<string, Aim> }) {
       if (!home) { aim.u += Math.min(0.03, (scrollY / Math.max(1, document.body.scrollHeight - vh)) * 0.03); aim.shift = narrow ? [0, -0.3] : [0.2, 0]; }
       e.aim.u = aim.u; e.aim.rise = aim.rise ?? 0; e.aim.front = aim.front; e.aim.shot = aim.shot; e.aim.shift = aim.shift ?? [0, 0];
     };
-    const looking = () => [...document.querySelectorAll('[data-view]')].some((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    const looking = () => root.classList.contains('town-on') && [...document.querySelectorAll('[data-view]')].some((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
     const paint = (time: number) => {
       raf = 0; if (dead || !engine.current) return;
       const still = !root.classList.contains('motion'), dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016); last = time;
@@ -67,19 +67,24 @@ export default function Town({ views }: { views: Record<string, Aim> }) {
     const point = (ev: PointerEvent) => { if (ev.pointerType === 'mouse') engine.current?.point((ev.clientX / innerWidth) * 2 - 1, (ev.clientY / innerHeight) * 2 - 1); };
     const ring = () => engine.current?.ring();
 
-    (async () => {
+    // Loaded only when a visitor asks for the town (TownSwitch.tsx). Asked again later, it is already here.
+    let asked = false;
+    const load = async () => {
+      if (asked) { if (engine.current) dispatchEvent(new Event('town:ready')); return; }
+      asked = true;
       try {
         const { createTown } = await import('@/lib/town/scene');
         if (dead) return;
         const e = await createTown(cv, getComputedStyle(root).getPropertyValue('--font-anek').split(',')[0] || 'sans-serif');
         if (dead) return e.dispose();
-        engine.current = e; size(); setReady(true);
+        engine.current = e; size(); setReady(true); dispatchEvent(new Event('town:ready'));
         if (process.env.NODE_ENV !== 'production') (window as unknown as { town: Engine }).town = e;
-      } catch (err) { console.warn('[town] not drawn:', err); }
-    })();
+      } catch (err) { console.warn('[town] not drawn:', err); asked = false; dispatchEvent(new Event('town:fail')); }
+    };
+    addEventListener('town:open', load);
     addEventListener('resize', size); addEventListener('scroll', wake, { passive: true }); addEventListener('motionchange', wake); addEventListener('pointermove', point, { passive: true }); addEventListener('town:bell', ring);
     document.addEventListener('visibilitychange', vis);
-    return () => { dead = true; cancelAnimationFrame(raf); engine.current?.dispose(); engine.current = null; removeEventListener('resize', size); removeEventListener('scroll', wake); removeEventListener('motionchange', wake); removeEventListener('pointermove', point); removeEventListener('town:bell', ring); document.removeEventListener('visibilitychange', vis); };
+    return () => { dead = true; removeEventListener('town:open', load); cancelAnimationFrame(raf); engine.current?.dispose(); engine.current = null; removeEventListener('resize', size); removeEventListener('scroll', wake); removeEventListener('motionchange', wake); removeEventListener('pointermove', point); removeEventListener('town:bell', ring); document.removeEventListener('visibilitychange', vis); };
   }, [views]);
 
   // With motion off a page change needs one new picture; with motion on the loop is already running.

@@ -137,9 +137,21 @@ html:not(.motion) .rd-ch { min-height: 0; padding: 60px 0; display: block; } htm
 .gl .rd-lead { color: #d3e6e1; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); max-width: 46ch; } .gl .rd-skip { color: #fff; }
 .gl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; } .gl :focus-visible { outline-color: #ffc233; }
 .gl[data-away] { pointer-events: none; } .gl[data-away] .gl-in { visibility: hidden; }
-.motion .gl { height: 260svh; margin-bottom: -100svh; } .motion .gl-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.motion.town-on .gl { height: 260svh; margin-bottom: -100svh; } .motion.town-on .gl-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
 .motion .gl :is(.rd-lead, .acts) { animation: pg .8s ease-out .8s both; }
 .motion .ride:not([data-open]) .rd-open :is(.w > span, .rd-lead, .acts) { animation: none; opacity: 0; }
 .motion .ride[data-open] .rd-open :is(.rd-lead, .acts) { animation-delay: .5s; }
 @media (max-width: 640px) { .gl .rd-skip { padding-left: 0; } }
 .rd-map { transition: opacity .4s; } .motion .ride:not([data-open]) .rd-map { opacity: 0; visibility: hidden; }
+
+/* ── Green by default. The town shows only when the visitor asks for it (html.town-on, components/town/TownSwitch.tsx) ── */
+html:not(.town-on) body { background: #0b3a37; } html:not(.town-on) .town { opacity: 0; visibility: hidden; transition: none; }
+html:not(.town-on) .ride > :not(.gl) { display: none; }
+html:not(.town-on) .gl-pin { background: radial-gradient(40% 70% at 74% 45%, #ffe2a1, #7fd6b4 45%, #1d6b5c 100%); } /* the light the panels turn to show */
+html:not(.town-on) .street { background: linear-gradient(90deg, rgba(5, 39, 37, .55), transparent 70%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 13px, rgba(0, 0, 0, .24) 28px), radial-gradient(44% 80% at 76% 60%, #7fc3a0, #1f7a68 45%, transparent 80%), #07312e; }
+.btn[disabled] { opacity: .75; cursor: progress; }
+.rd-leave { position: fixed; left: 22px; bottom: 22px; z-index: 4; min-height: 44px; padding: 2px 18px 0; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font: 700 .95rem/1 var(--font-sans); cursor: pointer; box-shadow: 0 8px 18px -6px rgba(6, 32, 34, .5); }
+.motion .ride:not([data-open]) .rd-leave { display: none; }
+@media (max-width: 1080px) { .rd-leave { left: 12px; bottom: auto; top: 90px; } }
+.gl .rd-skip { padding-inline: 10px; }
+.gl-pin::before { background: linear-gradient(90deg, rgba(5, 39, 37, .6), transparent 65%), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 13px, rgba(0, 0, 0, .24) 28px), radial-gradient(44% 80% at 76% 60%, #7fc3a0, #1f7a68 45%, transparent 80%), #07312e; } /* the same wall without WebGL */
