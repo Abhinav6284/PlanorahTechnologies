@@ -53,7 +53,7 @@ export default function Town({ views }: { views: Record<string, Aim> }) {
     const paint = (time: number) => {
       raf = 0; if (dead || !engine.current) return;
       const still = !root.classList.contains('motion'), dt = Math.min(0.05, last ? (time - last) / 1000 : 0.016); last = time;
-      if (looking()) {
+      if (looking() && (first || still || !document.querySelector('.ride[data-shut]'))) {
         aimNow();
         if (first || still) { engine.current.jump(); first = false; }
         engine.current.frame(still ? 0 : dt);

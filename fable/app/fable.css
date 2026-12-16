@@ -63,7 +63,7 @@ html .hd .hd-alt { --fg: var(--ink) !important; box-shadow: none !important; } .
 /* ── The ride ── */
 .ride { position: relative; }
 .rd-open { min-height: 128svh; padding-top: clamp(120px, 19vh, 210px); }
-.rd-open h1 { font-size: clamp(3.5rem, 1rem + 9.4vw, 10.4rem); line-height: .82; max-width: 8.6ch; letter-spacing: -.04em; font-variation-settings: 'wdth' 92; color: var(--ink); margin: 0 0 24px; text-wrap: initial; }
+.rd-open h2 { font-size: clamp(3.5rem, 1rem + 9.4vw, 10.4rem); line-height: .82; max-width: 8.6ch; letter-spacing: -.04em; font-variation-settings: 'wdth' 92; color: var(--ink); margin: 0 0 24px; text-wrap: initial; }
 .rd-lead { font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); line-height: 1.32; font-weight: 500; max-width: 34ch; }
 .rd-open .rd-lead { color: var(--ink); } .rd-open .acts, .rd-end .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 .rd-skip { color: var(--ink); font-weight: 600; text-underline-offset: .25em; padding: 12px 8px; }
@@ -114,7 +114,7 @@ html .hd .hd-alt { --fg: var(--ink) !important; box-shadow: none !important; } .
 @media (max-width: 819px) {
   :root { --header-h: 84px; }
   .street { min-height: 96svh; } .street--close { min-height: 92svh; } .street { padding-bottom: 92px; }
-  .rd-open { padding-top: 112px; min-height: 120svh; } .rd-open h1 { font-size: clamp(3.6rem, 18.4vw, 6rem); }
+  .rd-open { padding-top: 112px; min-height: 120svh; } .rd-open h2 { font-size: clamp(3.6rem, 18.4vw, 6rem); }
   .rd-ch { min-height: 190vh; padding-top: 64vh; } .rd-ch > .wrap { top: auto; bottom: 84px; position: sticky; } .rd-ch { display: flex; align-items: flex-end; } .rd-ch > .wrap { padding-inline: 12px; width: 100%; }
   .card--story { padding: 18px 20px 10px; } .card--story .rd-time { margin-bottom: 4px; } .rd-real a { min-height: 40px; } .card--story h2 { font-size: 1.75rem; margin-bottom: 8px; } .card--story > p:not(.rd-time) { font-size: 1.04rem; } .card--story .rd-turn { font-size: 1.2rem !important; margin-top: 8px; } .rd-real { margin-top: 12px; padding-top: 10px; font-size: .98rem; } .rd-real ul { margin-top: 4px; }
   .rd-end > .wrap { align-items: end; padding-bottom: 110px; } .rd-end > .wrap > div { width: 100%; } .rd-end h2 { font-size: 2.3rem; }
@@ -125,3 +125,21 @@ html .hd .hd-alt { --fg: var(--ink) !important; box-shadow: none !important; } .
 html:not(.motion) .rd-ch { min-height: 0; padding: 60px 0; display: block; } html:not(.motion) .rd-ch > .wrap, html:not(.motion) .rd-end > .wrap { position: static; height: auto; } html:not(.motion) .rd-end { min-height: 0; padding: 80px 0 140px; } html:not(.motion) .rd-end > .wrap > div { padding: 32px; background: #fff; border-radius: 12px; } html:not(.motion) .rd-map { display: none; }
 @media (max-width: 1080px) { body { padding-bottom: 0; } .ft { padding-bottom: calc(90px + env(safe-area-inset-bottom)); } }
 .pg { overflow-x: clip; } /* cards lying flat in perspective are wider than the page; clip keeps sticky working */
+
+/* ── The glass doors: the opening, in front of the town ── */
+.gl { position: relative; z-index: 2; height: 100svh; min-height: 600px; color: #fff; --o: 0; }
+.gl-pin { position: relative; height: 100%; overflow: clip; display: flex; align-items: flex-end; padding: calc(var(--header-h) + 24px) 0 clamp(36px, 9vh, 96px); }
+.gl-pin::before { content: ''; position: absolute; inset: 0; opacity: calc(1 - var(--o) * 1.6); background: radial-gradient(44% 60% at 74% 44%, #4f9a80, transparent 75%), #052725; } /* until the glass is drawn, or where it cannot be */
+.is-glass .gl-pin::before { display: none; }
+.gl-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gl-in { position: relative; width: 100%; opacity: calc(1 - var(--o) * 3.4); transform: translateY(calc(var(--o) * -22vh)); }
+.gl h1 { font-size: clamp(3.1rem, 1.1rem + 6.9vw, 8.4rem); line-height: .9; max-width: 12.6ch; margin: 0 0 24px; color: #fff; letter-spacing: -.03em; font-variation-settings: 'wdth' 80; text-wrap: initial; }
+.gl .rd-lead { color: #d3e6e1; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); max-width: 46ch; } .gl .rd-skip { color: #fff; }
+.gl .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; } .gl :focus-visible { outline-color: #ffc233; }
+.gl[data-away] { pointer-events: none; } .gl[data-away] .gl-in { visibility: hidden; }
+.motion .gl { height: 260svh; margin-bottom: -100svh; } .motion .gl-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.motion .gl :is(.rd-lead, .acts) { animation: pg .8s ease-out .8s both; }
+.motion .ride:not([data-open]) .rd-open :is(.w > span, .rd-lead, .acts) { animation: none; opacity: 0; }
+.motion .ride[data-open] .rd-open :is(.rd-lead, .acts) { animation-delay: .5s; }
+@media (max-width: 640px) { .gl .rd-skip { padding-left: 0; } }
+.rd-map { transition: opacity .4s; } .motion .ride:not([data-open]) .rd-map { opacity: 0; visibility: hidden; }

@@ -20,6 +20,7 @@ poor thing to run one on."
 | Bicycle and rider | `lib/town/rider.ts` |
 | Sky, light, sea, land, camera; `SHOTS` and `DAY` are the tables to edit | `lib/town/scene.ts` |
 | Which street each page looks at | `lib/town/views.ts` |
+| The opening: green glass panels that turn under the pointer and open onto the town as you scroll | `components/home/GlassDoors.tsx`, `.gl` in `app/fable.css` |
 | The canvas behind every page, and scroll to ride | `components/town/Town.tsx`; the small map and bell `RideMap.tsx` |
 | The story text | `lib/content/fable.ts` |
 | Look | `app/fable.css`, on top of `app/globals.css` |
@@ -36,7 +37,7 @@ poor thing to run one on."
 - Type: Anek (Ek Type, Mumbai), one variable family for Latin and Gurmukhi. Headlines are 800 weight, slightly narrow.
 - Things stand up from a hinge at the bottom with a small spring (`--up`): words, cards, pictures, houses. Nothing else bounces.
 - Words sit on white cards in front of the town, never straight on it, except the opening and the moral.
-- No rib strips, no threads, no glass: turned down by the owner on the other site.
+- Fluted glass only in the opening (owner's request, 17 December 2026: the 3D effect first, then the town). No threads.
 - The town is fiction and the page says so. Services, prices and links are real and come from the shared content files.
 
 ## Without motion or WebGL

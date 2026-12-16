@@ -5,6 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import Assessment from '@/components/Assessment';
 import Faq from '@/components/Faq';
 import InquiryForm from '@/components/InquiryForm';
+import GlassDoors from '@/components/home/GlassDoors';
 import Wall from '@/components/home/Wall';
 import { ProcessSteps, Words } from '@/components/Blocks';
 import RideMap from '@/components/town/RideMap';
@@ -38,14 +39,28 @@ export default function Home() {
 
       {/* The ride: the page scrolls, the bicycle in components/town/Town.tsx follows. data-stop says where in town each part happens. */}
       <div className="ride" data-view>
-        <section className="rd-open" data-stop="start" aria-labelledby="hero-h">
+        {/* Glass panels lit from behind. They turn under the pointer and swing open as you scroll: the town is behind them. */}
+        <section className="gl" aria-labelledby="hero-h">
+          <div className="gl-pin">
+            <GlassDoors />
+            <div className="wrap gl-in">
+              <h1 id="hero-h"><Words text="We build the technology your business runs on." /></h1>
+              <p className="rd-lead">Websites, business software, AI agents, automation, cloud, security and marketing. Designed, built and looked after by one team in Ludhiana.</p>
+              <div className="acts">
+                <Link className="btn" href="/contact/" data-quote data-event="hero_cta_click" data-label="primary">Get a quote</Link>
+                <a className="btn btn--paper" href="#town" data-event="hero_cta_click" data-label="open">Open the doors</a>
+                <a className="rd-skip" href="#services">Skip to services and prices</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="rd-open" id="town" data-stop="start" aria-labelledby="town-h">
           <div className="wrap">
-            <h1 id="hero-h"><Words text="The town that ran on paper" /></h1>
+            <h2 id="town-h"><Words text="The town that ran on paper" /></h2>
             <p className="rd-lead">A short fable about ordinary businesses, told by the company that builds their websites, software, AI and everything between.</p>
             <div className="acts">
-              <Link className="btn" href="/contact/" data-quote data-event="hero_cta_click" data-label="primary">Get a quote</Link>
-              <a className="btn btn--paper" href="#ch-web" data-event="hero_cta_click" data-label="secondary">Start the ride</a>
-              <a className="rd-skip" href="#services">Skip to services and prices</a>
+              <a className="btn" href="#ch-web" data-event="hero_cta_click" data-label="secondary">Start the ride</a>
             </div>
           </div>
         </section>
