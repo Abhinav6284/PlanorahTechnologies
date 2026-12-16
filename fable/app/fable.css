@@ -159,3 +159,10 @@ html:not(.town-on) .street { background: linear-gradient(90deg, rgba(5, 39, 37, 
 /* The shop sign and the bicycle, above the footer */
 .ft { padding-top: 0; } .ft-sign { display: block; margin-bottom: clamp(40px, 5vw, 72px); } .ft-sign img { display: block; width: 100%; height: clamp(340px, 41vw, 760px); object-fit: cover; object-position: 60% 100%; }
 @media (max-width: 819px) { .ft-sign img { height: clamp(320px, 88vw, 600px); object-position: 88% 100%; } }
+
+/* Offer to turn the effects on when the device has animations off. Under the header, clear of the cookie note and the phone bar. */
+.mo-ask { position: fixed; z-index: 30; top: 88px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 8px 14px; width: max-content; max-width: calc(100vw - 24px); padding: 8px 10px 8px 20px; border-radius: 99px; background: #fff; color: var(--ink); box-shadow: 0 14px 34px -10px rgba(6, 32, 34, .55); }
+.mo-ask p { margin: 0; font-weight: 600; font-size: 1rem; } .mo-ask .btn { min-height: 44px; padding: 2px 18px 0; font-size: 1rem; }
+.mo-no { min-height: 44px; padding: 2px 10px 0; border: 0; background: none; color: var(--ink-2); font: 600 1rem/1 var(--font-sans); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 640px) { .mo-ask { flex-wrap: wrap; justify-content: center; border-radius: 20px; padding: 12px; } .mo-ask p { width: 100%; text-align: center; } }
+html:has(.menu:not([hidden])) .mo-ask { display: none; }

@@ -4,7 +4,11 @@ import { useEffect, useState } from 'react';
 /** Lets a visitor turn scroll motion on or off. The default follows the device's reduced-motion setting. */
 export default function MotionToggle() {
   const [on, setOn] = useState<boolean | null>(null);
-  useEffect(() => { setOn(document.documentElement.classList.contains('motion')); }, []);
+  useEffect(() => {
+    const read = () => setOn(document.documentElement.classList.contains('motion'));
+    read(); addEventListener('motionchange', read);
+    return () => removeEventListener('motionchange', read);
+  }, []);
   if (on === null) return null;
   const flip = () => {
     const next = !on;

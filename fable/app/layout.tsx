@@ -10,6 +10,7 @@ import SiteScripts from '@/components/SiteScripts';
 import Page from '@/components/Page';
 import Town from '@/components/town/Town';
 import { VIEWS } from '@/lib/town/views';
+import MotionAsk from '@/components/MotionAsk';
 import Consent from '@/components/Consent';
 import JsonLd from '@/components/JsonLd';
 import { organization, website } from '@/lib/seo';
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MobileBar />
         <QuoteDialog />
         <SiteScripts />
+        <MotionAsk />
         <Consent />
       </body>
     </html>
