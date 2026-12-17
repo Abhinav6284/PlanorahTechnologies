@@ -9,7 +9,7 @@ import { INSIGHTS } from '@/lib/content/insights';
 const info: PageInfo = {
   path: '/insights/',
   title: 'Insights: Practical Guides on Websites, CRM, Apps & Automation | Planorah',
-  description: 'Plain-language guides for business owners: what a website costs, whether you need an app, moving from Excel to a CRM, and getting found on Google Maps.',
+  description: 'Plain-language guides for business owners: what a website, CRM or app costs, SEO or Google Ads, WhatsApp for business, and getting found on Google.',
 };
 export const metadata: Metadata = pageMeta(info);
 

@@ -1,9 +1,13 @@
 /* ══════════════════════════════════════════════════════════════
    Analytics events. One function, one list of names, no personal data.
-   Events go to window.dataLayer (read by GTM, or by gtag when GA4 is configured).
+   With GTM the event goes to window.dataLayer. Without it, GA4 only hears gtag('event', ...): a plain
+   dataLayer object is ignored, so track() must call gtag. A sent inquiry is reported under Google's own
+   name, generate_lead: mark that, whatsapp_click and phone_click as key events and import them in Google Ads.
    Consent is handled in components/Consent.tsx: until a visitor accepts, Google
    Consent Mode keeps analytics_storage denied, so no analytics cookies are set.
    ══════════════════════════════════════════════════════════════ */
+import { GTM_ID } from './site';
+
 export type EventName =
   | 'hero_cta_click' | 'service_view' | 'service_cta_click' | 'whatsapp_click' | 'phone_click' | 'email_click'
   | 'assessment_started' | 'assessment_completed' | 'lead_form_started' | 'lead_form_submitted' | 'lead_form_error'
@@ -34,6 +38,7 @@ export function track(event: EventName, params?: Params) {
   if (typeof window === 'undefined') return;
   const clean = sanitize({ page_path: location.pathname, ...params });
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...clean });
+  if (GTM_ID || !window.gtag) window.dataLayer.push({ event, ...clean });
+  else window.gtag('event', event === 'lead_form_submitted' ? 'generate_lead' : event, clean);
   if (process.env.NODE_ENV !== 'production') console.debug('[track]', event, clean);
 }

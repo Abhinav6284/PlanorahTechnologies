@@ -14,14 +14,17 @@ import { GA_ID, GTM_ID } from '@/lib/site';
  *   off              - no banner, consent granted (only where no consent is legally required).
  */
 const MODE = process.env.NEXT_PUBLIC_CONSENT_MODE || 'banner';
-const KEY = 'pl_consent';
+const KEY = 'pl_consent_ads'; // a new key: the older choice (pl_consent) covered analytics only, so everyone is asked again
 
 /* The consent default is queued first by an inline script in app/layout.tsx, so updates always follow it. */
 function update(granted: boolean) {
   window.dataLayer = window.dataLayer || [];
   // gtag() expects the Arguments object, not an array
   // eslint-disable-next-line prefer-rest-params
-  (function gtag(..._a: unknown[]) { window.dataLayer!.push(arguments); })('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
+  (function gtag(..._a: unknown[]) { window.dataLayer!.push(arguments); })('consent', 'update', {
+    analytics_storage: granted ? 'granted' : 'denied', ad_storage: granted ? 'granted' : 'denied', ad_user_data: granted ? 'granted' : 'denied',
+    ad_personalization: 'denied', // we measure ads; we do not follow people around with them
+  });
 }
 
 export default function Consent() {
@@ -62,10 +65,10 @@ export default function Consent() {
         </Script>
       )}
       {ask && (
-        <div className="consent" role="region" aria-label="Analytics consent">
-          <p>We use analytics cookies to see which pages help visitors. No personal details are sent. <Link href="/privacy-policy/">Privacy policy</Link></p>
+        <div className="consent" role="region" aria-label="Cookie consent">
+          <p>We use cookies to see which pages and ads bring people here. Your name, number and message are never sent to Google. <Link href="/privacy-policy/">Privacy policy</Link></p>
           <div className="acts">
-            <button className="btn btn--dark" type="button" onClick={() => choose(true)}>Accept analytics</button>
+            <button className="btn btn--dark" type="button" onClick={() => choose(true)}>Accept cookies</button>
             <button className="btn btn--light" type="button" onClick={() => choose(false)}>Decline</button>
           </div>
         </div>

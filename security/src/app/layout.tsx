@@ -17,12 +17,14 @@ export const metadata: Metadata = {
     template: "%s · Planorah Security",
   },
   description: site.description,
+  alternates: { canonical: "./" }, // each page names its own address
   openGraph: {
     type: "website",
     siteName: site.name,
     title: "Planorah Security — Move fast. Stay protected.",
     description: site.description,
     locale: "en_IN",
+    images: [{ url: `${site.url}/img/og.jpg`, width: 1200, height: 630, alt: "Planorah Security: a locked fort gate with a Security sign" }],
   },
   twitter: { card: "summary_large_image" },
 };

@@ -31,6 +31,7 @@ export default function Privacy() {
           <p><b>Through the inquiry form and the “Get a quote” questions:</b> your name, your business name (optional), a phone number or email address, the service and options you selected, your message, and optionally a budget range and timeline. These reach our team as an email. With the inquiry we also record the page you sent it from, how you arrived at the site (for example the referring website or campaign tags in the link), your browser’s user agent, and a one-way hashed form of your IP address used only to limit abuse. If you completed the assessment on the home page, your four multiple-choice answers are included.</p>
           <p><b>Through the assessment:</b> your answers stay in your browser. Only the anonymous fact that the assessment was started or completed, and which recommendation was shown, is recorded as an analytics event, and only if you accept analytics.</p>
           <p><b>Through analytics, if you accept it:</b> Google Analytics records aggregate statistics such as pages viewed, approximate region, device type and how visitors arrived. Until you accept, analytics runs in a cookieless mode with storage denied. We never send your name, phone number, email or message to analytics.</p>
+          <p><b>Through our ads, if you accept cookies:</b> if you reached us by clicking a Google ad, Google Ads can record that the click led to an inquiry, a call or a WhatsApp tap, so we know which ads are worth paying for. We do not use it to show you ads on other sites.</p>
           <p><b>If you contact us directly</b> on WhatsApp, by phone or email, we hold whatever you choose to send.</p>
 
           <h2>How we use it</h2>
@@ -41,7 +42,7 @@ export default function Privacy() {
             <li>Our hosting provider, which serves the website and runs the inquiry service.</li>
             <li>Our database provider, which stores inquiries.</li>
             <li>A notification service we may use to alert our team about a new inquiry.</li>
-            <li>Google, for analytics if you accept it, and for email.</li>
+            <li>Google, for analytics and for measuring our ads if you accept it, and for email.</li>
             <li>WhatsApp (Meta), if you choose to message us there.</li>
           </ul>
           <p>We share information with anyone else only when you ask us to, or where the law requires it.</p>
@@ -53,7 +54,7 @@ export default function Privacy() {
           <p>The site is served over HTTPS. Inquiries are stored in access-controlled systems, and only the people who handle inquiries can read them. No system is perfectly secure; if an incident affected your information, we would tell you what happened and what we are doing about it.</p>
 
           <h2>Cookies and local storage</h2>
-          <p>Analytics cookies are set only after you accept them. The site also stores a few small values in your browser: your analytics choice, the page you first landed on and any campaign tags in the link (so an inquiry can be attributed), and an anonymous random identifier used only if we run an A/B test. None of these identify you.</p>
+          <p>Analytics and ad measurement cookies are set only after you accept them. The site also stores a few small values in your browser: your cookie choice, the page you first landed on and any campaign tags in the link (so an inquiry can be attributed), and an anonymous random identifier used only if we run an A/B test. None of these identify you.</p>
 
           <h2>Your rights</h2>
           <p>You can ask what we hold about you, ask us to correct it, or ask us to delete it, under India’s Digital Personal Data Protection Act, 2023. Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href={PHONE_HREF}>{PHONE}</a>. A single sentence is enough.</p>

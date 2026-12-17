@@ -38,7 +38,7 @@ if(m==='1'||(m!=='0'&&!matchMedia('(prefers-reduced-motion: reduce)').matches))d
 
 const CONSENT_DEFAULT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
-gtag('js',new Date());`;
+gtag('set','ads_data_redaction',true);gtag('js',new Date());`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ga = GA_ID;

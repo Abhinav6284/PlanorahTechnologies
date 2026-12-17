@@ -23,6 +23,9 @@ const SHORT: Record<string, string> = {
 };
 export const shortLine = (slug: string) => SHORT[slug];
 
+/** A few guides for the menu; the rest are one click away on /insights/. */
+const MENU_GUIDES = ['website-cost-ludhiana-punjab', 'how-to-choose-website-company-ludhiana', 'custom-crm-cost-india', 'mobile-app-cost-india', 'seo-or-google-ads-local-business'];
+
 export const MENUS: Menu[] = [
   {
     label: 'Services', match: '/services/', all: { href: '/services/', label: 'All services and prices' },
@@ -49,7 +52,7 @@ export const MENUS: Menu[] = [
   {
     label: 'Resources', match: '/insights/', all: { href: '/insights/', label: 'All guides' },
     groups: [
-      { title: 'Guides', items: INSIGHTS.map((a) => ({ href: `/insights/${a.slug}/`, label: a.title })) },
+      { title: 'Guides', items: INSIGHTS.filter((a) => MENU_GUIDES.includes(a.slug)).map((a) => ({ href: `/insights/${a.slug}/`, label: a.title })) },
       { title: 'Company', items: [
         { href: '/about/', label: 'About' }, { href: '/#process', label: 'How a project runs' },
         { href: '/contact/#faq', label: 'Questions and answers' }, { href: '/contact/', label: 'Contact' },

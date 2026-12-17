@@ -1,7 +1,9 @@
 /* ══════════════════════════════════════════════════════════════
-   INSIGHTS. Each article is its own page in app/insights/<slug>/page.tsx (its body is long-form
-   JSX). List it here too, so it appears on /insights/, in the sitemap and in related links.
+   INSIGHTS. The list behind /insights/, the sitemap and related links. The four guides below have their own
+   page in app/insights/<slug>/page.tsx; newer ones are written in articles.ts and added here by themselves.
    ══════════════════════════════════════════════════════════════ */
+import { ARTICLES, wordsIn } from './articles';
+
 export type Insight = { slug: string; title: string; summary: string; date: string; section: string; minutes: number; image: { src: string; alt: string; w: number; h: number }; services: string[] };
 
 export const INSIGHTS: Insight[] = [
@@ -33,4 +35,5 @@ export const INSIGHTS: Insight[] = [
     image: { src: '/assets/img/smartphone-with-navigation-map-app', alt: 'A smartphone showing a navigation map', w: 1600, h: 1200 },
     services: ['google-business-profile'],
   },
+  ...ARTICLES.map((a) => ({ slug: a.slug, title: a.title, summary: a.summary, date: a.date, section: a.section, minutes: Math.ceil(wordsIn(a) / 190), image: a.image, services: a.services })),
 ];

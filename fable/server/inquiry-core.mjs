@@ -92,7 +92,8 @@ function emailText(r) {
     ['WhatsApp', digits.length >= 10 && `https://wa.me/${digits.length === 10 ? '91' + digits : digits}`],
     ['Budget', r.budget], ['Timeline', r.timeline],
   ];
-  const from = r.attribution?.first?.utm_source || r.attribution?.first?.referrer;
+  const t = r.attribution?.last?.gclid ? r.attribution.last : r.attribution?.first;
+  const from = t?.gclid ? `Google Ads${t.utm_campaign ? `, ${t.utm_campaign}` : ''}` : t?.utm_source || t?.referrer;
   return [
     ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
     '', 'What they told us', r.requirement, ...(r.assessment ? ['', r.assessment] : []),
