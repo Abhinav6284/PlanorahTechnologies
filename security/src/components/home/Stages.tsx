@@ -40,7 +40,7 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
       <div className="grid lg:min-h-[88svh] lg:grid-cols-2">
         {/* The plate: the product, cropped square */}
         <div className="flex flex-col justify-center p-5 md:p-10">
-          <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-slate">
+          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-teal">
             {stages.map((st, k) => (
               <div
                 key={st.tab}
@@ -71,8 +71,8 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
                   aria-selected={k === i}
                   aria-controls="stage-panel"
                   onClick={() => setI(k)}
-                  className={`t-lead pb-1 transition-colors duration-200 ${
-                    k === i ? "text-accent-ink" : "text-ink-2 hover:text-ink"
+                  className={`t-lead border-b-4 pb-1 font-bold transition-colors duration-200 ${
+                    k === i ? "border-accent text-ink" : "border-transparent text-ink-2 hover:text-ink"
                   }`}
                 >
                   {st.tab}
@@ -82,7 +82,7 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
           </div>
 
           <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${i}`} key={s.tab} className="rise">
-            <h3 className="t-heading">{s.title}</h3>
+            <h3 className="heading text-[clamp(1.8rem,1.3rem+1.5vw,2.6rem)]">{s.title}</h3>
             <p className="t-body mt-6 max-w-[42ch] text-ink-2">{s.body}</p>
             <ul className="mt-10 space-y-6">
               {s.slugs.map((slug) => {
@@ -90,7 +90,7 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
                 return (
                   <li key={slug}>
                     <Link href={`/solutions/${slug}`} className="group/btn block max-w-[46ch]">
-                      <span className="t-lead inline-flex items-center gap-2 font-[520] text-ink transition-colors group-hover/btn:text-accent-ink">
+                      <span className="t-lead inline-flex items-center gap-2 font-bold text-ink transition-colors group-hover/btn:text-accent-ink">
                         {sol.title} <Arrow />
                       </span>
                       <span className="t-body mt-1 block text-ink-2">
@@ -106,13 +106,13 @@ export function Stages({ plates }: { plates: [ReactNode, ReactNode, ReactNode] }
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Link
               href="/solutions"
-              className="group/btn flex h-[72px] items-center justify-between rounded-lg bg-paper px-6 text-[16px] font-[560] text-gunmetal transition-colors hover:bg-silver"
+              className="group/btn flex h-[72px] items-center justify-between rounded-2xl bg-deep px-6 text-[18px] font-bold text-white transition-colors hover:bg-teal"
             >
               See all six solutions <Arrow />
             </Link>
             <Link
               href="/contact"
-              className="group/btn flex h-[72px] items-center justify-between rounded-lg bg-surface-2 px-6 text-[16px] font-[560] text-ink transition-colors hover:bg-surface-3"
+              className="group/btn flex h-[72px] items-center justify-between rounded-2xl bg-surface-2 px-6 text-[18px] font-bold text-ink transition-colors hover:bg-surface-3"
             >
               Book a consultation <Arrow />
             </Link>

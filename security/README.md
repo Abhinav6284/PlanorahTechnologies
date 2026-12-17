@@ -4,7 +4,7 @@ Marketing site for Planorah Security, an initiative by Planorah Technologies.
 Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS v4 · Framer Motion. A static export served at
 **https://www.planorahtechnologies.com/security/** (`basePath: "/security"` in `next.config.ts`).
 
-You normally don't deploy this folder on its own: `npm run build` in `../web` builds it and copies `out/` into the
+You normally don't deploy this folder on its own: `npm run build` in `../fable` builds it and copies `out/` into the
 main site's `out/security/`. Links inside this app go through `next/link`, which adds `/security` automatically;
 plain `<a href>` links do not, so use them only for addresses outside this app (such as `/` for the main site).
 
@@ -20,10 +20,12 @@ npm run build      # writes out/ (static)
 
 | To change | Edit |
 |---|---|
-| Colours, type, glow and grain utilities | `src/app/globals.css` (`@theme` tokens) |
+| Colours and type (same look as `../fable`) | `src/app/globals.css`: light tokens by default, `.on-dark` / `.on-light` switch a block |
+| The glass wall that closes on the gate | `src/components/GlassWall.tsx`, pictures in `public/img/` |
+| Animation choice (shared with the main site), phone bar | `src/components/Effects.tsx` |
 | Email, phone, address, domain, nav, the six services | `src/lib/site.ts` |
-| Its pages in the main sitemap | `../web/app/sitemap.ts` |
-| Homepage sections | `src/components/sections/*` |
+| Its pages in the main sitemap | `../fable/app/sitemap.ts` |
+| Homepage sections | `src/components/home/*` |
 | The hero product visual (three switchable views) | `src/components/HeroVisual.tsx` |
 | Data map and erasure-flow interface fragments | `src/components/Fragments.tsx` |
 | DPDP timeline (positions are proportional to real dates) | `src/components/DpdpTimeline.tsx` |
@@ -32,6 +34,8 @@ npm run build      # writes out/ (static)
 
 ## Before launch
 
+- Fill in `entityType` and `gstin` in `src/lib/site.ts`; the footer leaves them out while they are empty. Confirm the
+  contact mailbox (`CONTACT_EMAIL`) and the privacy contact (`PRIVACY_EMAIL`).
 - The contact form and readiness check open the visitor's email app (`mailto:`). Wire them to a form
   backend or booking tool (Cal.com, etc.) if you want submissions captured on the server.
 - Sample content to confirm: engagement lengths, "free 30-minute consultation", the four-week assessment

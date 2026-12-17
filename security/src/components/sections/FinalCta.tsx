@@ -1,6 +1,5 @@
 import { Button } from "../ui/Button";
 import { Reveal, RevealItem } from "../ui/Reveal";
-import { LogoMark } from "../Logo";
 
 export function FinalCta({
   title = "Your next release should be built on trust.",
@@ -10,29 +9,19 @@ export function FinalCta({
   body?: string;
 }) {
   return (
-    <section className="grain relative overflow-hidden py-28 md:py-40" aria-labelledby="cta-title">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.13),rgb(242_154_116/0.05)_60%,transparent)]"
-      />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-40" />
-      <Reveal className="frame relative flex flex-col items-center text-center">
-        <RevealItem>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-2 text-ink shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_0_40px_-6px_rgb(239_131_84/0.45)]">
-            <LogoMark className="h-6 w-6" />
-          </span>
-        </RevealItem>
-        <RevealItem as="h2" className="display mt-10 text-[clamp(2.25rem,6vw,5.2rem)] md:max-w-[15ch] text-ink">
+    <section className="wall on-dark py-28 md:py-40" aria-labelledby="cta-title">
+      <Reveal className="frame">
+        <RevealItem as="h2" className="display max-w-[15ch] text-[clamp(2.7rem,1.2rem+5.6vw,6.6rem)] text-ink">
           <span id="cta-title">{title}</span>
         </RevealItem>
-        <RevealItem as="p" className="mt-6 max-w-lg text-[17px] leading-relaxed text-ink-2 md:text-[18px]">
+        <RevealItem as="p" className="t-lead mt-7 max-w-[40ch] text-ink">
           {body}
         </RevealItem>
-        <RevealItem className="mt-10 flex flex-wrap justify-center gap-3">
+        <RevealItem className="mt-9 flex flex-wrap gap-3">
           <Button href="/contact" arrow>
-            Book a Free Consultation
+            Book a free consultation
           </Button>
-          <Button href="/readiness-check" variant="secondary">
+          <Button href="/readiness-check" variant="secondary" className="bg-white! text-[#12302e]! hover:bg-[#eaf4f1]!">
             Take the readiness check
           </Button>
         </RevealItem>

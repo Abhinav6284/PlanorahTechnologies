@@ -45,7 +45,7 @@ export default function TeamPage() {
             {disciplines.map((d) => (
               <RevealItem key={d.t} className="border-t border-line py-8">
                 <h3 className="text-[20px] font-[540] tracking-[-0.025em] text-ink">{d.t}</h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-ink-2">{d.d}</p>
+                <p className="mt-3 text-[17px] leading-[1.65] text-ink-2">{d.d}</p>
               </RevealItem>
             ))}
           </Reveal>
@@ -64,7 +64,7 @@ export default function TeamPage() {
             </p>
             <a
               href={`mailto:${site.email}?subject=${encodeURIComponent("Working with Planorah Security")}`}
-              className="mt-5 inline-block text-[15px] text-ink underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70"
+              className="mt-5 inline-block text-[16px] text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-ink/80"
             >
               {site.email}
             </a>

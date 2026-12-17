@@ -52,7 +52,7 @@ export function SolutionsIndex() {
                     <span
                       aria-hidden="true"
                       className={`h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                        on ? "bg-accent shadow-[0_0_14px_rgb(239_131_84/0.9)]" : "bg-white/10"
+                        on ? "bg-accent shadow-[0_0_14px_rgb(255_106_19/0.9)]" : "bg-ink/10"
                       }`}
                     />
                   </button>
@@ -80,7 +80,7 @@ export function SolutionsIndex() {
               id="svc-panel"
               role="tabpanel"
               aria-labelledby={`svc-tab-${s.slug}`}
-              className="relative sticky top-32 overflow-hidden rounded-2xl bg-surface p-8 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]"
+              className="relative sticky top-32 overflow-hidden rounded-2xl bg-surface p-8 shadow-[inset_0_0_0_1px_var(--color-line)]"
             >
               <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
               <AnimatePresence mode="wait">
@@ -112,16 +112,16 @@ function Detail({ svc, compact }: { svc: (typeof services)[number]; compact?: bo
   return (
     <div className={compact ? "pb-7" : ""}>
       {!compact && <h3 className="text-[22px] font-[540] tracking-[-0.025em] text-ink">{svc.title}</h3>}
-      <p className={`${compact ? "" : "mt-4"} text-[16px] leading-[1.65] text-ink-2`}>{svc.summary}</p>
+      <p className={`${compact ? "" : "mt-4"} text-[17px] leading-[1.65] text-ink-2`}>{svc.summary}</p>
       <ul className="mt-6 space-y-2.5">
         {svc.deliverables.map((d) => (
-          <li key={d} className="flex items-start gap-3 text-[15px] text-ink">
+          <li key={d} className="flex items-start gap-3 text-[16px] text-ink">
             <Check />
             {d}
           </li>
         ))}
       </ul>
-      <div className="mt-7 flex items-center justify-between gap-4 border-t border-line pt-5 text-[14px]">
+      <div className="mt-7 flex items-center justify-between gap-4 border-t border-line pt-5 text-[16px]">
         <span className="text-ink-3">
           Typical length <span className="text-ink-2">{svc.duration}</span>
         </span>

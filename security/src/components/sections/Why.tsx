@@ -24,8 +24,8 @@ export function Why() {
         </Reveal>
 
         <Reveal className="mt-16 md:mt-20" stagger={0.05}>
-          <div role="table" aria-label="Typical compliance consultancy compared with Planorah Security" className="text-[15px]">
-            <div role="row" className="grid grid-cols-[1fr_1fr] gap-6 pb-4 text-[13px] text-ink-4 md:grid-cols-[0.8fr_1fr_1fr]">
+          <div role="table" aria-label="Typical compliance consultancy compared with Planorah Security" className="text-[16px]">
+            <div role="row" className="grid grid-cols-[1fr_1fr] gap-6 pb-4 text-[16px] text-ink-4 md:grid-cols-[0.8fr_1fr_1fr]">
               <span role="columnheader" className="hidden md:block">
                 <span className="sr-only">Aspect</span>
               </span>
@@ -38,10 +38,10 @@ export function Why() {
             {rows.map((r) => (
               <RevealItem key={r.label} y={10}>
                 <div role="row" className="grid grid-cols-[1fr_1fr] gap-x-6 gap-y-2 border-t border-line py-5 md:grid-cols-[0.8fr_1fr_1fr] md:py-6">
-                  <span role="rowheader" className="col-span-2 text-[13px] text-ink-3 md:col-span-1 md:text-[15px]">
+                  <span role="rowheader" className="col-span-2 text-[16px] text-ink-3 md:col-span-1 md:text-[16px]">
                     {r.label}
                   </span>
-                  <span role="cell" className="text-ink-4 line-through decoration-white/10 md:no-underline">
+                  <span role="cell" className="text-ink-4 line-through decoration-ink/20 md:no-underline">
                     {r.them}
                   </span>
                   <span role="cell" className="text-ink">

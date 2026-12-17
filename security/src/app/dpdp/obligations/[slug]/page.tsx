@@ -42,7 +42,7 @@ export default async function ObligationPage({ params }: { params: Promise<{ slu
         title={o.title}
         intro={o.short}
         meta={
-          <span className="inline-flex rounded-full bg-accent/15 px-3 py-1 text-[13px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.3)]">
+          <span className="inline-flex rounded-full bg-accent/15 px-3 py-1 text-[16px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(255_106_19/0.3)]">
             {o.ref}
           </span>
         }
@@ -65,7 +65,7 @@ export default async function ObligationPage({ params }: { params: Promise<{ slu
             <RevealItem as="h2" className="heading scroll-mt-28 text-[clamp(2rem,3.8vw,3.2rem)] text-ink">
               <span id="law">What the law says.</span>
             </RevealItem>
-            <RevealItem as="p" className="mt-5 text-[14px] leading-relaxed text-ink-3">
+            <RevealItem as="p" className="mt-5 text-[17px] leading-relaxed text-ink-3">
               Summarised from {o.ref} of the DPDP Act, 2023 and DPDP Rules, 2025.
             </RevealItem>
           </Reveal>
@@ -89,22 +89,22 @@ export default async function ObligationPage({ params }: { params: Promise<{ slu
               {o.meaning}
             </RevealItem>
           </Reveal>
-          <Reveal className="md:col-span-6 md:col-start-7">
+          <Reveal className="min-w-0 md:col-span-6 md:col-start-7">
             <RevealItem>
               {o.code ? (
                 <CodeBlock {...o.code} />
               ) : (
-                <div className="rounded-2xl bg-surface p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]">
-                  <p className="text-[13px] text-ink-3">Related obligations</p>
+                <div className="rounded-2xl bg-surface p-7 shadow-[inset_0_0_0_1px_var(--color-line)]">
+                  <p className="text-[16px] text-ink-3">Related obligations</p>
                   <ul className="mt-3">
                     {obligations
                       .filter((x) => x.slug !== o.slug)
                       .slice(0, 4)
                       .map((x) => (
                         <li key={x.slug}>
-                          <Link href={`/dpdp/obligations/${x.slug}`} className="group flex items-center justify-between border-t border-line py-3 text-[15px] text-ink-2 transition-colors hover:text-ink">
+                          <Link href={`/dpdp/obligations/${x.slug}`} className="group flex items-center justify-between border-t border-line py-3 text-[16px] text-ink-2 transition-colors hover:text-ink">
                             {x.title}
-                            <span className="text-[12.5px] text-ink-3">{x.ref}</span>
+                            <span className="text-[16px] text-ink-3">{x.ref}</span>
                           </Link>
                         </li>
                       ))}
@@ -159,7 +159,7 @@ export default async function ObligationPage({ params }: { params: Promise<{ slu
                 .map((s) => ({ href: `/solutions/${s.slug}`, title: s.title, meta: s.duration, d: s.short }))}
             />
           </div>
-          <p className="mt-10 text-[13px] text-ink-4">
+          <p className="mt-10 text-[16px] text-ink-4">
             General information, not legal advice. Confirm obligations against the official Gazette text of the Act and Rules.
           </p>
         </div>

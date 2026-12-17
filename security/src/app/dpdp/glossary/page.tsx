@@ -24,12 +24,12 @@ export default function GlossaryPage() {
               {glossary.map((t) => (
                 <RevealItem key={t.t} className="border-t border-line py-8">
                   <dt className="text-[20px] font-[540] tracking-[-0.025em] text-ink">{t.t}</dt>
-                  <dd className="mt-3 text-[16px] leading-[1.65] text-ink-2">{t.d}</dd>
+                  <dd className="mt-3 text-[17px] leading-[1.65] text-ink-2">{t.d}</dd>
                 </RevealItem>
               ))}
             </dl>
           </Reveal>
-          <p className="mt-10 text-[13px] text-ink-4">General information, not legal advice.</p>
+          <p className="mt-10 text-[16px] text-ink-4">General information, not legal advice.</p>
         </div>
       </section>
       <FinalCta />

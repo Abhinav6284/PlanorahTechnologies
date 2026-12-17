@@ -49,10 +49,10 @@ export default function SolutionsPage() {
                       {s.title}
                     </Link>
                   </RevealItem>
-                  <RevealItem as="p" className="mt-4 text-[16px] leading-relaxed text-ink-3">
+                  <RevealItem as="p" className="mt-4 text-[17px] leading-relaxed text-ink-3">
                     {s.short}
                   </RevealItem>
-                  <RevealItem as="p" className="mt-6 text-[14px] text-ink-3">
+                  <RevealItem as="p" className="mt-6 text-[16px] text-ink-3">
                     Typical length <span className="text-ink-2">{s.duration}</span>
                   </RevealItem>
                 </div>
@@ -63,20 +63,20 @@ export default function SolutionsPage() {
                   <RevealItem>
                     <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                       {s.deliverables.map((d) => (
-                        <li key={d} className="flex items-start gap-3 text-[15px] text-ink-2">
+                        <li key={d} className="flex items-start gap-3 text-[16px] text-ink-2">
                           <Check />
                           {d}
                         </li>
                       ))}
                     </ul>
                   </RevealItem>
-                  <RevealItem as="p" className="mt-8 rounded-xl bg-surface px-5 py-4 text-[15px] text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]">
+                  <RevealItem as="p" className="mt-8 rounded-xl bg-surface px-5 py-4 text-[16px] text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]">
                     <span className="text-ink">Outcome.</span> {s.outcome}
                   </RevealItem>
                   <RevealItem>
                     <Link
                       href={`/solutions/${s.slug}`}
-                      className="group mt-6 inline-flex items-center gap-1.5 text-[15px] text-ink-2 transition-colors hover:text-ink"
+                      className="group mt-6 inline-flex items-center gap-1.5 text-[16px] text-ink-2 transition-colors hover:text-ink"
                     >
                       Scope, process and FAQs
                       <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
@@ -116,14 +116,14 @@ export default function SolutionsPage() {
           <Reveal as="ol" className="mt-16 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-8" stagger={0.08}>
             {phases.map((p, i) => (
               <RevealItem as="li" key={p.t} className="relative pt-8">
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/[0.08]" />
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-ink/[0.08]" />
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${i === 0 ? "bg-accent shadow-[0_0_12px_rgb(239_131_84/0.9)]" : "bg-ink-3"}`}
+                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${i === 0 ? "bg-accent shadow-[0_0_12px_rgb(255_106_19/0.9)]" : "bg-ink-3"}`}
                 />
-                <p className="text-[13px] text-ink-3">{p.when}</p>
+                <p className="text-[16px] text-ink-3">{p.when}</p>
                 <h3 className="mt-2 text-[20px] font-[540] tracking-[-0.025em] text-ink">{p.t}</h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-ink-2">{p.d}</p>
+                <p className="mt-3 text-[17px] leading-[1.65] text-ink-2">{p.d}</p>
               </RevealItem>
             ))}
           </Reveal>

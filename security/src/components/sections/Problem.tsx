@@ -47,8 +47,8 @@ export function Problem() {
           {problems.map((p) => (
             <RevealItem as="li" key={p.title} className="border-t border-line py-9 first:border-t-0 first:pt-0 last:pb-0">
               <h3 className="text-[21px] font-[540] tracking-[-0.025em] text-ink">{p.title}</h3>
-              <p className="mt-3 text-[16px] leading-[1.65] text-ink-2">{p.body}</p>
-              <p className="mt-4 flex gap-3 text-[14.5px] leading-relaxed text-ink-3">
+              <p className="mt-3 text-[17px] leading-[1.65] text-ink-2">{p.body}</p>
+              <p className="mt-4 flex gap-3 text-[17px] leading-relaxed text-ink-3">
                 <span aria-hidden="true" className="mt-[9px] h-px w-5 shrink-0 bg-ink-4" />
                 {p.example}
               </p>

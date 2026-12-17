@@ -81,7 +81,7 @@ export const solutions: Solution[] = [
     entry: {
       title: "Readiness Sprint",
       length: "5 days",
-      price: "Fixed price from ₹<PRICE>",
+      price: "Fixed price",
       body: "External scan + code/database personal-data discovery + gap report with legal review.",
     },
   },

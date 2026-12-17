@@ -13,13 +13,13 @@ export default function ChecklistPage() {
     <>
       <PageHeader
         crumbs={[{ href: "/dpdp", label: "DPDP" }]}
-        title="The 90-day checklist."
+        title={<>The <span className="whitespace-nowrap">90-day</span> checklist.</>}
         intro="Fifteen steps that take most software teams to a defensible baseline in one quarter, alongside the roadmap. Tick them off as you go; your progress stays in this browser."
       />
       <section className="pb-24 md:pb-32" aria-label="Checklist">
         <div className="frame">
           <ChecklistBoard />
-          <p className="mt-10 text-[13px] text-ink-4">General information, not legal advice. Your obligations depend on your product and data.</p>
+          <p className="mt-10 text-[16px] text-ink-4">General information, not legal advice. Your obligations depend on your product and data.</p>
         </div>
       </section>
       <div className="no-print">

@@ -54,7 +54,7 @@ export function RevealItem({
     show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
   };
   return (
-    <Comp className={className} variants={variants}>
+    <Comp className={`reveal ${className ?? ""}`} variants={variants}>
       {children}
     </Comp>
   );

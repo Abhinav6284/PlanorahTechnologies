@@ -67,7 +67,7 @@ export const PRODUCTS: Product[] = [
     ],
     stack: 'Next.js, TypeScript, Tailwind CSS',
     shots: [
-      { src: '/assets/work/sec-home', widths: [800, 1400, 2000], w: 2880, h: 1720, alt: 'Planorah Security home page: “Move fast. Stay protected.” above a DPDP readiness dashboard' },
+      { src: '/assets/work/sec-home', widths: [800, 1400, 2000], w: 2880, h: 1720, alt: 'Planorah Security home page: “Move fast. Stay protected.” on a wall of green fluted glass, with days left until the DPDP deadline' },
     ],
   },
 ];

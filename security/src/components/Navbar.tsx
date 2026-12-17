@@ -11,7 +11,6 @@ import { menus, type Menu } from "./navMenus";
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -24,13 +23,6 @@ export function Navbar() {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setMenu(null), 140);
   };
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Close the menu when the route changes (adjusting state during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname);
@@ -49,17 +41,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 ${
-        scrolled || open
-          ? "bg-bg"
-          : "bg-transparent"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 pt-3.5 ${open ? "bg-bg" : "pointer-events-none"}`}
     >
-      <nav className="frame flex h-16 items-center justify-between" aria-label="Primary">
+      <nav className="pill pointer-events-auto relative flex h-[62px] items-center justify-between" aria-label="Primary">
         <Logo />
 
         <ul
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex xl:gap-1"
           onKeyDown={(e) => e.key === "Escape" && setMenu(null)}
         >
           {nav.map((item) => {
@@ -81,8 +69,8 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   aria-expanded={m ? isOpen : undefined}
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 ${
-                    active || isOpen ? "text-ink" : "text-ink-3 hover:text-ink"
+                  className={`inline-flex items-center gap-1 rounded-full px-3 pb-1.5 pt-2 text-[17px] font-semibold transition-colors duration-200 ${
+                    active || isOpen ? "bg-bg-2 text-ink" : "text-ink-2 hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -108,12 +96,12 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
             <Button href="/contact" size="sm">
-              Book a Consultation
+              Book a call
             </Button>
           </div>
           <button
             type="button"
-            className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:text-ink lg:hidden"
+            className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-full text-ink-2 transition-colors hover:text-ink lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -131,7 +119,7 @@ export function Navbar() {
           <motion.div
             id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "calc(100dvh - 4rem)" }}
+            animate={{ opacity: 1, height: "calc(100dvh - 76px)" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-y-auto lg:hidden"
@@ -147,7 +135,7 @@ export function Navbar() {
                   >
                     <Link
                       href={item.href}
-                      className="block border-b border-line py-4 text-2xl font-[520] tracking-[-0.03em] text-ink"
+                      className="block border-b border-line py-4 text-[28px] font-extrabold tracking-[-0.02em] text-ink"
                     >
                       {item.label}
                     </Link>
@@ -180,18 +168,17 @@ function MenuPanel({ m }: { m: Menu }) {
       className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
       style={{ width: m.width }}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-surface/95 p-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_24px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-50" />
+      <div className="relative overflow-hidden rounded-2xl bg-bg p-2 shadow-[0_24px_50px_-18px_rgb(6_32_34/0.5)]">
         <div className={`grid gap-1 ${m.columns.length > 1 ? "grid-cols-2" : ""}`}>
           {m.columns.map((c) => (
             <div key={c.title} className="p-2">
-              <p className="px-3 pb-2 pt-1 text-[12px] text-ink-4">{c.title}</p>
+              <p className="px-3 pb-2 pt-1 text-[16px] text-ink-4">{c.title}</p>
               <ul>
                 {c.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={`block rounded-lg px-3 transition-colors hover:bg-white/[0.05] ${c.compact ? "py-2" : "py-2.5"}`}>
-                      <span className="block text-[14px] text-ink">{l.label}</span>
-                      {l.d && <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-3">{l.d}</span>}
+                    <Link href={l.href} className={`block rounded-lg px-3 transition-colors hover:bg-ink/[0.05] ${c.compact ? "py-2" : "py-2.5"}`}>
+                      <span className="block text-[17px] font-semibold text-ink">{l.label}</span>
+                      {l.d && <span className="mt-0.5 block text-[17px] leading-snug text-ink-3">{l.d}</span>}
                     </Link>
                   </li>
                 ))}
@@ -201,7 +188,7 @@ function MenuPanel({ m }: { m: Menu }) {
         </div>
         <Link
           href={m.footer.href}
-          className="group mt-1 flex items-center justify-between rounded-xl bg-white/[0.03] px-5 py-3 text-[13.5px] text-ink-2 transition-colors hover:bg-white/[0.06] hover:text-ink"
+          className="group mt-1 flex items-center justify-between rounded-xl bg-ink/[0.03] px-5 py-3 text-[16px] text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink"
         >
           {m.footer.label}
           <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>

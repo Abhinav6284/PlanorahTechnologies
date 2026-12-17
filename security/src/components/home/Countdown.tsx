@@ -19,14 +19,16 @@ export function Countdown() {
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
   return (
-    <p className="t-body text-ink-2">
-      <span className="tabular font-[600] text-ink" suppressHydrationWarning>
-        {days} days
-      </span>{" "}
-      <span className="tabular text-ink-3" suppressHydrationWarning aria-hidden="true">
-        {clock}
-      </span>{" "}
-      until 13 May 2027, when most DPDP obligations apply.
-    </p>
+    <div className="lift on-light w-fit max-w-full">
+      <p className="fold t-body px-6 pb-5 pt-5 text-ink-2">
+        <span className="heading tabular block pr-10 text-[44px] text-ink" suppressHydrationWarning>
+          {days} days
+        </span>
+        <span className="tabular block font-semibold text-accent-ink" suppressHydrationWarning aria-hidden="true">
+          {clock}
+        </span>{" "}
+        until 13 May 2027, when most DPDP obligations apply.
+      </p>
+    </div>
   );
 }

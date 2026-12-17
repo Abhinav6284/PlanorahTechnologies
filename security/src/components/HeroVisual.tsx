@@ -64,12 +64,12 @@ export function HeroVisual() {
 
 function Window({ view, setView }: { view: View; setView: (v: View) => void }) {
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[18px] bg-[#24273A] text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_40px_120px_-40px_rgb(0_0_0/0.9)]">
+    <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[18px] on-dark bg-bg text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line),0_40px_120px_-40px_rgb(0_0_0/0.9)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light" />
       <TopBar />
       <div className="flex min-h-0 flex-1">
         <Sidebar view={view} setView={setView} />
-        <main className="relative min-w-0 flex-1 bg-[#272A3C]">
+        <main className="relative min-w-0 flex-1 bg-bg-2">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={view}
@@ -92,16 +92,16 @@ function Window({ view, setView }: { view: View; setView: (v: View) => void }) {
 
 function TopBar() {
   return (
-    <div className="flex h-11 shrink-0 items-center justify-between border-b border-white/[0.06] px-4">
+    <div className="flex h-11 shrink-0 items-center justify-between border-b border-ink/[0.06] px-4">
       <div className="flex items-center gap-2 text-[12.5px]">
-        <span className="flex h-5 w-5 items-center justify-center rounded-[5px] bg-white/[0.06] text-ink">
+        <span className="flex h-5 w-5 items-center justify-center rounded-[5px] bg-ink/[0.06] text-ink">
           <LogoMark className="h-3 w-3" />
         </span>
         <span className="text-ink">Sample SaaS</span>
         <span className="text-ink-4">/</span>
         <span className="text-ink-3">DPDP readiness</span>
       </div>
-      <div className="flex h-7 w-[300px] items-center justify-between rounded-md bg-white/[0.035] px-2.5 text-[12px] text-ink-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]">
+      <div className="flex h-7 w-[300px] items-center justify-between rounded-md bg-ink/[0.035] px-2.5 text-[12px] text-ink-4 shadow-[inset_0_0_0_1px_var(--color-line)]">
         <span>Search systems, gaps, tasks</span>
         <span className="font-mono text-[10.5px]">⌘K</span>
       </div>
@@ -117,8 +117,8 @@ function TopBar() {
           {["AK", "RS", "PS"].map((i, n) => (
             <span
               key={i}
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-[9.5px] font-medium text-ink ring-2 ring-[#24273A] ${
-                n === 2 ? "bg-[#4F5D75]" : "bg-surface-3"
+              className={`flex h-6 w-6 items-center justify-center rounded-full text-[9.5px] font-medium text-ink ring-2 ring-bg ${
+                n === 2 ? "bg-teal" : "bg-surface-3"
               }`}
             >
               {i}
@@ -157,7 +157,7 @@ function Sidebar({ view, setView }: { view: View; setView: (v: View) => void }) 
     { id: "remediation", label: "Remediation", icon: "remediation", view: "remediation" },
   ];
   return (
-    <aside className="flex w-[216px] shrink-0 flex-col border-r border-white/[0.06] bg-[#24273A] px-2.5 py-3">
+    <aside className="flex w-[216px] shrink-0 flex-col border-r border-ink/[0.06] on-dark bg-bg px-2.5 py-3">
       <p className="px-2 pb-1.5 text-[11.5px] text-ink-4">Workspace</p>
       <ul className="space-y-px">
         {items.map((it) => {
@@ -173,9 +173,9 @@ function Sidebar({ view, setView }: { view: View; setView: (v: View) => void }) 
                 onClick={() => it.view && setView(it.view)}
                 className={`flex h-[30px] w-full items-center gap-2.5 rounded-md px-2 text-left text-[13px] transition-colors duration-150 ${
                   active
-                    ? "bg-white/[0.06] text-ink"
+                    ? "bg-ink/[0.06] text-ink"
                     : clickable
-                      ? "cursor-pointer text-ink-3 hover:bg-white/[0.035] hover:text-ink-2"
+                      ? "cursor-pointer text-ink-3 hover:bg-ink/[0.035] hover:text-ink-2"
                       : "cursor-default text-ink-3"
                 }`}
               >
@@ -207,14 +207,14 @@ function Sidebar({ view, setView }: { view: View; setView: (v: View) => void }) 
         </li>
       </ul>
 
-      <div className="mt-auto rounded-lg bg-white/[0.03] p-3 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]">
+      <div className="mt-auto rounded-lg bg-ink/[0.03] p-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
         <div className="flex items-center justify-between text-[12px]">
           <span className="text-ink-2">Assessment</span>
           <span className="text-ink-4">Week 3 of 4</span>
         </div>
         <div className="mt-2.5 flex gap-1">
           {[1, 1, 1, 0].map((f, i) => (
-            <span key={i} className={`h-1 flex-1 rounded-full ${f ? "bg-accent/80" : "bg-white/[0.08]"}`} />
+            <span key={i} className={`h-1 flex-1 rounded-full ${f ? "bg-accent/80" : "bg-ink/[0.08]"}`} />
           ))}
         </div>
         <p className="mt-2.5 text-[11.5px] leading-snug text-ink-4">Remediation plan due Friday</p>
@@ -238,7 +238,7 @@ const statusMap: Record<Status, { label: string; dot: string; text: string }> = 
 function StatusPill({ s }: { s: Status }) {
   const m = statusMap[s];
   return (
-    <span className="inline-flex h-[22px] items-center gap-1.5 rounded-full bg-white/[0.04] px-2 text-[11.5px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]">
+    <span className="inline-flex h-[22px] items-center gap-1.5 rounded-full bg-ink/[0.04] px-2 text-[11.5px] shadow-[inset_0_0_0_1px_var(--color-line)]">
       <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
       <span className="text-ink-2">{m.label}</span>
     </span>
@@ -251,7 +251,7 @@ function Segments({ filled, s }: { filled: number; s: Status }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <span
           key={i}
-          className={`h-[5px] w-[14px] rounded-[2px] ${i < filled ? statusMap[s].dot + " opacity-80" : "bg-white/[0.07]"}`}
+          className={`h-[5px] w-[14px] rounded-[2px] ${i < filled ? statusMap[s].dot + " opacity-80" : "bg-ink/[0.07]"}`}
         />
       ))}
     </span>
@@ -260,7 +260,7 @@ function Segments({ filled, s }: { filled: number; s: Status }) {
 
 function Header({ title, sub, actions }: { title: string; sub: string; actions?: ReactNode }) {
   return (
-    <div className="flex items-end justify-between border-b border-white/[0.06] px-6 pb-4 pt-5">
+    <div className="flex items-end justify-between border-b border-ink/[0.06] px-6 pb-4 pt-5">
       <div>
         <h3 className="text-[17px] font-[560] tracking-[-0.02em] text-ink">{title}</h3>
         <p className="mt-1 text-[12.5px] text-ink-4">{sub}</p>
@@ -273,8 +273,8 @@ function Header({ title, sub, actions }: { title: string; sub: string; actions?:
 function Chip({ children, strong }: { children: ReactNode; strong?: boolean }) {
   return (
     <span
-      className={`inline-flex h-7 items-center rounded-md px-2.5 text-[12px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] ${
-        strong ? "bg-ink text-bg shadow-none" : "bg-white/[0.03] text-ink-2"
+      className={`inline-flex h-7 items-center rounded-md px-2.5 text-[12px] shadow-[inset_0_0_0_1px_var(--color-line)] ${
+        strong ? "bg-ink text-bg shadow-none" : "bg-ink/[0.03] text-ink-2"
       }`}
     >
       {children}
@@ -284,7 +284,7 @@ function Chip({ children, strong }: { children: ReactNode; strong?: boolean }) {
 
 function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex h-5 items-center rounded-[5px] bg-white/[0.045] px-1.5 text-[11px] text-ink-3">{children}</span>
+    <span className="inline-flex h-5 items-center rounded-[5px] bg-ink/[0.045] px-1.5 text-[11px] text-ink-3">{children}</span>
   );
 }
 
@@ -327,7 +327,7 @@ function Overview() {
         }
       />
       <div className="grid min-h-0 flex-1 grid-cols-[1.25fr_1fr]">
-        <section className="border-r border-white/[0.06] px-6 py-4">
+        <section className="border-r border-ink/[0.06] px-6 py-4">
           <div className="flex items-center justify-between pb-2 text-[11.5px] text-ink-4">
             <span>Obligation</span>
             <span className="mr-[2px] flex gap-[86px]">
@@ -337,7 +337,7 @@ function Overview() {
           </div>
           <ul>
             {obligations.map((o) => (
-              <li key={o.name} className="flex h-[46px] items-center justify-between border-t border-white/[0.045]">
+              <li key={o.name} className="flex h-[46px] items-center justify-between border-t border-ink/[0.045]">
                 <span className="flex items-baseline gap-2.5">
                   <span className="text-[13px] text-ink">{o.name}</span>
                   <span className="text-[11.5px] text-ink-4">{o.ref}</span>
@@ -362,7 +362,7 @@ function Overview() {
             {gaps.map((g) => (
               <li
                 key={g.title}
-                className="rounded-lg bg-white/[0.025] px-3.5 py-3 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.045)] transition-colors hover:bg-white/[0.04]"
+                className="rounded-lg bg-ink/[0.025] px-3.5 py-3 shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-ink/[0.04]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex items-start gap-2.5">
@@ -425,7 +425,7 @@ function Inventory() {
           {inventory.map((r) => (
             <li
               key={r.system}
-              className="grid h-[52px] grid-cols-[1.15fr_1.2fr_1.4fr_0.9fr_0.9fr_0.9fr] items-center gap-4 border-t border-white/[0.045]"
+              className="grid h-[52px] grid-cols-[1.15fr_1.2fr_1.4fr_0.9fr_0.9fr_0.9fr] items-center gap-4 border-t border-ink/[0.045]"
             >
               <span>
                 <span className="block text-[13px] text-ink">{r.system}</span>
@@ -445,7 +445,7 @@ function Inventory() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex items-center gap-2 rounded-lg bg-white/[0.025] px-3.5 py-3 text-[12.5px] text-ink-3 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.045)]">
+        <p className="mt-4 flex items-center gap-2 rounded-lg bg-ink/[0.025] px-3.5 py-3 text-[12.5px] text-ink-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
           <span className="h-1.5 w-1.5 rounded-full bg-warn" />
           Two systems hold personal data with no retention rule. Erasure cannot be guaranteed until they have one.
         </p>
@@ -504,9 +504,9 @@ function Remediation() {
               {c.tasks.map((t) => (
                 <li
                   key={t.t}
-                  className="rounded-lg bg-white/[0.03] p-3.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)] transition-colors hover:bg-white/[0.045]"
+                  className="rounded-lg bg-ink/[0.03] p-3.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors hover:bg-ink/[0.045]"
                 >
-                  <p className={`text-[13px] leading-snug ${c.title === "Done" ? "text-ink-3 line-through decoration-white/20" : "text-ink"}`}>
+                  <p className={`text-[13px] leading-snug ${c.title === "Done" ? "text-ink-3 line-through decoration-ink/30" : "text-ink"}`}>
                     {t.t}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
@@ -537,7 +537,7 @@ function ViewSwitch({ view, setView }: { view: View; setView: (v: View) => void 
       <div
         role="tablist"
         aria-label="Preview the readiness workspace"
-        className="flex gap-0.5 rounded-full bg-surface/90 p-1 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_12px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur"
+        className="flex gap-0.5 rounded-full bg-surface/90 p-1 shadow-[inset_0_0_0_1px_var(--color-line),0_12px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur"
       >
         {opts.map((o) => {
           const active = o.id === view;
@@ -555,7 +555,7 @@ function ViewSwitch({ view, setView }: { view: View; setView: (v: View) => void 
               {active && (
                 <motion.span
                   layoutId="view-pill"
-                  className="absolute inset-0 rounded-full bg-white/[0.08]"
+                  className="absolute inset-0 rounded-full bg-ink/[0.08]"
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}

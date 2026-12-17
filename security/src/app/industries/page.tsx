@@ -41,10 +41,10 @@ export default function IndustriesPage() {
                 {ind.stake}
               </RevealItem>
               <RevealItem className="lg:col-span-3">
-                <h3 className="text-[13px] text-ink-3">Where we focus</h3>
+                <h3 className="text-[16px] text-ink-3">Where we focus</h3>
                 <ul className="mt-3 space-y-2.5">
                   {ind.focus.map((f) => (
-                    <li key={f} className="flex gap-3 text-[15px] leading-snug text-ink">
+                    <li key={f} className="flex gap-3 text-[17px] leading-snug text-ink">
                       <span aria-hidden="true" className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-accent" />
                       {f}
                     </li>
@@ -52,7 +52,7 @@ export default function IndustriesPage() {
                 </ul>
                 <Link
                   href={`/industries/${ind.slug}`}
-                  className="group mt-5 inline-flex items-center gap-1.5 text-[14.5px] text-ink-2 transition-colors hover:text-ink"
+                  className="group mt-5 inline-flex items-center gap-1.5 text-[16px] text-ink-2 transition-colors hover:text-ink"
                 >
                   Risks and a recommended path
                   <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>

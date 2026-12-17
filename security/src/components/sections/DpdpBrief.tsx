@@ -42,7 +42,7 @@ export function DpdpBrief() {
           {points.map((p) => (
             <RevealItem key={p.q}>
               <h3 className="text-[20px] font-[540] tracking-[-0.025em] text-ink">{p.q}</h3>
-              <p className="mt-3 max-w-[34rem] text-[16px] leading-[1.65] text-ink-2">{p.a}</p>
+              <p className="mt-3 max-w-[34rem] text-[17px] leading-[1.65] text-ink-2">{p.a}</p>
             </RevealItem>
           ))}
         </Reveal>
@@ -51,7 +51,7 @@ export function DpdpBrief() {
           <Button href="/dpdp" variant="secondary" arrow>
             Read the founder’s guide to DPDP
           </Button>
-          <p className="text-[13px] text-ink-4">General information, not legal advice.</p>
+          <p className="text-[16px] text-ink-4">General information, not legal advice.</p>
         </div>
       </div>
     </section>

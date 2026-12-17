@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type React from "react";
 import type { ReactNode } from "react";
+import { GlassWall } from "./GlassWall";
 
 export type Crumb = { href: string; label: string };
 
@@ -20,52 +20,35 @@ export function PageHeader({
   meta?: ReactNode;
 }) {
   return (
-    <section className="grain relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-48">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[20%] top-[-300px] h-[560px] w-[900px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.09),transparent)]"
-      />
-      <div className="frame relative grid gap-10 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-8">
-          {crumbs ? (
-            <nav aria-label="Breadcrumb" className="rise">
-              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-ink-3">
-                {crumbs.map((c, i) => (
-                  <li key={c.href} className="flex items-center gap-2">
-                    {i === 0 && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />}
-                    <Link href={c.href} className="transition-colors hover:text-ink">
-                      {c.label}
-                    </Link>
-                    <span aria-hidden="true" className="text-ink-4">
-                      /
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          ) : (
-            <p className="rise flex items-center gap-2 text-[14px] text-ink-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {kicker}
-            </p>
-          )}
-          <h1 style={{ "--d": "60ms" } as React.CSSProperties} className="rise display mt-6 text-[clamp(2.6rem,5.6vw,4.8rem)] text-ink">
-            {title}
-          </h1>
-          <p style={{ "--d": "140ms" } as React.CSSProperties} className="rise mt-8 max-w-[38rem] text-[17px] leading-[1.6] text-ink-2 md:text-[18px]">
-            {intro}
-          </p>
-          {meta && (
-            <div style={{ "--d": "200ms" } as React.CSSProperties} className="rise mt-8">
-              {meta}
-            </div>
-          )}
-        </div>
-        {aside && (
-          <div style={{ "--d": "220ms" } as React.CSSProperties} className="rise md:col-span-4 md:justify-self-end">
-            {aside}
+    <section className="wall pb-24 pt-28 md:pb-28 md:pt-36">
+      <GlassWall />
+      <div className="frame grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div className="stand lift lg:col-span-8">
+          <div className="fold px-6 pb-8 pt-8 md:px-12 md:pb-12 md:pt-11">
+            {crumbs ? (
+              <nav aria-label="Breadcrumb" className="pr-10">
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[17px] font-semibold text-accent-ink">
+                  {crumbs.map((c) => (
+                    <li key={c.href} className="flex items-center gap-2">
+                      <Link href={c.href} className="underline-offset-4 hover:underline">
+                        {c.label}
+                      </Link>
+                      <span aria-hidden="true" className="text-ink-4">
+                        /
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : (
+              kicker && <p className="pr-10 text-[17px] font-semibold text-accent-ink">{kicker}</p>
+            )}
+            <h1 className="display mt-4 text-[clamp(2.3rem,1.2rem+4.6vw,5.4rem)] text-ink">{title}</h1>
+            <p className="t-lead mt-6 max-w-[38rem] text-ink-2">{intro}</p>
+            {meta && <div className="mt-8">{meta}</div>}
           </div>
-        )}
+        </div>
+        {aside && <div className="on-dark rounded-3xl bg-deep p-6 md:p-7 lg:col-span-4">{aside}</div>}
       </div>
     </section>
   );

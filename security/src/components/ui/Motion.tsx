@@ -1,21 +1,15 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useMotion } from "../Effects";
 
+/** Animations follow the visitor's choice (Effects.tsx), not only the device's setting. */
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return <MotionConfig reducedMotion={useMotion() === false ? "always" : "never"}>{children}</MotionConfig>;
 }
 
-/** Reduced-motion preference that is always `false` during SSR and hydration, so markup matches. */
+/** True when motion is off. Always `false` during SSR and hydration, so markup matches. */
 export function useReducedMotionSafe() {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduce(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return reduce;
+  return useMotion() === false;
 }

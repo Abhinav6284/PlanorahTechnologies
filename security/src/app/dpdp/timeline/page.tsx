@@ -30,7 +30,7 @@ export default function TimelinePage() {
           {phases.map((p, i) => (
             <Reveal key={p.when} className="grid gap-8 border-t border-line py-12 first:border-t-0 first:pt-0 md:py-16 lg:grid-cols-12" stagger={0.07}>
               <div className="lg:col-span-4">
-                <RevealItem as="p" className={`text-[14px] ${i === 2 ? "text-accent-ink" : "text-ink-3"}`}>
+                <RevealItem as="p" className={`text-[16px] ${i === 2 ? "text-accent-ink" : "text-ink-3"}`}>
                   {p.when}
                 </RevealItem>
                 <RevealItem as="h2" className="heading mt-2 text-[clamp(1.75rem,2.8vw,2.4rem)] text-ink">
@@ -43,7 +43,7 @@ export default function TimelinePage() {
               <RevealItem className="lg:col-span-4">
                 <ul className="space-y-2.5">
                   {p.items.map((it) => (
-                    <li key={it} className="flex gap-3 text-[15.5px] leading-snug text-ink">
+                    <li key={it} className="flex gap-3 text-[17px] leading-snug text-ink">
                       <span aria-hidden="true" className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-accent" />
                       {it}
                     </li>
@@ -52,7 +52,7 @@ export default function TimelinePage() {
               </RevealItem>
             </Reveal>
           ))}
-          <p className="mt-6 text-[13px] text-ink-4">
+          <p className="mt-6 text-[16px] text-ink-4">
             Dates are counted from publication of the Rules in November 2025. Confirm against the official Gazette.
           </p>
         </div>

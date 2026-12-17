@@ -39,19 +39,19 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           <div className="flex flex-col gap-6">
             {s.entry && (
               <div className="max-w-xl rounded-lg bg-surface p-6">
-                <p className="text-[13px] text-ink-3">Start smaller</p>
+                <p className="text-[16px] text-ink-3">Start smaller</p>
                 <p className="mt-2 text-[19px] font-[560] tracking-[-0.02em] text-ink">{s.entry.title}</p>
-                <p className="mt-1 text-[14px] text-accent-ink">
+                <p className="mt-1 text-[16px] text-accent-ink">
                   {s.entry.length} · {s.entry.price}
                 </p>
-                <p className="mt-3 text-[15px] leading-[1.6] text-ink-2">{s.entry.body}</p>
+                <p className="mt-3 text-[17px] leading-[1.6] text-ink-2">{s.entry.body}</p>
               </div>
             )}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button href="/contact" arrow>
               Discuss this engagement
             </Button>
-            <p className="text-[14px] text-ink-3">
+            <p className="text-[16px] text-ink-3">
               {s.entry ? "Full assessment, typical length" : "Typical length"} <span className="text-ink-2">{s.duration}</span>
             </p>
           </div>
@@ -59,10 +59,10 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         }
         aside={
           <div className="max-w-xs">
-            <p className="text-[13px] text-ink-3">Who it is for</p>
+            <p className="text-[16px] text-ink-3">Who it is for</p>
             <ul className="mt-3">
               {s.forWhom.map((w) => (
-                <li key={w} className="border-t border-line py-3 text-[15px] leading-snug text-ink-2">
+                <li key={w} className="border-t border-line py-3 text-[17px] leading-snug text-ink-2">
                   {w}
                 </li>
               ))}
@@ -88,7 +88,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                 <h3 className="text-[19px] font-[540] tracking-[-0.02em] text-ink">{a.area}</h3>
                 <ul className="mt-4 space-y-3">
                   {a.items.map((it) => (
-                    <li key={it} className="flex gap-3 text-[15.5px] leading-[1.55] text-ink-2">
+                    <li key={it} className="flex gap-3 text-[17px] leading-[1.55] text-ink-2">
                       <span aria-hidden="true" className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-accent" />
                       {it}
                     </li>
@@ -106,13 +106,13 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           <Reveal as="ol" className="mt-14 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-8" stagger={0.08}>
             {s.steps.map((st, n) => (
               <RevealItem as="li" key={st.t} className="relative pt-8">
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/[0.08]" />
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-ink/[0.08]" />
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${n === 0 ? "bg-accent shadow-[0_0_12px_rgb(239_131_84/0.9)]" : "bg-ink-3"}`}
+                  className={`absolute left-0 top-[-4px] h-[9px] w-[9px] rounded-full ${n === 0 ? "bg-accent shadow-[0_0_12px_rgb(255_106_19/0.9)]" : "bg-ink-3"}`}
                 />
                 <h3 className="text-[19px] font-[540] tracking-[-0.02em] text-ink">{st.t}</h3>
-                <p className="mt-3 text-[15.5px] leading-[1.6] text-ink-2">{st.d}</p>
+                <p className="mt-3 text-[17px] leading-[1.6] text-ink-2">{st.d}</p>
               </RevealItem>
             ))}
           </Reveal>

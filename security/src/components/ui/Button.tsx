@@ -5,19 +5,19 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-[520] tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98]";
+  "group/btn relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98]";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-bg hover:bg-accent-ink",
+    "bg-accent text-[#10211f] hover:bg-[#ff8a3d]",
   secondary:
     "bg-surface-2 text-ink hover:bg-surface-3",
   ghost: "text-ink-2 hover:text-ink",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3.5 text-[13px]",
-  md: "h-11 px-5 text-[15px]",
+  sm: "h-[46px] px-5 pt-0.5 text-[17px]",
+  md: "h-[52px] px-6 pt-0.5 text-[18px] max-sm:px-5 max-sm:text-[17px]",
 };
 
 export function Arrow({ className = "" }: { className?: string }) {

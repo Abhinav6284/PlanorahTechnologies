@@ -71,7 +71,7 @@ export default function AboutPage() {
             {principles.map((p) => (
               <RevealItem key={p.t} className="border-t border-line py-8">
                 <h3 className="text-[20px] font-[540] tracking-[-0.025em] text-ink">{p.t}</h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-ink-2">{p.d}</p>
+                <p className="mt-3 text-[17px] leading-[1.65] text-ink-2">{p.d}</p>
               </RevealItem>
             ))}
           </Reveal>
@@ -85,31 +85,31 @@ export default function AboutPage() {
           </h2>
           <dl className="grid gap-x-10 gap-y-8 [overflow-wrap:anywhere] sm:grid-cols-2 md:col-span-6 md:col-start-7">
             <div>
-              <dt className="text-[13px] text-ink-3">Parent company</dt>
+              <dt className="text-[16px] text-ink-3">Parent company</dt>
               <dd className="mt-1.5 text-[17px] text-ink">
-                <a href={site.parentUrl} className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white/60">
+                <a href={site.parentUrl} className="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink/70">
                   Planorah Technologies
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-3">Founder</dt>
+              <dt className="text-[16px] text-ink-3">Founder</dt>
               <dd className="mt-1.5 text-[17px] text-ink">
-                <Link href="/team" className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white/60">
+                <Link href="/team" className="underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink/70">
                   About the founder
                 </Link>
               </dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-3">Based in</dt>
+              <dt className="text-[16px] text-ink-3">Based in</dt>
               <dd className="mt-1.5 text-[17px] text-ink">Ludhiana, Punjab, India</dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-3">Built for</dt>
+              <dt className="text-[16px] text-ink-3">Built for</dt>
               <dd className="mt-1.5 text-[17px] text-ink">Software and SaaS companies in India</dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-3">Email</dt>
+              <dt className="text-[16px] text-ink-3">Email</dt>
               <dd className="mt-1.5 text-[17px] text-ink">
                 <a href={`mailto:${site.email}`} className="transition-colors hover:text-accent-ink">
                   {site.email}

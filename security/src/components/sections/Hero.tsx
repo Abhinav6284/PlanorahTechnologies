@@ -9,13 +9,13 @@ export function Hero() {
       {/* Low key light from above */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-340px] h-[620px] w-[1100px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(239_131_84/0.10),transparent)]"
+        className="pointer-events-none absolute left-1/2 top-[-340px] h-[620px] w-[1100px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(255_106_19/0.10),transparent)]"
       />
 
       <div className="frame relative">
         <div className="rise">
-          <p className="flex items-center gap-2 text-[14px] text-ink-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgb(239_131_84/0.9)]" />
+          <p className="flex items-center gap-2 text-[16px] text-ink-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_rgb(255_106_19/0.9)]" />
             Security and privacy for software companies
           </p>
         </div>
@@ -40,22 +40,22 @@ export function Hero() {
                 Explore Solutions
               </Button>
             </div>
-            <p className="mt-6 text-[13px] text-ink-4">An initiative by Planorah Technologies</p>
+            <p className="mt-6 text-[16px] text-ink-4">An initiative by Planorah Technologies</p>
           </div>
 
           <div style={{ "--d": "260ms" } as React.CSSProperties} className="rise md:col-span-5 md:col-start-8 md:justify-self-end">
             <Link
               href="/dpdp"
-              className="group block max-w-sm rounded-2xl bg-white/[0.025] p-5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] transition-[background-color,box-shadow] duration-300 hover:bg-white/[0.04] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]"
+              className="group block max-w-sm rounded-2xl bg-ink/[0.025] p-5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[background-color,box-shadow] duration-300 hover:bg-ink/[0.04] hover:shadow-[inset_0_0_0_1px_var(--color-line-2)]"
             >
-              <span className="flex items-center gap-2 text-[13px] text-accent-ink">
+              <span className="flex items-center gap-2 text-[16px] text-accent-ink">
                 <span className="h-1 w-1 rounded-full bg-accent" />
                 DPDP Rules, 2025 are in force
               </span>
-              <span className="mt-2.5 block text-[15px] leading-snug text-ink">
+              <span className="mt-2.5 block text-[17px] leading-snug text-ink">
                 Most obligations apply from May 2027. Here is what a software company needs to do before then.
               </span>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-ink-3 transition-colors group-hover:text-ink">
+              <span className="mt-3 inline-flex items-center gap-1.5 text-[16px] text-ink-3 transition-colors group-hover:text-ink">
                 Read the founder’s guide
                 <svg viewBox="0 0 16 16" className="h-3 w-3 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" />

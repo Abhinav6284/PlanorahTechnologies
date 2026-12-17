@@ -57,9 +57,9 @@ export function SampleTag({ className = "mt-1 block text-ink-4" }: { className?:
 
 export function DataMapFragment() {
   return (
-    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <figure data-ui className="relative overflow-hidden rounded-2xl on-dark bg-bg shadow-[inset_0_0_0_1px_var(--color-line)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5 text-[12.5px]">
+      <div className="flex items-center justify-between border-b border-ink/[0.06] px-5 py-3.5 text-[12.5px]">
         <span className="text-ink">Personal data map</span>
         <span className="flex items-center gap-4 text-ink-4">
           <span className="flex items-center gap-1.5">
@@ -84,25 +84,25 @@ export function DataMapFragment() {
             return (
               <g key={a + b}>
                 <path d={d} fill="none" stroke="rgb(255 255 255 / 0.10)" strokeWidth="1.2" />
-                <path d={d} fill="none" className="flow" stroke={risk ? "#E0504A" : "rgb(242 154 116 / 0.65)"} strokeWidth="1.2" />
+                <path d={d} fill="none" className="flow" stroke={risk ? "#ff7a6b" : "rgb(255 194 51 / 0.7)"} strokeWidth="1.2" />
               </g>
             );
           })}
           {nodes.map((n) => (
             <g key={n.id} transform={`translate(${n.x},${n.y})`}>
-              <rect width={NW} height={NH} rx="10" fill="#2F3346" stroke={n.risk ? "rgb(224 80 74 / 0.45)" : "rgb(255 255 255 / 0.08)"} />
-              <circle cx="16" cy={NH / 2} r="3" fill={n.risk ? "#E0504A" : n.id === "api" || n.id === "pg" ? "#EF8354" : "#6E7488"} />
+              <rect width={NW} height={NH} rx="10" fill="#124844" stroke={n.risk ? "rgb(255 122 107 / 0.5)" : "rgb(255 255 255 / 0.08)"} />
+              <circle cx="16" cy={NH / 2} r="3" fill={n.risk ? "#ff7a6b" : n.id === "api" || n.id === "pg" ? "#ff6a13" : "#7fa8a1"} />
               <text x="30" y="23" fill="#FFFFFF" fontSize="13" fontFamily="inherit">
                 {n.label}
               </text>
-              <text x="30" y="40" fill="#A9ADB8" fontSize="11.5" fontFamily="inherit">
+              <text x="30" y="40" fill="#b0cdc6" fontSize="11.5" fontFamily="inherit">
                 {n.sub}
               </text>
             </g>
           ))}
         </svg>
       </div>
-      <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
+      <figcaption className="border-t border-ink/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
         An illustrative data map, using sample data.
         <SampleTag />
       </figcaption>
@@ -134,20 +134,20 @@ const tone = {
 
 export function RightsFlowFragment() {
   return (
-    <figure data-ui className="relative overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <figure data-ui className="relative overflow-hidden rounded-2xl on-dark bg-bg shadow-[inset_0_0_0_1px_var(--color-line)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5 text-[12.5px]">
+      <div className="flex items-center justify-between border-b border-ink/[0.06] px-5 py-3.5 text-[12.5px]">
         <span className="text-ink">Erasure request · REQ-0418</span>
         <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11.5px] text-accent-ink">In progress</span>
       </div>
       <div className="grid gap-0 md:grid-cols-[0.9fr_1.1fr]">
-        <ol className="border-b border-white/[0.06] p-5 md:border-b-0 md:border-r">
+        <ol className="border-b border-ink/[0.06] p-5 md:border-b-0 md:border-r">
           {steps.map((s, i) => (
             <li key={s.t} className="relative flex gap-3.5 pb-6 last:pb-0">
-              {i < steps.length - 1 && <span className="absolute left-[6px] top-4 h-full w-px bg-white/[0.08]" />}
+              {i < steps.length - 1 && <span className="absolute left-[6px] top-4 h-full w-px bg-ink/[0.08]" />}
               <span
                 className={`relative mt-1 h-[13px] w-[13px] shrink-0 rounded-full ${
-                  s.s === "done" ? "bg-ok/90" : "bg-[#24273A] shadow-[inset_0_0_0_1.5px_rgb(239_131_84)]"
+                  s.s === "done" ? "bg-ok/90" : "on-dark bg-bg shadow-[inset_0_0_0_1.5px_rgb(255_106_19)]"
                 }`}
               />
               <span>
@@ -161,7 +161,7 @@ export function RightsFlowFragment() {
           <p className="pb-2 text-[11.5px] text-ink-4">Propagation</p>
           <ul>
             {systems.map((s) => (
-              <li key={s.name} className="flex h-11 items-center justify-between border-t border-white/[0.045] text-[13px]">
+              <li key={s.name} className="flex h-11 items-center justify-between border-t border-ink/[0.045] text-[13px]">
                 <span className="text-ink">{s.name}</span>
                 <span className="flex items-center gap-2 text-ink-3">
                   <span className={`h-1.5 w-1.5 rounded-full ${tone[s.tone]}`} />
@@ -172,7 +172,7 @@ export function RightsFlowFragment() {
           </ul>
         </div>
       </div>
-      <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
+      <figcaption className="border-t border-ink/[0.06] px-5 py-3.5 text-[12.5px] text-ink-3">
         An illustrative erasure request, using sample data.
         <SampleTag />
       </figcaption>

@@ -38,10 +38,10 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         intro={ind.stake}
         aside={
           <div className="max-w-xs">
-            <p className="text-[13px] text-ink-3">Personal data you typically hold</p>
+            <p className="text-[16px] text-ink-3">Personal data you typically hold</p>
             <ul className="mt-3">
               {ind.data.map((d) => (
-                <li key={d} className="border-t border-line py-3 text-[15px] leading-snug text-ink-2">
+                <li key={d} className="border-t border-line py-3 text-[17px] leading-snug text-ink-2">
                   {d}
                 </li>
               ))}
@@ -57,7 +57,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             {ind.risks.map((r) => (
               <RevealItem key={r.t} className="border-t border-line pt-6">
                 <h3 className="text-[19px] font-[540] tracking-[-0.02em] text-ink">{r.t}</h3>
-                <p className="mt-3 text-[15.5px] leading-[1.6] text-ink-2">{r.d}</p>
+                <p className="mt-3 text-[17px] leading-[1.6] text-ink-2">{r.d}</p>
               </RevealItem>
             ))}
           </Reveal>
@@ -86,12 +86,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <RevealItem as="li" key={s.slug}>
                 <Link
                   href={`/solutions/${s.slug}`}
-                  className="group flex h-full flex-col rounded-2xl bg-surface p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] transition-[background-color,box-shadow] duration-300 hover:bg-surface-2 hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]"
+                  className="group flex h-full flex-col rounded-2xl bg-surface p-7 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[background-color,box-shadow] duration-300 hover:bg-surface-2 hover:shadow-[inset_0_0_0_1px_var(--color-line-2)]"
                 >
-                  <span className="text-[13px] text-ink-3">{n === 0 ? "Start here" : n === 1 ? "Then" : "Keep it current"}</span>
+                  <span className="text-[16px] text-ink-3">{n === 0 ? "Start here" : n === 1 ? "Then" : "Keep it current"}</span>
                   <span className="mt-3 text-[20px] font-[540] tracking-[-0.025em] text-ink">{s.title}</span>
-                  <span className="mt-3 flex-1 text-[15px] leading-[1.55] text-ink-2">{s.short}</span>
-                  <span className="mt-6 text-[14px] text-ink-3 transition-colors group-hover:text-ink">{s.duration} →</span>
+                  <span className="mt-3 flex-1 text-[17px] leading-[1.55] text-ink-2">{s.short}</span>
+                  <span className="mt-6 text-[16px] text-ink-3 transition-colors group-hover:text-ink">{s.duration} →</span>
                 </Link>
               </RevealItem>
             ))}

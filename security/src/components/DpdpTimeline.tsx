@@ -16,9 +16,9 @@ export function DpdpTimeline() {
     <div className="relative">
       {/* Desktop: proportional track */}
       <div className="relative hidden h-[230px] md:block">
-        <div className="absolute inset-x-0 top-[44px] h-px bg-white/[0.08]" />
+        <div className="absolute inset-x-0 top-[44px] h-px bg-ink/[0.08]" />
         <motion.div
-          className="absolute left-0 top-[44px] h-px origin-left bg-[linear-gradient(90deg,rgb(239_131_84/0.15),rgb(239_131_84/0.9))]"
+          className="absolute left-0 top-[44px] h-px origin-left bg-[linear-gradient(90deg,rgb(255_106_19/0.15),rgb(255_106_19/0.9))]"
           style={{ width: `${TODAY}%` }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -30,19 +30,19 @@ export function DpdpTimeline() {
           <span
             key={m.date + "dot"}
             className={`absolute top-[39px] h-[11px] w-[11px] -translate-x-1/2 rounded-full ${
-              i < 3 ? "bg-ink" : "bg-bg-2 shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.55)]"
+              i < 3 ? "bg-ink" : "bg-bg-2 shadow-[inset_0_0_0_1.5px_var(--color-ink-3)]"
             }`}
             style={{ left: `${m.at}%`, marginLeft: i === 0 ? 5.5 : i === 3 ? -5.5 : 0 }}
           />
         ))}
 
         <div className="absolute top-[3px] -translate-x-1/2 text-center" style={{ left: `${TODAY}%` }}>
-          <span className="block rounded-full bg-accent/15 px-2 py-0.5 text-[11.5px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.35)]">
+          <span className="block rounded-full bg-accent/15 px-2 py-0.5 text-[11.5px] text-accent-ink shadow-[inset_0_0_0_1px_rgb(255_106_19/0.35)]">
             Today
           </span>
         </div>
         <span
-          className="absolute top-[41px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(239_131_84/0.18),0_0_18px_rgb(239_131_84/0.9)]"
+          className="absolute top-[41px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(255_106_19/0.18),0_0_18px_rgb(255_106_19/0.9)]"
           style={{ left: `${TODAY}%` }}
         />
 
@@ -50,29 +50,29 @@ export function DpdpTimeline() {
         <div className="absolute inset-x-0 top-[76px] grid grid-cols-4 gap-8">
           {milestones.map((m, i) => (
             <div key={m.date} className={i === 3 ? "text-right" : ""}>
-              <p className="tabular text-[13px] text-ink-3">{m.date}</p>
+              <p className="tabular text-[16px] text-ink-3">{m.date}</p>
               <p className="mt-1 text-[16px] font-[520] tracking-[-0.015em] text-ink">{m.title}</p>
-              <p className="mt-1.5 max-w-[15rem] text-[14px] leading-snug text-ink-3 [.text-right>&]:ml-auto">{m.body}</p>
+              <p className="mt-1.5 max-w-[15rem] text-[17px] leading-snug text-ink-3 [.text-right>&]:ml-auto">{m.body}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Phone: vertical */}
-      <ol className="relative space-y-8 border-l border-white/[0.1] pl-6 md:hidden">
+      <ol className="relative space-y-8 border-l border-ink/[0.1] pl-6 md:hidden">
         {milestones.map((m, i) => (
           <li key={m.date} className="relative">
             <span
               className={`absolute -left-[30.5px] top-1 h-[11px] w-[11px] rounded-full ${
-                i < 3 ? "bg-ink" : "bg-bg-2 shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.5)]"
+                i < 3 ? "bg-ink" : "bg-bg-2 shadow-[inset_0_0_0_1.5px_var(--color-ink-3)]"
               }`}
             />
-            <p className="tabular text-[13px] text-ink-3">
+            <p className="tabular text-[16px] text-ink-3">
               {m.date}
               {i === 2 && <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-[11.5px] text-accent-ink">We are here</span>}
             </p>
             <p className="mt-1 text-[16px] font-[520] text-ink">{m.title}</p>
-            <p className="mt-1 text-[14px] leading-snug text-ink-3">{m.body}</p>
+            <p className="mt-1 text-[17px] leading-snug text-ink-3">{m.body}</p>
           </li>
         ))}
       </ol>

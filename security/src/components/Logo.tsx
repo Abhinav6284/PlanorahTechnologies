@@ -18,16 +18,21 @@ export function LogoMark({ className = "h-[22px] w-[22px]" }: { className?: stri
   );
 }
 
+/** The Planorah mark, the same as on the main site. */
+export function BrandMark({ className = "h-[34px] w-[34px]" }: { className?: string }) {
+  return <img src="/security/img/mark.svg" alt="" width={34} height={34} className={className} />;
+}
+
 export function Logo() {
   return (
     <Link
       href="/"
-      className="group inline-flex items-center gap-2.5 text-ink transition-opacity hover:opacity-90"
+      className="inline-flex shrink-0 items-center gap-2.5 text-ink"
       aria-label="Planorah Security, home"
     >
-      <LogoMark />
-      <span className="text-[15px] font-[560] tracking-[-0.02em]">
-        Planorah <span className="text-ink-3 transition-colors group-hover:text-ink-2">Security</span>
+      <BrandMark />
+      <span className="pt-1 text-[21px] font-extrabold leading-none tracking-[-0.02em]">
+        Planorah <span className="text-teal">Security</span>
       </span>
     </Link>
   );

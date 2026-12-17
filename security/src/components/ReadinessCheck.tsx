@@ -135,7 +135,7 @@ export function ReadinessCheck() {
   }, [answers, result.level.t]);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-surface/70 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
+    <div className="relative overflow-hidden rounded-3xl bg-surface/70 shadow-[inset_0_0_0_1px_var(--color-line)]">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-60" />
 
       {/* Progress */}
@@ -145,12 +145,12 @@ export function ReadinessCheck() {
             <span
               key={i}
               className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
-                i < step ? "bg-accent/80" : i === step && !done ? "bg-white/25" : "bg-white/[0.07]"
+                i < step ? "bg-accent/80" : i === step && !done ? "bg-ink/25" : "bg-ink/[0.07]"
               }`}
             />
           ))}
         </div>
-        <span className="tabular text-[13px] text-ink-3" aria-live="polite">
+        <span className="tabular text-[16px] text-ink-3" aria-live="polite">
           {done ? "Complete" : `${step + 1} of ${questions.length}`}
         </span>
       </div>
@@ -165,11 +165,11 @@ export function ReadinessCheck() {
               exit={{ opacity: 0, x: -16 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="text-[14px] text-accent-ink">{questions[step].area}</p>
+              <p className="text-[16px] text-accent-ink">{questions[step].area}</p>
               <p role="heading" aria-level={2} className="mt-3 max-w-[30ch] text-[clamp(1.35rem,2.6vw,2.1rem)] font-[540] leading-[1.15] tracking-[-0.03em] text-ink">
                 {questions[step].q}
               </p>
-              <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-ink-3">{questions[step].help}</p>
+              <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-ink-3">{questions[step].help}</p>
 
               <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="group" aria-label="Your answer">
                 {options.map((o) => {
@@ -180,10 +180,10 @@ export function ReadinessCheck() {
                       type="button"
                       onClick={() => choose(o.v)}
                       aria-pressed={on}
-                      className={`h-12 rounded-xl text-[15px] transition-[background-color,box-shadow,color,transform] duration-200 active:scale-[0.98] ${
+                      className={`h-12 rounded-xl text-[16px] transition-[background-color,box-shadow,color,transform] duration-200 active:scale-[0.98] ${
                         on
-                          ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgb(239_131_84/0.7)]"
-                          : "bg-surface-2 text-ink-2 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] hover:bg-surface-3 hover:text-ink"
+                          ? "bg-accent/15 text-ink shadow-[inset_0_0_0_1px_rgb(255_106_19/0.7)]"
+                          : "bg-surface-2 text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-surface-3 hover:text-ink"
                       }`}
                     >
                       {o.label}
@@ -192,7 +192,7 @@ export function ReadinessCheck() {
                 })}
               </div>
 
-              <div className="mt-8 flex justify-between text-[14px]">
+              <div className="mt-8 flex justify-between text-[16px]">
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.max(0, s - 1))}
@@ -213,7 +213,7 @@ export function ReadinessCheck() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="text-[14px] text-ink-3">Your readiness</p>
+              <p className="text-[16px] text-ink-3">Your readiness</p>
               <h2 className="mt-2 text-[clamp(2rem,3.6vw,2.8rem)] font-[560] tracking-[-0.04em] text-ink">{result.level.t}</h2>
               <div className="mt-5 flex gap-1" aria-hidden="true">
                 {Array.from({ length: 20 }).map((_, i) => (
@@ -222,15 +222,15 @@ export function ReadinessCheck() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: i * 0.025 }}
-                    className={`h-2 flex-1 rounded-[2px] ${i < Math.round(result.pct * 20) ? "bg-accent" : "bg-white/[0.07]"}`}
+                    className={`h-2 flex-1 rounded-[2px] ${i < Math.round(result.pct * 20) ? "bg-accent" : "bg-ink/[0.07]"}`}
                   />
                 ))}
               </div>
-              <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-ink-2">{result.level.d}</p>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-2">{result.level.d}</p>
 
               {result.gaps.length > 0 && (
                 <>
-                  <h3 className="mt-10 text-[15px] font-[520] text-ink">Where to start</h3>
+                  <h3 className="mt-10 text-[16px] font-[520] text-ink">Where to start</h3>
                   <ul className="mt-3">
                     {result.gaps.slice(0, 6).map((g) => (
                       <li key={g.fix} className="flex items-start gap-4 border-t border-line py-4">
@@ -239,8 +239,8 @@ export function ReadinessCheck() {
                           aria-hidden="true"
                         />
                         <span className="flex-1">
-                          <span className="block text-[15px] leading-snug text-ink">{g.fix}</span>
-                          <span className="mt-1 block text-[13px] text-ink-4">
+                          <span className="block text-[17px] leading-snug text-ink">{g.fix}</span>
+                          <span className="mt-1 block text-[16px] text-ink-4">
                             {g.area} · {g.priority} priority{g.ans === -1 ? " · You were not sure" : ""}
                           </span>
                         </span>
@@ -248,7 +248,7 @@ export function ReadinessCheck() {
                     ))}
                   </ul>
                   {result.gaps.length > 6 && (
-                    <p className="text-[13px] text-ink-4">and {result.gaps.length - 6} more, which we can go through together.</p>
+                    <p className="text-[16px] text-ink-4">and {result.gaps.length - 6} more, which we can go through together.</p>
                   )}
                 </>
               )}
@@ -267,7 +267,7 @@ export function ReadinessCheck() {
                     setAnswers(questions.map(() => null));
                     setStep(0);
                   }}
-                  className="ml-1 text-[14px] text-ink-3 transition-colors hover:text-ink"
+                  className="ml-1 text-[16px] text-ink-3 transition-colors hover:text-ink"
                 >
                   Start over
                 </button>

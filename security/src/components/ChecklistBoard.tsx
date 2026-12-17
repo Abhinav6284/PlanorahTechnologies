@@ -33,14 +33,14 @@ export function ChecklistBoard() {
         <div className="flex items-center gap-4">
           <div className="flex w-48 gap-1" aria-hidden="true">
             {Array.from({ length: total }).map((_, i) => (
-              <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i < done.length ? "bg-accent" : "bg-white/[0.08]"}`} />
+              <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i < done.length ? "bg-accent" : "bg-ink/[0.08]"}`} />
             ))}
           </div>
-          <span className="tabular text-[14px] text-ink-3" aria-live="polite">
+          <span className="tabular text-[16px] text-ink-3" aria-live="polite">
             {done.length} of {total} done
           </span>
         </div>
-        <div className="flex gap-4 text-[14px]">
+        <div className="flex gap-4 text-[16px]">
           {done.length > 0 && (
             <button
               type="button"
@@ -63,8 +63,8 @@ export function ChecklistBoard() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {plan.map((p) => (
-          <section key={p.when} className="print-card rounded-2xl bg-surface p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]" aria-labelledby={`phase-${p.when}`}>
-            <p className="text-[13px] text-ink-3">{p.when}</p>
+          <section key={p.when} className="print-card rounded-2xl bg-surface p-7 shadow-[inset_0_0_0_1px_var(--color-line)]" aria-labelledby={`phase-${p.when}`}>
+            <p className="text-[16px] text-ink-3">{p.when}</p>
             <h2 id={`phase-${p.when}`} className="mt-1 text-[20px] font-[540] tracking-[-0.025em] text-ink">
               {p.t}
             </h2>
@@ -73,12 +73,12 @@ export function ChecklistBoard() {
                 const on = done.includes(it);
                 return (
                   <li key={it}>
-                    <label className="group flex cursor-pointer items-start gap-3 rounded-lg py-2 text-[15px] leading-[1.5]">
+                    <label className="group flex cursor-pointer items-start gap-3 rounded-lg py-2 text-[17px] leading-[1.5]">
                       <input type="checkbox" checked={on} onChange={() => toggle(it)} className="peer sr-only" />
                       <span
                         aria-hidden="true"
                         className={`print-box mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent ${
-                          on ? "bg-accent text-bg" : "bg-surface-3 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] group-hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)]"
+                          on ? "bg-accent text-bg" : "bg-surface-3 shadow-[inset_0_0_0_1px_var(--color-line-2)] group-hover:shadow-[inset_0_0_0_1px_var(--color-line-2)]"
                         }`}
                       >
                         {on && (
@@ -87,7 +87,7 @@ export function ChecklistBoard() {
                           </svg>
                         )}
                       </span>
-                      <span className={on ? "text-ink-3 line-through decoration-white/20" : "text-ink-2"}>{it}</span>
+                      <span className={on ? "text-ink-3 line-through decoration-ink/30" : "text-ink-2"}>{it}</span>
                     </label>
                   </li>
                 );

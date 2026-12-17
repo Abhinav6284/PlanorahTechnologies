@@ -49,7 +49,7 @@ export default function DpdpPage() {
             <h2 id="timeline-title" className="heading scroll-mt-28 text-[clamp(1.75rem,2.8vw,2.4rem)] text-ink">
               Where the timeline stands
             </h2>
-            <Link href="/dpdp/timeline" className="text-[15px] text-ink-2 transition-colors hover:text-ink">
+            <Link href="/dpdp/timeline" className="text-[16px] text-ink-2 transition-colors hover:text-ink">
               What applies when →
             </Link>
           </div>
@@ -70,14 +70,14 @@ export default function DpdpPage() {
             {obligations.map((o) => (
               <RevealItem key={o.slug}>
                 <Link href={`/dpdp/obligations/${o.slug}`} className="group block border-t border-line py-7">
-                  <span className="text-[13px] text-ink-3">{o.ref}</span>
+                  <span className="text-[16px] text-ink-3">{o.ref}</span>
                   <span className="mt-2 flex items-center justify-between gap-6">
                     <span className="text-[20px] font-[540] tracking-[-0.025em] text-ink transition-colors group-hover:text-accent-ink">{o.title}</span>
                     <span aria-hidden="true" className="text-ink-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink">
                       →
                     </span>
                   </span>
-                  <span className="mt-2 block text-[15.5px] leading-[1.55] text-ink-2">{o.short}</span>
+                  <span className="mt-2 block text-[17px] leading-[1.55] text-ink-2">{o.short}</span>
                 </Link>
               </RevealItem>
             ))}
@@ -110,7 +110,7 @@ export default function DpdpPage() {
                 The Act has its own vocabulary. Most of the confusion about the Act disappears once these are clear.
               </RevealItem>
               <RevealItem>
-                <Link href="/dpdp/glossary" className="mt-6 inline-block text-[15px] text-ink-2 transition-colors hover:text-ink">
+                <Link href="/dpdp/glossary" className="mt-6 inline-block text-[16px] text-ink-2 transition-colors hover:text-ink">
                   Full glossary →
                 </Link>
               </RevealItem>
@@ -121,7 +121,7 @@ export default function DpdpPage() {
               {glossary.slice(2, 8).map((t) => (
                 <RevealItem key={t.t} className="grid gap-2 border-t border-line py-7 sm:grid-cols-[13rem_1fr] sm:gap-8">
                   <dt className="text-[17px] font-[520] tracking-[-0.015em] text-ink">{t.t}</dt>
-                  <dd className="text-[16px] leading-[1.65] text-ink-2">{t.d}</dd>
+                  <dd className="text-[17px] leading-[1.65] text-ink-2">{t.d}</dd>
                 </RevealItem>
               ))}
             </dl>

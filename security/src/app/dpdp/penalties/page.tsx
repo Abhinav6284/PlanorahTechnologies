@@ -26,7 +26,7 @@ export default function PenaltiesPage() {
               <table className="w-full text-left">
                 <caption className="sr-only">Maximum penalties under the Schedule to the DPDP Act, 2023</caption>
                 <thead>
-                  <tr className="text-[13px] text-ink-3">
+                  <tr className="text-[16px] text-ink-3">
                     <th scope="col" className="pb-4 font-normal">
                       Breach
                     </th>
@@ -78,7 +78,7 @@ export default function PenaltiesPage() {
               An accepted undertaking ends the proceedings on that matter. Breaking it is itself a breach, and can bring a
               penalty up to the amount that applied to the original breach.
             </p>
-            <p className="text-[13px] text-ink-4">General information, not legal advice.</p>
+            <p className="text-[16px] text-ink-4">General information, not legal advice.</p>
           </div>
         </div>
       </section>

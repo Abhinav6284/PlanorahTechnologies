@@ -31,7 +31,7 @@ export function Faqs({ items }: { items: { q: string; a: string }[] }) {
               </svg>
             </span>
           </summary>
-          <p className="mt-4 max-w-[40rem] text-[16px] leading-[1.65] text-ink-2">{f.a}</p>
+          <p className="mt-4 max-w-[40rem] text-[17px] leading-[1.65] text-ink-2">{f.a}</p>
         </details>
       ))}
     </div>
@@ -50,9 +50,9 @@ export function LinkRows({ items }: { items: { href: string; title: string; d: s
           >
             <span className="flex items-baseline gap-3">
               <span className="text-[19px] font-[520] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent-ink">{it.title}</span>
-              {it.meta && <span className="text-[13px] text-ink-3">{it.meta}</span>}
+              {it.meta && <span className="text-[16px] text-ink-3">{it.meta}</span>}
             </span>
-            <span className="text-[15px] leading-snug text-ink-3">{it.d}</span>
+            <span className="text-[17px] leading-snug text-ink-3">{it.d}</span>
             <span aria-hidden="true" className="hidden text-ink-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink sm:block">
               →
             </span>
@@ -68,7 +68,7 @@ export function PrevNext({ prev, next }: { prev?: { href: string; label: string 
     <nav aria-label="More pages" className="frame grid gap-4 border-t border-line py-10 sm:grid-cols-2">
       {prev ? (
         <Link href={prev.href} className="group">
-          <span className="text-[13px] text-ink-3">Previous</span>
+          <span className="text-[16px] text-ink-3">Previous</span>
           <span className="mt-1 block text-[18px] font-[520] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent-ink">
             ← {prev.label}
           </span>
@@ -78,7 +78,7 @@ export function PrevNext({ prev, next }: { prev?: { href: string; label: string 
       )}
       {next && (
         <Link href={next.href} className="group sm:text-right">
-          <span className="text-[13px] text-ink-3">Next</span>
+          <span className="text-[16px] text-ink-3">Next</span>
           <span className="mt-1 block text-[18px] font-[520] tracking-[-0.02em] text-ink transition-colors group-hover:text-accent-ink">
             {next.label} →
           </span>
@@ -90,15 +90,15 @@ export function PrevNext({ prev, next }: { prev?: { href: string; label: string 
 
 export function CodeBlock({ caption, lang, source }: { caption: string; lang: string; source: string }) {
   return (
-    <figure className="overflow-hidden rounded-2xl bg-[#24273A] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]">
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3 text-[12.5px] text-ink-3">
+    <figure className="overflow-hidden rounded-2xl on-dark bg-bg shadow-[inset_0_0_0_1px_var(--color-line)]">
+      <div className="flex items-center justify-between border-b border-ink/[0.06] px-5 py-3 text-[16px] text-ink-3">
         <span>Example</span>
         <span className="font-mono">{lang}</span>
       </div>
-      <pre className="overflow-x-auto px-5 py-5 text-[13.5px] leading-[1.7] text-ink-2">
+      <pre className="overflow-x-auto px-5 py-5 text-[15px] leading-[1.7] text-ink-2">
         <code className="font-mono">{source}</code>
       </pre>
-      <figcaption className="border-t border-white/[0.06] px-5 py-3.5 text-[13px] text-ink-3">{caption}</figcaption>
+      <figcaption className="border-t border-ink/[0.06] px-5 py-3.5 text-[16px] text-ink-3">{caption}</figcaption>
     </figure>
   );
 }
@@ -108,7 +108,7 @@ export function Ticks({ items, cols = 1 }: { items: string[]; cols?: 1 | 2 }) {
   return (
     <ul className={`grid gap-x-10 gap-y-4 ${cols === 2 ? "sm:grid-cols-2" : ""}`}>
       {items.map((t) => (
-        <li key={t} className="flex items-start gap-3 text-[16px] leading-[1.55] text-ink">
+        <li key={t} className="flex items-start gap-3 text-[17px] leading-[1.55] text-ink">
           <svg viewBox="0 0 16 16" className="mt-[4px] h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
