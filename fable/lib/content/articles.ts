@@ -4,6 +4,7 @@
    Prices come from PRICING. Facts about other companies' charges carry a link to their own page: check them yearly.
    ══════════════════════════════════════════════════════════════ */
 import { PRICING, inr } from '@/lib/site';
+import { CITIES } from './cities';
 
 export type Block = string | { ul: string[] } | { ol: string[] } | { tip: string } | { head: string[]; rows: string[][] };
 export type Article = {
@@ -486,6 +487,7 @@ export const ARTICLES: Article[] = [
     ],
     cta: 'Not sure which side you fall on?',
   },
+  ...CITIES, // guides by city: lib/content/cities.ts
 ];
 
 /** Words in the article, for the reading time and structured data. */

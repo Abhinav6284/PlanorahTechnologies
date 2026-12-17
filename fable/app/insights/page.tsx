@@ -4,7 +4,8 @@ import JsonLd from '@/components/JsonLd';
 import { PageHead, CtaBand } from '@/components/Blocks';
 import { Photo } from '@/components/Pic';
 import { pageMeta, pageGraph, type PageInfo } from '@/lib/seo';
-import { INSIGHTS } from '@/lib/content/insights';
+import { INSIGHTS, type Insight } from '@/lib/content/insights';
+import { CITY_SECTION } from '@/lib/content/cities';
 
 const info: PageInfo = {
   path: '/insights/',
@@ -15,8 +16,19 @@ export const metadata: Metadata = pageMeta(info);
 
 const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
+const Item = ({ a }: { a: Insight }) => (
+  <li className="ind" data-rv>
+    <Link href={`/insights/${a.slug}/`}>
+      <h3>{a.title}</h3><span />
+      <p>{a.summary}</p>
+      <p className="small">{a.section}, {fmt(a.date)}, {a.minutes} min read</p>
+    </Link>
+  </li>
+);
+
 export default function Insights() {
-  const [lead, ...rest] = INSIGHTS;
+  const [lead, ...rest] = INSIGHTS.filter((a) => a.section !== CITY_SECTION);
+  const cities = INSIGHTS.filter((a) => a.section === CITY_SECTION);
   return (
     <>
       <JsonLd graph={pageGraph(info)} />
@@ -34,15 +46,11 @@ export default function Insights() {
             </div>
           </Link>
           <ul className="inds" role="list">
-            {rest.map((a) => (
-              <li key={a.slug} className="ind" data-rv>
-                <Link href={`/insights/${a.slug}/`}>
-                  <h3>{a.title}</h3><span />
-                  <p>{a.summary}</p>
-                  <p className="small">{a.section}, {fmt(a.date)}, {a.minutes} min read</p>
-                </Link>
-              </li>
-            ))}
+            {rest.map((a) => <Item key={a.slug} a={a} />)}
+          </ul>
+          <h2 id="cities" style={{ margin: 'clamp(64px, 7vw, 112px) 0 32px' }}>Guides for Punjab and North India</h2>
+          <ul className="inds" role="list">
+            {cities.map((a) => <Item key={a.slug} a={a} />)}
           </ul>
         </div>
       </section>

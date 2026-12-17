@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { EMAIL, PHONE, PHONE_HREF, WA_DISCUSS, INSTAGRAM, ADDRESS, COMPANY } from '@/lib/site';
 import { PRIMARY_SERVICES, SERVICES } from '@/lib/content/services';
+import { CITIES } from '@/lib/content/cities';
 import { INDUSTRIES } from '@/lib/content/industries';
 import Credits from './Credits';
 import MotionToggle from './MotionToggle';
@@ -50,6 +51,12 @@ export default function Footer() {
             <address style={{ marginTop: 16 }}>{ADDRESS}</address>
           </div>
         </div>
+        <nav className="ft-areas" aria-label="Punjab and North India">
+          <h3>Punjab and North India</h3>
+          <ul>
+            {CITIES.map((c) => <li key={c.slug}><Link href={`/insights/${c.slug}/`}>Website development in {c.place}</Link></li>)}
+          </ul>
+        </nav>
         <div className="ft-low">
           <p>© {new Date().getFullYear()} {COMPANY}. Ludhiana, Punjab, India.</p>
           <ul role="list">

@@ -166,3 +166,7 @@ html:not(.town-on) .street { background: linear-gradient(90deg, rgba(5, 39, 37, 
 .mo-no { min-height: 44px; padding: 2px 10px 0; border: 0; background: none; color: var(--ink-2); font: 600 1rem/1 var(--font-sans); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
 @media (max-width: 640px) { .mo-ask { flex-wrap: wrap; justify-content: center; border-radius: 20px; padding: 12px; } .mo-ask p { width: 100%; text-align: center; } }
 html:has(.menu:not([hidden])) .mo-ask { display: none; }
+
+/* City guides, linked from every page. */
+.ft-areas { margin-top: clamp(32px, 4vw, 56px); }
+.ft-areas ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 var(--gap); }
