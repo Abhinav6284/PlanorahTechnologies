@@ -34,8 +34,8 @@ export const SERVICES: Service[] = [
     stage: 'discover',
     priceFrom: PRICING.website,
     meta: {
-      title: 'Website Development Company in Ludhiana, Punjab | Planorah Technologies',
-      description: 'Business websites engineered to be found on Google and to turn visitors into enquiries. Fast on mobile, editable by your team, built in Ludhiana for businesses across India.',
+      title: 'Website Development Company for Businesses Worldwide | Planorah Technologies',
+      description: 'Business websites engineered to be found on Google and to turn visitors into enquiries. Fast on mobile, editable by your team, built for businesses worldwide.',
     },
     h1: 'A website that does more than look good.',
     lead: 'Your website is the first salesperson most customers meet. We build it to load fast on a phone, rank for what your customers search, and hand every enquiry straight to your team.',
@@ -87,8 +87,8 @@ export const SERVICES: Service[] = [
     stage: 'discover',
     priceFrom: PRICING.website,
     meta: {
-      title: 'E-commerce Website Development in India | Planorah Technologies',
-      description: 'Online stores with catalogue, cart, payments and order handling built around how your business already sells. Designed for Indian payment methods and mobile buyers.',
+      title: 'E-commerce Website Development | Planorah Technologies',
+      description: 'Online stores with catalogue, cart, payments and order handling built around how your business already sells. Designed for mobile buyers and the payment methods your customers use.',
     },
     h1: 'Sell online without running a second business.',
     lead: 'An online store should fit the way you already sell: your catalogue, your prices, your stock and your delivery. We build stores where orders, payments and inventory agree with each other.',
@@ -106,7 +106,7 @@ export const SERVICES: Service[] = [
       heading: 'One catalogue, one order flow.',
       body: [
         'We model your catalogue as it really is (variants, price lists, minimum quantities, B2B or retail) and build the store around it.',
-        'Payments run through an Indian gateway that supports UPI and cards. Orders can flow to your billing, CRM or dispatch process, and customers can receive order updates on WhatsApp or email.',
+        'Payments run through a gateway that works in your country, such as one with UPI and cards in India. Orders can flow to your billing, CRM or dispatch process, and customers can receive order updates on WhatsApp or email.',
       ],
     },
     deliverables: [
@@ -137,8 +137,8 @@ export const SERVICES: Service[] = [
     stage: 'convert',
     priceFrom: PRICING.software,
     meta: {
-      title: 'Custom CRM Development Company in India | Planorah Technologies',
-      description: 'A CRM built around your sales process: every lead captured, every follow-up assigned, every customer on one record. Custom CRM development from Ludhiana, Punjab.',
+      title: 'Custom CRM Development Company | Planorah Technologies',
+      description: 'A CRM built around your sales process: every lead captured, every follow-up assigned, every customer on one record. Custom CRM development for businesses worldwide.',
     },
     h1: 'Stop leads slipping through the cracks.',
     lead: 'We build CRMs around the way your team actually sells, so every enquiry is captured, every follow-up has an owner, and you can see the pipeline without asking for a report.',
@@ -189,7 +189,7 @@ export const SERVICES: Service[] = [
     priceFrom: PRICING.software,
     meta: {
       title: 'Custom Business Software & ERP Development | Planorah Technologies',
-      description: 'Custom business software, ERP modules and internal tools that replace spreadsheets and paper. Built around your operations by Planorah Technologies, Ludhiana.',
+      description: 'Custom business software, ERP modules and internal tools that replace spreadsheets and paper. Built around your operations by Planorah Technologies.',
     },
     h1: 'Software shaped like your business.',
     lead: 'When spreadsheets, paper registers and three different apps are holding the business together, we build the one system that replaces them: inventory, production, billing, approvals or whatever the operation runs on.',
@@ -238,8 +238,8 @@ export const SERVICES: Service[] = [
     stage: 'operate',
     priceFrom: PRICING.software,
     meta: {
-      title: 'Mobile App Development Company in Punjab, India | Planorah Technologies',
-      description: 'Android and iOS apps for customers and for your own team: ordering, bookings, field staff and internal operations. Mobile app development from Ludhiana.',
+      title: 'Mobile App Development Company: Android and iOS | Planorah Technologies',
+      description: 'Android and iOS apps for customers and for your own team: ordering, bookings, field staff and internal operations. Mobile app development for businesses worldwide.',
     },
     h1: 'Apps your customers and your team will actually open.',
     lead: 'We build Android and iOS apps when an app is the right answer: repeat customers who order often, or staff who work away from a desk. If a website would serve you better, we will say so.',
@@ -286,7 +286,7 @@ export const SERVICES: Service[] = [
     stage: 'scale',
     priceFrom: undefined,
     meta: {
-      title: 'AI Automation Agency in India: Business Workflow Automation | Planorah',
+      title: 'AI Automation Agency: Business Workflow Automation | Planorah',
       description: 'Replace repetitive work with intelligent workflows: data entry, document handling, follow-ups and reporting automated with AI where it is reliable. Planorah Technologies.',
     },
     h1: 'Replace repetitive work with intelligent workflows.',
@@ -335,7 +335,7 @@ export const SERVICES: Service[] = [
     stage: 'engage',
     priceFrom: undefined,
     meta: {
-      title: 'AI Voice Agents for Business Calls in India | Planorah Technologies',
+      title: 'AI Voice Agents for Business Calls | Planorah Technologies',
       description: 'AI voice agents that answer routine calls, take bookings and qualify enquiries, then hand over to your team with a written summary. Built by Planorah Technologies.',
     },
     h1: 'Answer every call, even the ones at 9 pm.',
@@ -383,7 +383,7 @@ export const SERVICES: Service[] = [
     stage: 'engage',
     priceFrom: undefined,
     meta: {
-      title: 'WhatsApp Automation for Businesses in India | Planorah Technologies',
+      title: 'WhatsApp Automation for Businesses | Planorah Technologies',
       description: 'WhatsApp Business Platform automation: instant replies, order and booking updates, reminders and lead capture connected to your CRM. Planorah Technologies.',
     },
     h1: 'Turn WhatsApp into a system, not a second inbox.',
@@ -431,8 +431,8 @@ export const SERVICES: Service[] = [
     stage: 'discover',
     priceFrom: PRICING.googleBusiness,
     meta: {
-      title: 'Google Business Profile Setup & Optimisation in Punjab | Planorah',
-      description: 'Google Business Profile setup, verification support and optimisation so local customers find you on Maps and Search. Services from Ludhiana for businesses across Punjab.',
+      title: 'Google Business Profile Setup & Optimisation | Planorah Technologies',
+      description: 'Google Business Profile setup, verification support and optimisation so local customers find you on Maps and Search. For local businesses in any city.',
     },
     h1: 'Be found when they search nearby.',
     lead: 'For local businesses, the Google Business Profile is often seen before the website. We set it up properly, keep the details accurate, and connect it to your site and your enquiries.',
@@ -481,7 +481,7 @@ export const SERVICES: Service[] = [
     priceFrom: PRICING.software,
     meta: {
       title: 'TV App Development: Android TV, Apple TV & webOS | Planorah Technologies',
-      description: 'Apps for Android TV, Apple TV and LG webOS, designed for a remote control and a living room. TV app development by Planorah Technologies, Ludhiana.',
+      description: 'Apps for Android TV, Apple TV and LG webOS, designed for a remote control and a living room. TV app development by Planorah Technologies.',
     },
     h1: 'Built for a remote, not a thumb.',
     lead: 'Television apps need their own design: five-way navigation, large focus states and text readable from across the room. We build for Android TV, Apple TV and LG webOS.',
@@ -525,7 +525,7 @@ export const SERVICES: Service[] = [
     stage: 'engage',
     priceFrom: undefined,
     meta: {
-      title: 'Custom AI Agents, Chatbots & RAG Systems in India | Planorah Technologies',
+      title: 'Custom AI Agents, Chatbots & RAG Systems | Planorah Technologies',
       description: 'AI agents and chatbots that answer from your own documents, work inside your systems and hand over to a person when they should. LLM integration, RAG and enterprise copilots.',
     },
     h1: 'AI that knows your business, not just the internet.',
@@ -578,7 +578,7 @@ export const SERVICES: Service[] = [
     stage: 'scale',
     priceFrom: undefined,
     meta: {
-      title: 'Cloud Hosting, DevOps & Server Management in India | Planorah Technologies',
+      title: 'Cloud Hosting, DevOps & Server Management | Planorah Technologies',
       description: 'Cloud deployment, hosting, Docker, CI/CD pipelines, monitoring, backups and disaster recovery, set up in your own accounts and documented.',
     },
     h1: 'Software that stays online, fast and backed up.',
@@ -630,7 +630,7 @@ export const SERVICES: Service[] = [
     stage: 'discover',
     priceFrom: undefined,
     meta: {
-      title: 'SEO, Local SEO & Digital Marketing in Ludhiana, Punjab | Planorah Technologies',
+      title: 'SEO, Local SEO & Digital Marketing | Planorah Technologies',
       description: 'Search engine optimisation, local SEO and Google Maps visibility, social media, AI-assisted ad creatives, promotional videos and branding for growing businesses.',
     },
     h1: 'Be the business people find first.',

@@ -40,9 +40,9 @@ export function pageMeta(p: PageInfo): Metadata {
 export function organization() {
   const base = {
     '@id': ORG_ID, name: COMPANY, alternateName: 'Planorah', url: SITE + '/', logo: SITE + '/assets/logo.png', image: SITE + OG_IMAGE,
-    description: 'Planorah Technologies builds websites, custom CRM and business software, mobile apps and AI-powered automation for businesses in India.',
+    description: 'Planorah Technologies builds websites, custom CRM and business software, mobile apps and AI-powered automation for businesses worldwide.',
     email: EMAIL, telephone: PHONE, sameAs: [INSTAGRAM],
-    contactPoint: [{ '@type': 'ContactPoint', telephone: PHONE, email: EMAIL, contactType: 'sales', areaServed: 'IN', availableLanguage: LANGUAGES }],
+    contactPoint: [{ '@type': 'ContactPoint', telephone: PHONE, email: EMAIL, contactType: 'sales', areaServed: 'Worldwide', availableLanguage: LANGUAGES }],
   };
   if (!LOCATION_VERIFIED) return { '@type': 'Organization', ...base };
   return {
@@ -64,7 +64,7 @@ export function pageGraph(p: PageInfo) {
   if (p.service) {
     nodes.push({
       '@type': 'Service', name: p.service.name, serviceType: p.service.name, url: url(p.path), description: p.description,
-      provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: 'India' },
+      provider: { '@id': ORG_ID }, areaServed: 'Worldwide',
       ...(p.service.minPrice ? { offers: { '@type': 'Offer', priceCurrency: 'INR', priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: p.service.minPrice } } } : {}),
     });
   }

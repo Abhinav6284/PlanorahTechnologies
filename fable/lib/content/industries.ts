@@ -21,10 +21,10 @@ export const INDUSTRIES: Industry[] = [
     slug: 'manufacturing', name: 'Manufacturers and exporters', short: 'Manufacturing', page: true,
     meta: {
       title: 'Software Development for Manufacturers & Exporters | Planorah Technologies',
-      description: 'Websites that win export enquiries, CRMs for dealer and buyer follow-up, and custom software for inventory, production and dispatch. Built in Ludhiana for manufacturers.',
+      description: 'Websites that win export enquiries, CRMs for dealer and buyer follow-up, and custom software for inventory, production and dispatch. Built for manufacturers and exporters.',
     },
     h1: 'Technology for businesses that make things.',
-    lead: 'Ludhiana is a manufacturing city, and manufacturers have specific problems: buyers who research suppliers online, dealers who reorder by phone, and production data that lives in registers.',
+    lead: 'Manufacturers have specific problems: buyers who research suppliers online, dealers who reorder by phone, and production data that lives in registers.',
     problems: [
       { title: 'Buyers cannot evaluate you online', text: 'International and domestic buyers shortlist suppliers from their websites. A site without clear product ranges, specifications and capabilities loses the enquiry before it starts.' },
       { title: 'Dealer and buyer follow-ups slip', text: 'Quotations, samples and repeat orders are tracked in email threads and phone calls, so opportunities go cold.' },
@@ -45,7 +45,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'retail', name: 'Local businesses and retailers', short: 'Retail', page: true,
     meta: {
       title: 'Websites, E-commerce & Software for Retailers | Planorah Technologies',
-      description: 'Google Business Profile, online stores, WhatsApp ordering and stock software for shops and retail chains. Technology for local businesses from Planorah, Ludhiana.',
+      description: 'Google Business Profile, online stores, WhatsApp ordering and stock software for shops and retail chains. Technology for local businesses from Planorah.',
     },
     h1: 'Bring local customers in, and keep them coming back.',
     lead: 'For a shop or showroom, being found nearby, answering quickly and keeping stock accurate matter more than anything else on the internet.',
@@ -90,7 +90,7 @@ export const INDUSTRIES: Industry[] = [
     slug: 'education', name: 'Educational institutions', short: 'Education', page: true,
     meta: {
       title: 'Admissions CRM, Websites & Automation for Institutes | Planorah',
-      description: 'Admissions websites, enquiry CRMs, WhatsApp follow-ups and fee and attendance software for schools, colleges and coaching institutes. Planorah Technologies, Ludhiana.',
+      description: 'Admissions websites, enquiry CRMs, WhatsApp follow-ups and fee and attendance software for schools, colleges and coaching institutes. By Planorah Technologies.',
     },
     h1: 'From enquiry to enrolment, without losing anyone.',
     lead: 'Admissions are a sales process with a deadline. Institutes that respond quickly and follow up consistently fill their seats; those that rely on notebooks lose applicants.',

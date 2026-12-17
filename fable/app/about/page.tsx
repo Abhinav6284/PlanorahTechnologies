@@ -10,8 +10,8 @@ import { LANGUAGES, IN_PERSON, ADDRESS, listOf } from '@/lib/site';
 
 const info: PageInfo = {
   path: '/about/',
-  title: 'About Planorah Technologies: A Software Studio in Ludhiana, Punjab',
-  description: 'Planorah Technologies is a small software studio in Ludhiana, Punjab. One team for websites, apps, CRM and automation, with written scopes, fixed prices and full handover.',
+  title: 'About Planorah Technologies: A Software Studio for Businesses Worldwide',
+  description: 'Planorah Technologies is a small software studio in India for businesses worldwide. One team for websites, apps, CRM and automation, with written scopes, fixed prices and full handover.',
 };
 export const metadata: Metadata = pageMeta(info);
 
@@ -21,7 +21,7 @@ export default function About() {
       <JsonLd graph={pageGraph(info)} />
       <PageHead crumbs={[{ label: 'Home', href: '/' }]} current="About" path={info.path}
         title="One team. No gaps between vendors."
-        lead="Planorah Technologies is a software studio in Ludhiana, Punjab, working with businesses across India. We build the website, the app and the systems behind them, so nothing falls between suppliers.">
+        lead="Planorah Technologies is a software studio in India, for businesses anywhere in the world. We build the website, the app and the systems behind them, so nothing falls between suppliers.">
         <Link className="btn" href="/contact/">Talk to us <Arrow /></Link>
         <Link className="arrow-link" href="/work/">See our work</Link>
       </PageHead>
@@ -72,7 +72,7 @@ export default function About() {
       <section className="section tone-grey" aria-labelledby="map-h">
         <div className="wrap split">
           <div className="l">
-            <h2 id="map-h" data-rv>From Ludhiana, for businesses across India.</h2>
+            <h2 id="map-h" data-rv>From India, for businesses worldwide.</h2>
             <p className="lead" style={{ marginTop: 24 }} data-rv>Ludhiana has made things for more than a century, from hosiery and bicycles to machine tools. We build the software that helps businesses like these sell, operate and grow.</p>
           </div>
           <figure className="r photo mask pan" data-scroll="through">

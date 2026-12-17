@@ -18,7 +18,7 @@ export default function Footer() {
         <div className="ft-top">
           <div>
             <Link className="hd-brand" href="/" aria-label="Planorah Technologies, home"><img src="/assets/mark.svg" width="30" height="30" alt="" />Planorah</Link>
-            <p className="ft-line">Websites, apps and software, built in Ludhiana.</p>
+            <p className="ft-line">Websites, apps and software for businesses worldwide.</p>
           </div>
           <nav aria-label="Services">
             <h3>Services</h3>

@@ -24,7 +24,7 @@ import { EMAIL, PHONE, PHONE_HREF, PRICING, WA_DISCUSS, inr } from '@/lib/site';
 const info: PageInfo = {
   path: '/',
   title: 'Planorah Technologies: Websites, Software, AI, Automation & Cloud',
-  description: 'Planorah Technologies builds websites, custom software and apps, AI agents, business automation, cloud infrastructure, data privacy and digital marketing for businesses in Ludhiana and across India.',
+  description: 'Planorah Technologies builds websites, custom software and apps, AI agents, business automation, cloud infrastructure, data privacy and digital marketing for businesses worldwide.',
 };
 export const metadata: Metadata = pageMeta(info);
 
@@ -48,7 +48,7 @@ export default function Home() {
             <GlassDoors />
             <div className="wrap gl-in">
               <h1 id="hero-h"><Words text="We build the technology your business runs on." /></h1>
-              <p className="rd-lead">Websites, business software, AI agents, automation, cloud, security and marketing. Designed, built and looked after by one team in Ludhiana.</p>
+              <p className="rd-lead">Websites, business software, AI agents, automation, cloud, security and marketing. Designed, built and looked after by one team, for businesses worldwide.</p>
               <div className="acts">
                 <Link className="btn" href="/contact/" data-quote data-event="hero_cta_click" data-label="primary">Get a quote</Link>
                 <a className="rd-skip" href="#services">Services and prices</a>

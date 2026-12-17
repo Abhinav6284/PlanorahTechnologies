@@ -11,7 +11,7 @@ import { EMAIL, PHONE, PHONE_HREF, WA_DISCUSS, ADDRESS, MAP_LINK } from '@/lib/s
 const info: PageInfo = {
   path: '/contact/',
   title: 'Contact Planorah Technologies: Start a Project',
-  description: 'Tell us about your business and what needs to change. Send an inquiry, message us on WhatsApp, call or email Planorah Technologies in Ludhiana, Punjab.',
+  description: 'Tell us about your business and what needs to change. Send an inquiry, message us on WhatsApp, call or email Planorah Technologies. We work with businesses anywhere in the world.',
 };
 export const metadata: Metadata = pageMeta(info);
 
